@@ -12,37 +12,6 @@
       --bg-dark: #0b1f1a;
       --bg-card: #122d26;
       --bg-card-hover: #17382f;
-      --gold: #eab308;
-      --gold-light: #facc15;
-      --text-white: #ffffff;
-      --text-muted: #cbd5e1;
-      --border-subtle: rgba(234, 179, 8, 0.2);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>thekannadiga01 | Ondu nadu. Ondu bhasha.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #0b1f1a;
-      --bg-card: #122d26;
-      --bg-card-hover: #17382f;
       --ka-yellow: #facc15;
       --ka-red: #dc2626;
       --gold: #eab308;
@@ -63,3 +32,284 @@
       background-color: var(--bg-dark);
       color: var(--text-white);
       line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Top Karnataka Flag Ribbon */
+    .ka-top-ribbon {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--ka-yellow) 0%, var(--ka-yellow) 50%, var(--ka-red) 50%, var(--ka-red) 100%);
+      z-index: 1001;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 5px;
+      width: 100%;
+      padding: 18px 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 31, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 1000;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-white);
+      text-decoration: none;
+      letter-spacing: -0.4px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Waving Karnataka Flag Icon */
+    .ka-flag-icon {
+      width: 30px;
+      height: 20px;
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      animation: flagWave 3s ease-in-out infinite;
+      transform-origin: left center;
+    }
+
+    .ka-flag-icon .yellow {
+      flex: 1;
+      background-color: var(--ka-yellow);
+    }
+
+    .ka-flag-icon .red {
+      flex: 1;
+      background-color: var(--ka-red);
+    }
+
+    @keyframes flagWave {
+      0%, 100% { transform: skewY(0deg) scaleX(1); }
+      25% { transform: skewY(-3deg) scaleX(0.97); }
+      75% { transform: skewY(3deg) scaleX(0.97); }
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--ka-yellow);
+    }
+
+    .nav-btn {
+      padding: 10px 20px;
+      background-color: transparent;
+      border: 1px solid var(--ka-yellow);
+      color: var(--ka-yellow);
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--ka-yellow);
+      color: var(--bg-dark);
+    }
+
+    /* Hero Welcome Section */
+    .hero {
+      min-height: 100vh;
+      padding: 135px 64px 80px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+      background: radial-gradient(circle at top right, rgba(250, 204, 21, 0.14), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(220, 38, 38, 0.14), transparent 45%);
+    }
+
+    .welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: 50px;
+      color: var(--ka-yellow);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .mini-flag {
+      width: 16px;
+      height: 11px;
+      border-radius: 2px;
+      background: linear-gradient(to bottom, var(--ka-yellow) 50%, var(--ka-red) 50%);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--ka-yellow), #f97316, var(--ka-red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--ka-yellow);
+      color: var(--bg-dark);
+      padding: 15px 32px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #fde047;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(250, 204, 21, 0.28);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-white);
+      padding: 15px 32px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--ka-red);
+      border-color: var(--ka-red);
+      color: #ffffff;
+    }
+
+    /* Right Hero Visual Card with Flag Border */
+    .hero-visual-wrapper {
+      position: relative;
+      padding: 4px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, var(--ka-yellow) 50%, var(--ka-red) 50%);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #07120f;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-visual:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Center Fallback Flag Display if palace.jpg is not uploaded yet */
+    .flag-showcase {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -62%);
+      width: 180px;
+      height: 115px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      z-index: 1;
+    }
+
+    .flag-showcase .top-yellow {
+      flex: 1;
+      background: linear-gradient(135deg, #fde047, #eab308);
+    }
+
+    .flag-showcase .bottom-red {
+      flex: 1;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+    }
+
+    .visual-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 28px;
+      background: linear-gradient(to top, rgba(11, 31, 26, 0.96) 35%, transparent);
+    }
+
+    .visual-overlay h3 {
+      font-size: 18px;
+      color: var(--ka-yellow);
+      margin-bottom: 4px;
+    }
+
+    .visual-overlay p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
