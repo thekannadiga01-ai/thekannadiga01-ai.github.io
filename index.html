@@ -1,561 +1,117 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="kn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>thekannadiga01 | Ondu nadu. Ondu bhasha.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0b1f1a;
-      --bg-card: #122d26;
-      --bg-card-hover: #17382f;
-      --ka-yellow: #facc15;
-      --ka-red: #dc2626;
-      --gold: #eab308;
-      --text-white: #ffffff;
+      --bg-dark: #0e241b;
+      --bg-card: #143025;
+      --accent-gold: #eab308;
+      --accent-gold-hover: #facc15;
+      --text-light: #f8fafc;
       --text-muted: #cbd5e1;
-      --border-subtle: rgba(250, 204, 21, 0.22);
+      --border-subtle: rgba(234, 179, 8, 0.2);
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Plus Jakarta Sans', sans-serif;
       scroll-behavior: smooth;
     }
 
     body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', sans-serif;
       background-color: var(--bg-dark);
-      color: var(--text-white);
+      color: var(--text-light);
       line-height: 1.6;
-      overflow-x: hidden;
     }
 
-    /* Top Karnataka Flag Ribbon */
-    .ka-top-ribbon {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 5px;
-      background: linear-gradient(90deg, var(--ka-yellow) 0%, var(--ka-yellow) 50%, var(--ka-red) 50%, var(--ka-red) 100%);
-      z-index: 1001;
-    }
-
-    /* Navigation */
+    /* Navigation Bar */
     header {
-      position: fixed;
-      top: 5px;
-      width: 100%;
-      padding: 18px 64px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(11, 31, 26, 0.88);
-      backdrop-filter: blur(12px);
+      padding: 1.4rem 6%;
+      background-color: rgba(14, 36, 27, 0.95);
       border-bottom: 1px solid var(--border-subtle);
-      z-index: 1000;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
     }
 
-    .brand {
-      font-size: 20px;
+    .logo {
+      font-size: 1.35rem;
       font-weight: 800;
-      color: var(--text-white);
+      color: var(--text-light);
       text-decoration: none;
-      letter-spacing: -0.4px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      letter-spacing: -0.5px;
     }
 
-    /* Waving Karnataka Flag Icon */
-    .ka-flag-icon {
-      width: 30px;
-      height: 20px;
-      border-radius: 3px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      animation: flagWave 3s ease-in-out infinite;
-      transform-origin: left center;
-    }
-
-    .ka-flag-icon .yellow {
-      flex: 1;
-      background-color: var(--ka-yellow);
-    }
-
-    .ka-flag-icon .red {
-      flex: 1;
-      background-color: var(--ka-red);
-    }
-
-    @keyframes flagWave {
-      0%, 100% { transform: skewY(0deg) scaleX(1); }
-      25% { transform: skewY(-3deg) scaleX(0.97); }
-      75% { transform: skewY(3deg) scaleX(0.97); }
-    }
-
-    nav {
-      display: flex;
-      gap: 32px;
-      align-items: center;
+    .logo span {
+      color: var(--accent-gold);
     }
 
     nav a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 14px;
+      margin-left: 2rem;
+      font-size: 0.95rem;
       font-weight: 500;
-      transition: color 0.25s ease;
+      transition: color 0.2s ease;
     }
 
     nav a:hover {
-      color: var(--ka-yellow);
+      color: var(--accent-gold);
     }
 
-    .nav-btn {
-      padding: 10px 20px;
-      background-color: transparent;
-      border: 1px solid var(--ka-yellow);
-      color: var(--ka-yellow);
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 13px;
-      transition: all 0.25s ease;
-    }
-
-    .nav-btn:hover {
-      background-color: var(--ka-yellow);
-      color: var(--bg-dark);
-    }
-
-    /* Hero Welcome Section */
+    /* Hero Section */
     .hero {
-      min-height: 100vh;
-      padding: 135px 64px 80px;
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
-      gap: 48px;
+      min-height: 85vh;
       align-items: center;
-      background: radial-gradient(circle at top right, rgba(250, 204, 21, 0.14), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(220, 38, 38, 0.14), transparent 45%);
     }
 
-    .welcome-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 16px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      border-radius: 50px;
-      color: var(--ka-yellow);
-      font-size: 12px;
+    .hero-content {
+      padding: 4rem 6% 4rem 10%;
+    }
+
+    .tagline {
+      color: var(--accent-gold);
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 1.6px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      margin-bottom: 24px;
+      margin-bottom: 1.2rem;
     }
 
-    .mini-flag {
-      width: 16px;
-      height: 11px;
-      border-radius: 2px;
-      background: linear-gradient(to bottom, var(--ka-yellow) 50%, var(--ka-red) 50%);
-      display: inline-block;
-    }
-
-    .hero h1 {
-      font-size: 62px;
+    .hero-content h1 {
+      font-size: clamp(2.6rem, 4.5vw, 4.2rem);
       font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -1.5px;
-      margin-bottom: 24px;
+      line-height: 1.12;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
     }
 
-    .hero h1 span {
-      background: linear-gradient(90deg, var(--ka-yellow), #f97316, var(--ka-red));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      font-size: 17px;
+    .hero-content p {
+      font-size: 1.1rem;
       color: var(--text-muted);
-      max-width: 520px;
-      margin-bottom: 36px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
+      max-width: 480px;
+      margin-bottom: 2.2rem;
     }
 
     .btn-primary {
-      background-color: var(--ka-yellow);
-      color: var(--bg-dark);
-      padding: 15px 32px;
+      display: inline-block;
+      background-color: var(--accent-gold);
+      color: #0e241b;
+      padding: 0.9rem 1.8rem;
       border-radius: 6px;
       font-weight: 700;
-      font-size: 15px;
-      text-decoration: none;
-      transition: all 0.25s ease;
-    }
-
-    .btn-primary:hover {
-      background-color: #fde047;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(250, 204, 21, 0.28);
-    }
-
-    .btn-secondary {
-      background-color: var(--bg-card);
-      color: var(--text-white);
-      padding: 15px 32px;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 15px;
-      text-decoration: none;
-      border: 1px solid rgba(220, 38, 38, 0.45);
-      transition: all 0.25s ease;
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--ka-red);
-      border-color: var(--ka-red);
-      color: #ffffff;
-    }
-
-    /* Right Hero Visual Card with Flag Border */
-    .hero-visual-wrapper {
-      position: relative;
-      padding: 4px;
-      border-radius: 18px;
-      background: linear-gradient(180deg, var(--ka-yellow) 50%, var(--ka-red) 50%);
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .hero-visual {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      background-color: #07120f;
-      min-height: 440px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-    }
-
-    .hero-visual img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s ease;
-    }
-
-    .hero-visual:hover img {
-      transform: scale(1.04);
-    }
-
-    /* Center Fallback Flag Display if palace.jpg is not uploaded yet */
-    .flag-showcase {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -62%);
-      width: 180px;
-      height: 115px;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
-      border: 2px solid rgba(255, 255, 255, 0.2);
-      display: flex;
-      flex-direction: column;
-      z-index: 1;
-    }
-
-    .flag-showcase .top-yellow {
-      flex: 1;
-      background: linear-gradient(135deg, #fde047, #eab308);
-    }
-
-    .flag-showcase .bottom-red {
-      flex: 1;
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-    }
-
-    .visual-overlay {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 28px;
-      background: linear-gradient(to top, rgba(11, 31, 26, 0.96) 35%, transparent);
-    }
-
-    .visual-overlay h3 {
-      font-size: 18px;
-      color: var(--ka-yellow);
-      margin-bottom: 4px;
-    }
-
-    .visual-overlay p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    /* Three Pillars Section */
-    .pillars {
-      padding: 90px 64px;
-      background-color: #091915;
-      position: relative;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 620px;
-      margin: 0 auto 56px;
-    }
-
-    .section-header span {
-      color: var(--ka-yellow);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .section-header h2 {
-      font-size: 38px;
-      font-weight: 800;
-      margin-top: 10px;
-      margin-bottom: 14px;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 36px 28px;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Karnataka Flag Top Bar on Each Card */
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: linear-gradient(90deg, var(--ka-yellow) 50%, var(--ka-red) 50%);
-    }
-
-    .card:hover {
-      background-color: var(--bg-card-hover);
-      transform: translateY(-6px);
-      border-color: var(--ka-yellow);
-    }
-
-    .card-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, rgba(250, 204, 21, 0.22) 50%, rgba(220, 38, 38, 0.22) 50%);
-      border: 1px solid rgba(250, 204, 21, 0.3);
-      color: var(--ka-yellow);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 22px;
-    }
-
-    .card h3 {
-      font-size: 22px;
-      margin-bottom: 12px;
-      color: var(--text-white);
-    }
-
-    .card p {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    /* Footer */
-    footer {
-      padding: 36px 64px;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      color: var(--text-muted);
-      flex-wrap: wrap;
-      gap: 16px;
-      background: linear-gradient(to right, rgba(250, 204, 21, 0.04), rgba(220, 38, 38, 0.04));
-    }
-
-    footer strong {
-      color: var(--ka-yellow);
-    }
-
-    .footer-flag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-      color: #ffffff;
-    }
-
-    /* Mobile Responsive */
-    @media (max-width: 960px) {
-      header {
-        padding: 16px 24px;
-      }
-      nav a:not(.nav-btn) {
-        display: none;
-      }
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 115px 24px 60px;
-      }
-      .hero h1 {
-        font-size: 42px;
-      }
-      .pillars {
-        padding: 64px 24px;
-      }
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
-      footer {
-        padding: 28px 24px;
-        justify-content: center;
-        text-align: center;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Top Karnataka Flag Ribbon -->
-  <div class="ka-top-ribbon"></div>
-
-  <!-- Header -->
-  <header>
-    <a href="#" class="brand">
-      <div class="ka-flag-icon" title="Karnataka Flag">
-        <div class="yellow"></div>
-        <div class="red"></div>
-      </div>
-      thekannadiga01
-    </a>
-    <nav>
-      <a href="#language">Language</a>
-      <a href="#places">Places</a>
-      <a href="#arts">Arts</a>
-      <a href="#explore" class="nav-btn">Swagatha</a>
-    </nav>
-  </header>
-
-  <!-- Welcome Hero Section -->
-  <section class="hero">
-    <div>
-      <div class="welcome-badge">
-        <span class="mini-flag"></span>
-        NAMASKARA &bull; JAI KARNATAKA
-      </div>
-      <h1>Ondu nadu.<br><span>Ondu bhasha.</span></h1>
-      <p>
-        Swagatha! A proud digital home celebrating Kannada language, rich heritage, iconic places, and timeless arts — uniting Kannadigas across Karnataka and around the world.
-      </p>
-      <div class="hero-buttons">
-        <a href="#explore" class="btn-primary">Explore Karnataka</a>
-        <a href="#language" class="btn-secondary">Learn &amp; Connect</a>
-      </div>
-    </div>
-
-    <!-- Right Card with Yellow & Red Karnataka Flag Border -->
-    <div class="hero-visual-wrapper">
-      <div class="hero-visual">
-        <!-- Fallback Karnataka Flag Showcase -->
-        <div class="flag-showcase">
-          <div class="top-yellow"></div>
-          <div class="bottom-red"></div>
-        </div>
-        <!-- palace.jpg upload maadidre flag mele photo kaanisutte -->
-        <img src="palace.jpg" alt="Mysore Palace Illumination" onerror="this.style.display='none'">
-        <div class="visual-overlay">
-          <h3>Arishina &bull; Kumkuma &bull; Karnataka</h3>
-          <p>One State. Many Worlds. Pride of every Kannadiga.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Three Core Pillars -->
-  <section class="pillars" id="explore">
-    <div class="section-header">
-      <span>OUR HERITAGE</span>
-      <h2>Discover the Spirit of Karnataka</h2>
-      <p>From classical literature to architectural marvels, explore what makes our land truly extraordinary.</p>
-    </div>
-
-    <div class="cards-grid">
-      <div class="card" id="language">
-        <div class="card-icon">ಕ</div>
-        <h3>Kannada Language</h3>
-        <p>Over 2,000 years of rich literary history, eight Jnanpith awards, and a script celebrated as the queen of all scripts.</p>
-      </div>
-
-      <div class="card" id="places">
-        <div class="card-icon">🏛️</div>
-        <h3>Iconic Places</h3>
-        <p>From the stone chariots of Hampi and royal Mysuru to the misty hills of Kodagu and coastal Gokarna.</p>
-      </div>
-
-      <div class="card" id="arts">
-        <div class="card-icon">🎭</div>
-        <h3>Culture &amp; Arts</h3>
-        <p>Vibrant Yakshagana performances, Carnatic &amp; Hindustani music, traditional crafts, and timeless festivals.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div>&copy; 2026 <strong>thekannadiga01</strong>. All rights reserved.</div>
-    <div class="footer-flag">
-      <span class="mini-flag"></span>
-      Sirigannadam Gelge &bull; Sirigannadam Balge
-    </div>
-  </footer>
-
-</body>
-</html>
+      font-size: 0.95rem;
