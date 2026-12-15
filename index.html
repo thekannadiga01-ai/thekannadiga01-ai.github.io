@@ -116,4 +116,358 @@
     /* Sections */
     section { padding: 4.5rem 6%; max-width: 1200px; margin: 0 auto; }
     .sec-title { font-size: 1.9rem; font-weight: 800; margin-bottom: 0.4rem; }
-    .sec-sub { color: var(--text
+    .sec-sub { color: var(--text-muted); margin-bottom: 2.2rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; color: #fff; }
+    .card p { color: var(--text-muted); font-size: 0.92rem; }
+
+    /* Portal Login & Workspace */
+    .portal-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      align-items: end;
+    }
+    label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.35rem; font-weight: 600; }
+    input, select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: #fff;
+      font-family: inherit;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    .tabs { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+    .tab-btn {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.1rem;
+      border-radius: 7px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .module { display: none; }
+    .module.active { display: block; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 1.2rem; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--accent); }
+    .table-wrap { overflow-x: auto; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 6%;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      nav a { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <a href="#" class="brand">KARNATAKA BEVERAGES <span>& FACILITY SERVICES</span></a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">Company Info</a>
+      <a href="#contact">Contact</a>
+      <button class="nav-btn" onclick="document.getElementById('portalSection').scrollIntoView()">Employee Portal</button>
+    </nav>
+  </header>
+
+  <!-- Company Hero -->
+  <div class="hero">
+    <div class="badge">BENGALURU • CORPORATE BEVERAGES & FACILITY MANAGEMENT</div>
+    <h1>Karnataka Beverages & Facility Services</h1>
+    <p>Delivering reliable corporate tea & coffee vending solutions, real-time inventory management, and dedicated facility workforce across Bengaluru.</p>
+    <div class="hero-actions">
+      <a href="#portalSection" class="btn-primary">Open Operations Portal</a>
+      <a href="#contact" class="btn-secondary">Business Inquiries</a>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <h2 class="sec-title">Our Core Services</h2>
+    <p class="sec-sub">End-to-end beverage and facility management for corporate parks and enterprises.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Vending & Beverage Operations</h3>
+        <p>Automated tea and coffee machine deployment, calibration, and preventive maintenance for corporate offices.</p>
+      </div>
+      <div class="card">
+        <h3>Stock & Inventory Control</h3>
+        <p>Daily opening/closing stock reconciliation, milk and consumables indents, and zero-stockout tracking.</p>
+      </div>
+      <div class="card">
+        <h3>Facility & Workforce Management</h3>
+        <p>Trained machine operators and facility supervisors with digital attendance and meter-reading accountability.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Info -->
+  <section id="about">
+    <h2 class="sec-title">Company Profile</h2>
+    <p class="sec-sub">Structured for compliance, transparency, and rapid client support.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Registered Office</h3>
+        <p>Electronic City Phase I, Bengaluru, Karnataka – 560100, India.</p>
+      </div>
+      <div class="card">
+        <h3>Client Coverage</h3>
+        <p>Serving corporate campuses, IT parks, biotech hubs, and hospitality facilities across Bengaluru.</p>
+      </div>
+      <div class="card">
+        <h3>Official Contact</h3>
+        <p>Email: <a href="mailto:thekannadiga01@gmail.com" style="color:var(--accent); text-decoration:none;">thekannadiga01@gmail.com</a><br>Portal: Active 24/7</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Operations Portal -->
+  <section id="portalSection">
+    <h2 class="sec-title">Operations Portal</h2>
+    <p class="sec-sub">Authorized staff & admin access for daily stock, meter reading, and attendance.</p>
+
+    <!-- Login View -->
+    <div id="loginBox" class="portal-box" style="max-width: 440px;">
+      <h3 style="margin-bottom: 1rem;">Portal Login</h3>
+      <form onsubmit="portalLogin(event)">
+        <div style="margin-bottom: 1rem;">
+          <label>Role</label>
+          <select id="roleSelect">
+            <option value="staff">Field Staff / Supervisor</option>
+            <option value="admin">Company Admin</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 1.2rem;">
+          <label>Access Password</label>
+          <input type="password" id="passInput" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Login to Dashboard</button>
+        <p id="errText" style="color:var(--danger); font-size:0.85rem; margin-top:0.7rem; display:none;">Invalid password. Try again.</p>
+      </form>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-top:1rem;">
+        Staff Pass: <strong>staff123</strong> | Admin Pass: <strong>admin2026</strong>
+      </p>
+    </div>
+
+    <!-- Logged-in Workspace -->
+    <div id="workspaceBox" class="portal-box" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:0.8rem;">
+        <strong id="activeRoleText" style="color:var(--accent);">STAFF WORKSPACE</strong>
+        <button class="btn-secondary" style="padding:0.45rem 1rem; font-size:0.85rem;" onclick="portalLogout()">Logout</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('tabStock', this)">Stock Inventory</button>
+        <button class="tab-btn" onclick="openTab('tabMeter', this)">Meter Readings</button>
+        <button class="tab-btn" onclick="openTab('tabAtt', this)">Attendance</button>
+        <button class="tab-btn" id="btnAdminTab" onclick="openTab('tabAdmin', this)">Admin Master</button>
+      </div>
+
+      <!-- Stock -->
+      <div id="tabStock" class="module active">
+        <form class="form-grid" onsubmit="saveStock(event)">
+          <div><label>Date</label><input type="date" id="stDate" required /></div>
+          <div><label>Client Site</label><input type="text" id="stClient" placeholder="Client Name" required /></div>
+          <div><label>Item</label><input type="text" id="stItem" placeholder="Coffee / Milk / Tea" required /></div>
+          <div><label>Opening</label><input type="number" step="0.1" id="stOpen" required /></div>
+          <div><label>Received</label><input type="number" step="0.1" id="stRec" value="0" required /></div>
+          <div><label>Closing</label><input type="number" step="0.1" id="stClose" required /></div>
+          <div><button type="submit" class="btn-primary" style="width:100%; padding:0.7rem;">Save</button></div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Client</th><th>Item</th><th>Open</th><th>Rec</th><th>Close</th><th>Used</th></tr></thead>
+            <tbody id="tblStock"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Meter -->
+      <div id="tabMeter" class="module">
+        <form class="form-grid" onsubmit="saveMeter(event)">
+          <div><label>Date</label><input type="date" id="mtDate" required /></div>
+          <div><label>Client Site</label><input type="text" id="mtClient" required /></div>
+          <div><label>Machine ID</label><input type="text" id="mtId" required /></div>
+          <div><label>Reading</label><input type="number" id="mtVal" required /></div>
+          <div><button type="submit" class="btn-primary" style="width:100%; padding:0.7rem;">Save</button></div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Client</th><th>Machine</th><th>Reading</th></tr></thead>
+            <tbody id="tblMeter"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Attendance -->
+      <div id="tabAtt" class="module">
+        <form class="form-grid" onsubmit="saveAtt(event)">
+          <div><label>Date</label><input type="date" id="atDate" required /></div>
+          <div><label>Operator Name</label><input type="text" id="atName" required /></div>
+          <div><label>Client Site</label><input type="text" id="atSite" required /></div>
+          <div>
+            <label>Status</label>
+            <select id="atStatus"><option>Present</option><option>Absent</option></select>
+          </div>
+          <div><button type="submit" class="btn-primary" style="width:100%; padding:0.7rem;">Save</button></div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Operator</th><th>Site</th><th>Status</th></tr></thead>
+            <tbody id="tblAtt"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin -->
+      <div id="tabAdmin" class="module">
+        <p style="color:var(--text-muted); margin-bottom:1rem;">Confidential Client & Billing Registry (Admin Only)</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Client</th><th>Location</th><th>Machines</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Syngene Park</td><td>Electronic City</td><td>VM-01, VM-02</td><td style="color:var(--success);">Active</td></tr>
+              <tr><td>Wipro Campus</td><td>Electronic City</td><td>VM-03</td><td style="color:var(--success);">Active</td></tr>
+              <tr><td>HCLTech</td><td>Jigani / E-City</td><td>VM-04</td><td style="color:var(--success);">Active</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="card" style="text-align:center; padding:3rem 1.5rem;">
+      <h2 style="margin-bottom:0.6rem;">Partner With Karnataka Beverages & Facility Services</h2>
+      <p style="max-width:560px; margin:0 auto 1.5rem auto;">Looking for reliable beverage vending operations, consumables supply, or trained facility operators in Bengaluru? Reach us at <strong>thekannadiga01@gmail.com</strong>.</p>
+      <a href="mailto:thekannadiga01@gmail.com" class="btn-primary">Email Operations Team</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong>KARNATAKA BEVERAGES & FACILITY SERVICES</strong>. All Rights Reserved. | Contact: <a href="mailto:thekannadiga01@gmail.com" style="color:var(--accent); text-decoration:none;">thekannadiga01@gmail.com</a></p>
+  </footer>
+
+  <script>
+    const CREDS = { staff: 'staff123', admin: 'admin2026' };
+    let dbStock = JSON.parse(localStorage.getItem('kbfs_stock') || '[]');
+    let dbMeter = JSON.parse(localStorage.getItem('kbfs_meter') || '[]');
+    let dbAtt = JSON.parse(localStorage.getItem('kbfs_att') || '[]');
+
+    const nowDate = new Date().toISOString().split('T')[0];
+    ['stDate', 'mtDate', 'atDate'].forEach(id => document.getElementById(id).value = nowDate);
+
+    function portalLogin(e) {
+      e.preventDefault();
+      const role = document.getElementById('roleSelect').value;
+      const pass = document.getElementById('passInput').value;
+      if (pass === CREDS[role]) {
+        document.getElementById('errText').style.display = 'none';
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('workspaceBox').style.display = 'block';
+        document.getElementById('activeRoleText').textContent = role.toUpperCase() + ' WORKSPACE';
+        document.getElementById('btnAdminTab').style.display = (role === 'admin') ? 'inline-block' : 'none';
+        renderTables();
+      } else {
+        document.getElementById('errText').style.display = 'block';
+      }
+    }
+
+    function portalLogout() {
+      document.getElementById('passInput').value = '';
+      document.getElementById('workspaceBox').style.display = 'none';
+      document.getElementById('loginBox').style.display = 'block';
+    }
+
+    function openTab(id, btn) {
+      document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function saveStock(e) {
+      e.preventDefault();
+      const o = parseFloat(document.getElementById('stOpen').value);
+      const r = parseFloat(document.getElementById('stRec').value);
+      const c = parseFloat(document.getElementById('stClose').value);
+      dbStock.unshift({
+        d: document.getElementById('stDate').value,
+        cl: document.getElementById('stClient').value,
+        it: document.getElementById('stItem').value,
+        o, r, c, u: (o + r - c).toFixed(2)
+      });
+      localStorage.setItem('kbfs_stock', JSON.stringify(dbStock));
+      e.target.reset();
+      document.getElementById('stDate').value = nowDate;
+      document.getElementById('stRec').value = 0;
+      renderTables();
+    }
+
+    function saveMeter(e) {
+      e.preventDefault();
+      dbMeter.unshift({
+        d: document.getElementById('mtDate').value,
+        cl: document.getElementById('mtClient').value,
+        id: document.getElementById('mtId').value,
+        v: document.getElementById('mtVal').value
+      });
+      localStorage.setItem('kbfs_meter', JSON.stringify(dbMeter));
+      e.target.reset();
+      document.getElementById('mtDate').value = nowDate;
+      renderTables();
+    }
+
+    function saveAtt(e) {
+      e.preventDefault();
+      dbAtt.unshift({
+        d: document.getElementById('atDate').value,
+        n: document.getElementById('atName').value,
+        s: document.getElementById('atSite').value,
+        st: document.getElementById('atStatus').value
+      });
+      localStorage.setItem('kbfs_att', JSON.stringify(dbAtt));
+      e.target.reset();
+      document.getElementById('atDate').value = nowDate;
+      renderTables();
+    }
+
+    function renderTables() {
+      document.getElementById('tblStock').innerHTML = dbStock.map(x => `<tr><td>${x.d}</td><td>${x.cl}</td><td>${x.it}</td><td>${x.o}</td><td>${x.r}</td><td>${x.c}</td><td><strong>${x.u}</strong></td></tr>`).join('');
+      document.getElementById('tblMeter').innerHTML = dbMeter.map(x => `<tr><td>${x.d}</td><td>${x.cl}</td><td>${x.id}</td><td><strong>${x.v}</strong></td></tr>`).join('');
+      document.getElementById('tblAtt').innerHTML = dbAtt.map(x => `<tr><td>${x.d}</td><td>${x.n}</td><td>${x.s}</td><td>${x.st}</td></tr>`).join('');
+    }
+  </script>
+</body>
+</html>
