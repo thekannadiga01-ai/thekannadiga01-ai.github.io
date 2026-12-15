@@ -8,15 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-dark: #0e241b;
-      --bg-card: #143025;
-      --accent-gold: #eab308;
-      --accent-gold-hover: #facc15;
-      --text-light: #f8fafc;
-      --text-muted: #cbd5e1;
-      --border-subtle: rgba(234, 179, 8, 0.2);
-    }
     * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
     body {
       font-family: 'Noto Sans Kannada', 'Plus Jakarta Sans', sans-serif;
@@ -37,7 +28,7 @@
     }
     .logo { font-size: 1.35rem; font-weight: 800; color: #ffffff; text-decoration: none; }
     .logo span { color: #eab308; }
-    nav a { color: #cbd5e1; text-decoration: none; margin-left: 2rem; font-size: 1rem; font-weight: 600; }
+    nav a { color: #cbd5e1; text-decoration: none; margin-left: 1.8rem; font-size: 1rem; font-weight: 600; }
     nav a:hover { color: #eab308; }
     .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; min-height: 85vh; align-items: center; }
     .hero-content { padding: 4rem 6% 4rem 10%; }
@@ -47,111 +38,4 @@
     .btn-primary {
       display: inline-block;
       background-color: #eab308;
-      color: #0e241b;
-      padding: 0.95rem 1.9rem;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 1rem;
-      text-decoration: none;
-    }
-    .btn-primary:hover { background-color: #facc15; }
-    .hero-image {
-      height: 100%;
-      min-height: 450px;
-      background: linear-gradient(to right, #0e241b 2%, rgba(14, 36, 27, 0.1) 35%),
-                  url('https://images.unsplash.com/photo-1600100397608-f010f423b971?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
-    }
-    section { padding: 5rem 8%; }
-    .section-header { text-align: center; max-width: 650px; margin: 0 auto 3.5rem auto; }
-    .section-header h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.8rem; }
-    .section-header p { color: #cbd5e1; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
-    .card {
-      background-color: #143025;
-      border: 1px solid rgba(234, 179, 8, 0.2);
-      border-radius: 12px;
-      padding: 2rem;
-    }
-    .card-icon { font-size: 2rem; margin-bottom: 1rem; }
-    .card h3 { font-size: 1.3rem; color: #eab308; margin-bottom: 0.75rem; }
-    .card p { color: #cbd5e1; font-size: 0.98rem; }
-    .quote-banner {
-      background-color: #091812;
-      border-top: 1px solid rgba(234, 179, 8, 0.2);
-      border-bottom: 1px solid rgba(234, 179, 8, 0.2);
-      text-align: center;
-      padding: 4rem 8%;
-    }
-    .quote-banner blockquote { font-size: 1.6rem; font-weight: 700; color: #eab308; margin-bottom: 0.75rem; }
-    .quote-banner cite { color: #cbd5e1; font-style: normal; font-size: 1rem; }
-    footer { text-align: center; padding: 2.5rem 6%; color: #cbd5e1; font-size: 0.95rem; }
-    footer a { color: #eab308; text-decoration: none; }
-    @media (max-width: 850px) {
-      .hero { grid-template-columns: 1fr; }
-      .hero-content { padding: 3.5rem 6%; text-align: center; }
-      .hero-content p { margin: 0 auto 2rem auto; }
-      .hero-image { min-height: 320px; }
-      nav a { margin-left: 1rem; font-size: 0.9rem; }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <a href="#" class="logo">thekannadiga<span>01</span></a>
-    <nav>
-      <a href="#language">ಭಾಷೆ</a>
-      <a href="#places">ತಾಣಗಳು</a>
-      <a href="#arts">ಕಲೆಗಳು</a>
-    </nav>
-  </header>
-
-  <div class="hero">
-    <div class="hero-content">
-      <div class="tagline">ಕರ್ನಾಟಕ • ಕನ್ನಡ • ಕನ್ನಡಿಗರು</div>
-      <h1>ಒಂದು ನಾಡು.<br>ಒಂದು ಭಾಷೆ.</h1>
-      <p>ನಾಡಿನಲ್ಲಿ ಮತ್ತು ವಿಶ್ವದಾದ್ಯಂತ ನೆಲೆಸಿರುವ ಕನ್ನಡಿಗರಿಗಾಗಿ ಕನ್ನಡ ಭಾಷೆ, ಪ್ರವಾಸಿ ತಾಣಗಳು ಮತ್ತು ಕಲೆಗಳ ಸುಂದರ ನೆಲೆ.</p>
-      <a href="#explore" class="btn-primary">ಕರ್ನಾಟಕವನ್ನು ಅನ್ವೇಷಿಸಿ</a>
-    </div>
-    <div class="hero-image" role="img" aria-label="ಮೈಸೂರು ಅರಮನೆ"></div>
-  </div>
-
-  <section id="explore">
-    <div class="section-header">
-      <h2>ನಮ್ಮ ಹೆಮ್ಮೆಯ ಕರ್ನಾಟಕ</h2>
-      <p>ಕನ್ನಡ ನಾಡು, ನುಡಿ, ಕಲೆ ಮತ್ತು ಪರಂಪರೆಯ ಡಿಜಿಟಲ್ ವೇದಿಕೆ.</p>
-    </div>
-
-    <div class="grid">
-      <div class="card" id="language">
-        <div class="card-icon">📜</div>
-        <h3>ಕನ್ನಡ ಭಾಷೆ</h3>
-        <p>ಸಾವಿರಾರು ವರ್ಷಗಳ ಇತಿಹಾಸವಿರುವ ಶಾಸ್ತ್ರೀಯ ಭಾಷೆ ಕನ್ನಡ. ಸಾಹಿತ್ಯ, ಕಾವ್ಯ ಮತ್ತು ನಮ್ಮ ನುಡಿಯ ಸೊಗಡನ್ನು ವಿಶ್ವದಾದ್ಯಂತ ಪಸರಿಸುವ ಪ್ರಯತ್ನ.</p>
-      </div>
-
-      <div class="card" id="places">
-        <div class="card-icon">🏛️</div>
-        <h3>ಪ್ರವಾಸಿ ತಾಣಗಳು</h3>
-        <p>ಮೈಸೂರು ಅರಮನೆ, ಹಂಪಿಯ ಶಿಲ್ಪಕಲೆ, ಕರಾವಳಿಯ ಕಡಲತೀರಗಳು ಮತ್ತು ಮಲೆನಾಡಿನ ಹಸಿರು ಸಿರಿಯ ಅನಾವರಣ.</p>
-      </div>
-
-      <div class="card" id="arts">
-        <div class="card-icon">🎭</div>
-        <h3>ಕಲೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ</h3>
-        <p>ಯಕ್ಷಗಾನ, ಜಾನಪದ ನೃತ್ಯಗಳು, ಕರ್ನಾಟಕ ಸಂಗೀತ ಮತ್ತು ನಮ್ಮ ನಾಡಿನ ಶ್ರೀಮಂತ ಸಾಂಸ್ಕೃತಿಕ ಪರಂಪರೆಯ ಪರಿಚಯ.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="quote-banner">
-    <blockquote>"ಎಲ್ಲಾದರೂ ಇರು ಎಂತಾದರೂ ಇರು ಎಂದೆಂದಿಗೂ ನೀ ಕನ್ನಡವಾಗಿರು"</blockquote>
-    <cite>— ರಾಷ್ಟ್ರಕವಿ ಕುವೆಂಪು</cite>
-  </div>
-
-  <footer>
-    <p>© 2026 <strong>thekannadiga01</strong> • ಕರ್ನಾಟಕದಲ್ಲಿ ಹೆಮ್ಮೆಯಿಂದ ನಿರ್ಮಿಸಲಾಗಿದೆ</p>
-    <p style="margin-top: 0.5rem;">Instagram ನಲ್ಲಿ ಫಾಲೋ ಮಾಡಿ: <a href="https://instagram.com/acchu__kannadiga" target="_blank">@acchu__kannadiga</a></p>
-  </footer>
-
-</body>
-</html>
+      color: #
