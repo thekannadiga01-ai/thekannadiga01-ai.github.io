@@ -3,145 +3,600 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>thekannadiga01 | ಒಂದು ನಾಡು. ಒಂದು ಭಾಷೆ.</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>thekannadiga01 | Company Operations Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-    body { font-family: 'Noto Sans Kannada', 'Plus Jakarta Sans', sans-serif; background-color: #0e241b; color: #f8fafc; line-height: 1.7; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 6%; background-color: #0e241b; border-bottom: 1px solid rgba(234, 179, 8, 0.2); position: sticky; top: 0; z-index: 100; }
-    .logo { font-size: 1.35rem; font-weight: 800; color: #ffffff; text-decoration: none; }
-    .logo span { color: #eab308; }
-    nav a { color: #cbd5e1; text-decoration: none; margin-left: 1.8rem; font-size: 1rem; font-weight: 600; }
-    nav a:hover { color: #eab308; }
-    .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; min-height: 85vh; align-items: center; }
-    .hero-content { padding: 4rem 6% 4rem 10%; }
-    .tagline { color: #eab308; font-size: 0.95rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 1.2rem; }
-    .hero-content h1 { font-size: clamp(2.5rem, 4.2vw, 4rem); font-weight: 800; line-height: 1.25; margin-bottom: 1.5rem; color: #ffffff; }
-    .hero-content p { font-size: 1.15rem; color: #cbd5e1; max-width: 500px; margin-bottom: 2.2rem; }
-    .btn-primary { display: inline-block; background-color: #eab308; color: #0e241b; padding: 0.95rem 1.9rem; border-radius: 6px; font-weight: 700; font-size: 1rem; text-decoration: none; margin-right: 1rem; margin-bottom: 0.8rem; }
-    .btn-primary:hover { background-color: #facc15; }
-    .btn-outline { display: inline-block; border: 1px solid #eab308; color: #eab308; padding: 0.95rem 1.9rem; border-radius: 6px; font-weight: 700; font-size: 1rem; text-decoration: none; }
-    .btn-outline:hover { background-color: rgba(234, 179, 8, 0.12); }
-    .hero-image { height: 100%; min-height: 450px; background: linear-gradient(to right, #0e241b 2%, rgba(14, 36, 27, 0.1) 35%), url('https://images.unsplash.com/photo-1600100397608-f010f423b971?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat; }
-    section { padding: 5rem 8%; }
-    .section-alt { background-color: #0a1b14; }
-    .section-header { text-align: center; max-width: 650px; margin: 0 auto 3.5rem auto; }
-    .section-header h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.8rem; }
-    .section-header p { color: #cbd5e1; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
-    .card { background-color: #143025; border: 1px solid rgba(234, 179, 8, 0.2); border-radius: 12px; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-icon { font-size: 2rem; margin-bottom: 1rem; }
-    .card h3 { font-size: 1.3rem; color: #eab308; margin-bottom: 0.75rem; }
-    .card p { color: #cbd5e1; font-size: 0.98rem; margin-bottom: 1.5rem; }
-    .project-link { display: inline-block; background-color: #eab308; color: #0e241b; padding: 0.65rem 1.2rem; border-radius: 6px; font-weight: 700; font-size: 0.92rem; text-decoration: none; text-align: center; }
-    .project-link:hover { background-color: #facc15; }
-    .quote-banner { background-color: #091812; border-top: 1px solid rgba(234, 179, 8, 0.2); border-bottom: 1px solid rgba(234, 179, 8, 0.2); text-align: center; padding: 4rem 8%; }
-    .quote-banner blockquote { font-size: 1.6rem; font-weight: 700; color: #eab308; margin-bottom: 0.75rem; }
-    .quote-banner cite { color: #cbd5e1; font-style: normal; font-size: 1rem; }
-    footer { text-align: center; padding: 2.5rem 6%; color: #cbd5e1; font-size: 0.95rem; }
-    footer a { color: #eab308; text-decoration: none; }
-    @media (max-width: 850px) {
-      .hero { grid-template-columns: 1fr; }
-      .hero-content { padding: 3.5rem 6%; text-align: center; }
-      .hero-content p { margin: 0 auto 2rem auto; }
-      .hero-image { min-height: 320px; }
-      nav a { margin-left: 0.9rem; font-size: 0.88rem; }
+    :root {
+      --bg-dark: #0b1d16;
+      --bg-panel: #122b21;
+      --bg-input: #081510;
+      --gold: #eab308;
+      --gold-hover: #facc15;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(234, 179, 8, 0.22);
+      --danger: #ef4444;
+      --success: #22c55e;
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    /* Login Screen */
+    #loginScreen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+      background: radial-gradient(circle at top right, #16382b, #0b1d16 65%);
+    }
+
+    .login-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 410px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+    }
+
+    .brand-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+    .brand-title span { color: var(--gold); }
+    .brand-sub { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.8rem; }
+
+    .form-group { margin-bottom: 1.2rem; }
+    label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.4rem; font-weight: 600; }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--gold); }
+
+    .btn {
+      width: 100%;
+      padding: 0.85rem;
+      background-color: var(--gold);
+      color: #0b1d16;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:hover { background-color: var(--gold-hover); }
+    .btn-sm { width: auto; padding: 0.5rem 1rem; font-size: 0.85rem; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: transparent; }
+
+    .error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 0.8rem; display: none; }
+
+    /* Dashboard Layout */
+    #portalApp { display: none; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background-color: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-right { display: flex; align-items: center; gap: 1rem; }
+    .role-badge {
+      background: rgba(234, 179, 8, 0.15);
+      color: var(--gold);
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .container { max-width: 1150px; margin: 0 auto; padding: 2rem 5%; }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+    .tab-btn {
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #0b1d16;
+      border-color: var(--gold);
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.3rem;
+    }
+    .stat-label { color: var(--text-muted); font-size: 0.85rem; }
+    .stat-val { font-size: 1.7rem; font-weight: 800; color: var(--gold); margin-top: 0.3rem; }
+
+    /* Module Panels */
+    .module { display: none; }
+    .module.active { display: block; }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .panel h3 { color: var(--gold); margin-bottom: 1.2rem; font-size: 1.15rem; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      align-items: end;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--gold); font-weight: 700; }
+    .table-wrap { overflow-x: auto; }
+    .badge-ok { color: var(--success); font-weight: 700; }
+    .badge-no { color: var(--danger); font-weight: 700; }
   </style>
 </head>
 <body>
-  <header>
-    <a href="#" class="logo">thekannadiga<span>01</span></a>
-    <nav>
-      <a href="#language">ಭಾಷೆ</a>
-      <a href="#places">ತಾಣಗಳು</a>
-      <a href="#arts">ಕಲೆಗಳು</a>
-      <a href="#projects">ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು</a>
-    </nav>
-  </header>
 
-  <div class="hero">
-    <div class="hero-content">
-      <div class="tagline">ಕರ್ನಾಟಕ • ಕನ್ನಡ • ಕನ್ನಡಿಗರು</div>
-      <h1>ಒಂದು ನಾಡು.<br>ಒಂದು ಭಾಷೆ.</h1>
-      <p>ನಾಡಿನಲ್ಲಿ ಮತ್ತು ವಿಶ್ವದಾದ್ಯಂತ ನೆಲೆಸಿರುವ ಕನ್ನಡಿಗರಿಗಾಗಿ ಕನ್ನಡ ಭಾಷೆ, ಪ್ರವಾಸಿ ತಾಣಗಳು ಮತ್ತು ಕಲೆಗಳ ಸುಂದರ ನೆಲೆ.</p>
-      <a href="#explore" class="btn-primary">ಕರ್ನಾಟಕವನ್ನು ಅನ್ವೇಷಿಸಿ</a>
-      <a href="#projects" class="btn-outline">ನನ್ನ ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು</a>
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div class="brand-title">thekannadiga<span>01</span></div>
+      <div class="brand-sub">Company Operations & Management Portal</div>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>ಬಳಕೆದಾರರ ವಿಧ (Select Role)</label>
+          <select id="loginRole">
+            <option value="staff">Staff / Supervisor (ದೈನಂದಿನ ಎಂಟ್ರಿ)</option>
+            <option value="admin">Admin (ಸಂಪೂರ್ಣ ನಿಯಂತ್ರಣ)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ಪಾಸ್‌ವರ್ಡ್ (Password)</label>
+          <input type="password" id="loginPass" placeholder="ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" required />
+        </div>
+        <button type="submit" class="btn">ಪೋರ್ಟಲ್ ಲಾಗಿನ್ (Login)</button>
+        <div id="loginError" class="error-msg">ತಪ್ಪು ಪಾಸ್‌ವರ್ಡ್! ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</div>
+      </form>
+      <p style="margin-top:1.2rem; font-size:0.78rem; color:var(--text-muted); text-align:center;">
+        Demo Passwords: Staff = <strong>staff123</strong> | Admin = <strong>admin2026</strong>
+      </p>
     </div>
-    <div class="hero-image" role="img" aria-label="ಮೈಸೂರು ಅರಮನೆ"></div>
   </div>
 
-  <section id="explore">
-    <div class="section-header">
-      <h2>ನಮ್ಮ ಹೆಮ್ಮೆಯ ಕರ್ನಾಟಕ</h2>
-      <p>ಕನ್ನಡ ನಾಡು, ನುಡಿ, ಕಲೆ ಮತ್ತು ಪರಂಪರೆಯ ಡಿಜಿಟಲ್ ವೇದಿಕೆ.</p>
-    </div>
-    <div class="grid">
-      <div class="card" id="language">
-        <div>
-          <div class="card-icon">📜</div>
-          <h3>ಕನ್ನಡ ಭಾಷೆ</h3>
-          <p>ಸಾವಿರಾರು ವರ್ಷಗಳ ಇತಿಹಾಸವಿರುವ ಶಾಸ್ತ್ರೀಯ ಭಾಷೆ ಕನ್ನಡ. ಸಾಹಿತ್ಯ, ಕಾವ್ಯ ಮತ್ತು ನಮ್ಮ ನುಡಿಯ ಸೊಗಡನ್ನು ವಿಶ್ವದಾದ್ಯಂತ ಪಸರಿಸುವ ಪ್ರಯತ್ನ.</p>
-        </div>
+  <!-- MAIN PORTAL DASHBOARD -->
+  <div id="portalApp">
+    <header>
+      <div class="brand-title" style="font-size:1.2rem;">thekannadiga<span>01</span> Portal</div>
+      <div class="header-right">
+        <span id="roleBadge" class="role-badge">STAFF</span>
+        <button class="btn btn-sm btn-outline" onclick="logout()">Logout</button>
       </div>
-      <div class="card" id="places">
-        <div>
-          <div class="card-icon">🏛️</div>
-          <h3>ಪ್ರವಾಸಿ ತಾಣಗಳು</h3>
-          <p>ಮೈಸೂರು ಅರಮನೆ, ಹಂಪಿಯ ಶಿಲ್ಪಕಲೆ, ಕರಾವಳಿಯ ಕಡಲತೀರಗಳು ಮತ್ತು ಮಲೆನಾಡಿನ ಹಸಿರು ಸಿರಿಯ ಅನಾವರಣ.</p>
-        </div>
-      </div>
-      <div class="card" id="arts">
-        <div>
-          <div class="card-icon">🎭</div>
-          <h3>ಕಲೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ</h3>
-          <p>ಯಕ್ಷಗಾನ, ಜಾನಪದ ನೃತ್ಯಗಳು, ಕರ್ನಾಟಕ ಸಂಗೀತ ಮತ್ತು ನಮ್ಮ ನಾಡಿನ ಶ್ರೀಮಂತ ಸಾಂಸ್ಕೃತಿಕ ಪರಂಪರೆಯ ಪರಿಚಯ.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <section id="projects" class="section-alt">
-    <div class="section-header">
-      <h2>ನನ್ನ ವೆಬ್ ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು</h2>
-      <p>ನಾನು ಅಭಿವೃದ್ಧಿಪಡಿಸಿರುವ ವೆಬ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಡಿಜಿಟಲ್ ಪರಿಕರಗಳು.</p>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <div class="card-icon">🌐</div>
-          <h3>thekannadiga01 ಪ್ರಾಜೆಕ್ಟ್</h3>
-          <p>ನಮ್ಮ ನಾಡು, ನುಡಿ ಮತ್ತು ವಿಶೇಷ ವಿನ್ಯಾಸದ ಡಿಜಿಟಲ್ ವೆಬ್ ಪುಟ.</p>
+    <div class="container">
+      <!-- Summary Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">ಒಟ್ಟು ಸ್ಟಾಕ್ ಎಂಟ್ರಿಗಳು</div>
+          <div class="stat-val" id="statStock">0</div>
         </div>
-        <a href="https://canva.link/wb67ppejq6mtt99" target="_blank" rel="noopener noreferrer" class="project-link">ಪ್ರಾಜೆಕ್ಟ್ ತೆರೆಯಿರಿ →</a>
-      </div>
-      <div class="card">
-        <div>
-          <div class="card-icon">📊</div>
-          <h3>ಪ್ರಾಜೆಕ್ಟ್ 2: ಆಪರೇಷನ್ಸ್ & ಸ್ಟಾಕ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</h3>
-          <p>ದೈನಂದಿನ ಸ್ಟಾಕ್ ನಿರ್ವಹಣೆ, ಮೀಟರ್ ರೀಡಿಂಗ್ ಮತ್ತು ಸಿಬ್ಬಂದಿ ಹಾಜರಾತಿ ಟ್ರ್ಯಾಕಿಂಗ್ ಪರಿಕರ.</p>
+        <div class="stat-card">
+          <div class="stat-label">ಮೀಟರ್ ರೀಡಿಂಗ್‌ಗಳು</div>
+          <div class="stat-val" id="statMeter">0</div>
         </div>
-        <a href="#projects" class="project-link">ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ</a>
-      </div>
-      <div class="card">
-        <div>
-          <div class="card-icon">🚀</div>
-          <h3>ಪ್ರಾಜೆಕ್ಟ್ 3: ಹೊಸ ವೆಬ್ ಆ್ಯಪ್</h3>
-          <p>ನಿಮ್ಮ ಮುಂದಿನ ಪ್ರಾಜೆಕ್ಟ್ ಲಿಂಕ್ ಮತ್ತು ಮಾಹಿತಿಯನ್ನು ಇಲ್ಲಿ ಸೇರಿಸಬಹುದು.</p>
+        <div class="stat-card">
+          <div class="stat-label">ಇಂದಿನ ಹಾಜರಾತಿ</div>
+          <div class="stat-val" id="statAtt">0</div>
         </div>
-        <a href="#projects" class="project-link">ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ</a>
+        <div class="stat-card">
+          <div class="stat-label">ಸಕ್ರಿಯ ಕ್ಲೈಂಟ್‌ಗಳು</div>
+          <div class="stat-val">10</div>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <div class="quote-banner">
-    <blockquote>"ಎಲ್ಲಾದರೂ ಇರು ಎಂತಾದರೂ ಇರು ಎಂದೆಂದಿಗೂ ನೀ ಕನ್ನಡವಾಗಿರು"</blockquote>
-    <cite>— ರಾಷ್ಟ್ರಕವಿ ಕುವೆಂಪು</cite>
+      <!-- Navigation Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('stockTab', this)">📦 Stock Inventory</button>
+        <button class="tab-btn" onclick="switchTab('meterTab', this)">⚡ Meter Reading</button>
+        <button class="tab-btn" onclick="switchTab('attTab', this)">👷 Employee Attendance</button>
+        <button class="tab-btn" id="adminTabBtn" onclick="switchTab('adminTab', this)">🔒 Admin Data</button>
+      </div>
+
+      <!-- 1. STOCK INVENTORY MODULE -->
+      <div id="stockTab" class="module active">
+        <div class="panel">
+          <h3>ದೈನಂದಿನ ಸ್ಟಾಕ್ ಎಂಟ್ರಿ (Stock Entry)</h3>
+          <form class="form-grid" onsubmit="addStock(event)">
+            <div>
+              <label>ದಿನಾಂಕ (Date)</label>
+              <input type="date" id="sDate" required />
+            </div>
+            <div>
+              <label>ಕ್ಲೈಂಟ್ ಹೆಸರು (Client)</label>
+              <input type="text" id="sClient" placeholder="ಉದಾ: Syngene / Wipro" required />
+            </div>
+            <div>
+              <label>ವಸ್ತು (Item)</label>
+              <select id="sItem">
+                <option>Coffee Beans (kg)</option>
+                <option>Tea Powder (kg)</option>
+                <option>Milk (Liters)</option>
+                <option>Sugar (kg)</option>
+                <option>Paper Cups (Pack)</option>
+              </select>
+            </div>
+            <div>
+              <label>Opening Stock</label>
+              <input type="number" step="0.1" id="sOpen" required />
+            </div>
+            <div>
+              <label>Received Stock</label>
+              <input type="number" step="0.1" id="sRec" value="0" required />
+            </div>
+            <div>
+              <label>Closing Stock</label>
+              <input type="number" step="0.1" id="sClose" required />
+            </div>
+            <div>
+              <button type="submit" class="btn">ಸೇವ್ ಮಾಡಿ</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>ಸ್ಟಾಕ್ ವರದಿ (Stock Records)</h3>
+            <button class="btn btn-sm btn-outline" onclick="exportCSV('stock')">CSV ಡೌನ್‌ಲೋಡ್</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ದಿನಾಂಕ</th>
+                  <th>ಕ್ಲೈಂಟ್</th>
+                  <th>ವಸ್ತು</th>
+                  <th>Opening</th>
+                  <th>Received</th>
+                  <th>Closing</th>
+                  <th>ಬಳಕೆ (Consumption)</th>
+                </tr>
+              </thead>
+              <tbody id="stockTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. METER READING MODULE -->
+      <div id="meterTab" class="module">
+        <div class="panel">
+          <h3>ಮೀಟರ್ ರೀಡಿಂಗ್ ಎಂಟ್ರಿ (Meter Reading)</h3>
+          <form class="form-grid" onsubmit="addMeter(event)">
+            <div>
+              <label>ದಿನಾಂಕ</label>
+              <input type="date" id="mDate" required />
+            </div>
+            <div>
+              <label>ಕ್ಲೈಂಟ್ / ಸೈಟ್</label>
+              <input type="text" id="mClient" placeholder="ಕ್ಲೈಂಟ್ ಹೆಸರು" required />
+            </div>
+            <div>
+              <label>ಮೆಷಿನ್ ಸಂಖ್ಯೆ (Machine No)</label>
+              <input type="text" id="mMachine" placeholder="ಉದಾ: M-101" required />
+            </div>
+            <div>
+              <label>ರೀಡಿಂಗ್ (Cups / Units)</label>
+              <input type="number" id="mVal" required />
+            </div>
+            <div>
+              <button type="submit" class="btn">ರೀಡಿಂಗ್ ಸೇವ್</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>ಮೀಟರ್ ರೀಡಿಂಗ್ ಪಟ್ಟಿ</h3>
+            <button class="btn btn-sm btn-outline" onclick="exportCSV('meter')">CSV ಡೌನ್‌ಲೋಡ್</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ದಿನಾಂಕ</th>
+                  <th>ಕ್ಲೈಂಟ್</th>
+                  <th>ಮೆಷಿನ್ ಸಂಖ್ಯೆ</th>
+                  <th>ರೀಡಿಂಗ್</th>
+                </tr>
+              </thead>
+              <tbody id="meterTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. EMPLOYEE ATTENDANCE MODULE -->
+      <div id="attTab" class="module">
+        <div class="panel">
+          <h3>ಆಪರೇಟರ್ ಹಾಜರಾತಿ (Employee Attendance)</h3>
+          <form class="form-grid" onsubmit="addAtt(event)">
+            <div>
+              <label>ದಿನಾಂಕ</label>
+              <input type="date" id="aDate" required />
+            </div>
+            <div>
+              <label>ಆಪರೇಟರ್ ಹೆಸರು</label>
+              <input type="text" id="aName" placeholder="ಹೆಸರು ನಮೂದಿಸಿ" required />
+            </div>
+            <div>
+              <label>ಕ್ಲೈಂಟ್ ಸೈಟ್</label>
+              <input type="text" id="aSite" placeholder="ಸೈಟ್ ಹೆಸರು" required />
+            </div>
+            <div>
+              <label>ಸ್ಥಿತಿ (Status)</label>
+              <select id="aStatus">
+                <option value="Present">Present (ಹಾಜರು)</option>
+                <option value="Absent">Absent (ಗೈರು)</option>
+              </select>
+            </div>
+            <div>
+              <button type="submit" class="btn">ಹಾಜರಾತಿ ಸೇವ್</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>ಹಾಜರಾತಿ ವರದಿ</h3>
+            <button class="btn btn-sm btn-outline" onclick="exportCSV('att')">CSV ಡೌನ್‌ಲೋಡ್</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ದಿನಾಂಕ</th>
+                  <th>ಆಪರೇಟರ್ ಹೆಸರು</th>
+                  <th>ಸೈಟ್</th>
+                  <th>ಸ್ಥಿತಿ</th>
+                </tr>
+              </thead>
+              <tbody id="attTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. ADMIN DATA MODULE -->
+      <div id="adminTab" class="module">
+        <div class="panel">
+          <h3>🔒 ಆಡಳಿತಾತ್ಮಕ ಮಾಹಿತಿ (Admin Master Data)</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">
+            ಈ ವಿಭಾಗವು ಕೇವಲ Admin ಪಾಸ್‌ವರ್ಡ್ ಮೂಲಕ ಲಾಗಿನ್ ಆದವರಿಗೆ ಮಾತ್ರ ಲಭ್ಯವಿದೆ.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ಕ್ಲೈಂಟ್ ಹೆಸರು</th>
+                  <th>ನಿಯೋಜಿತ ಆಪರೇಟರ್</th>
+                  <th>ಮೆಷಿನ್ ಸಂಖ್ಯೆ</th>
+                  <th>ಬಿಲ್ಲಿಂಗ್ ಸ್ಥಿತಿ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Syngene Park</td><td>Unit-03 Operator</td><td>VM-01, VM-02</td><td class="badge-ok">Active</td></tr>
+                <tr><td>Wipro Electronic City</td><td>Operator-02</td><td>VM-03</td><td class="badge-ok">Active</td></tr>
+                <tr><td>HCLTech</td><td>Operator-04</td><td>VM-04</td><td class="badge-ok">Active</td></tr>
+                <tr><td>Bosch</td><td>Operator-05</td><td>VM-05</td><td class="badge-ok">Active</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:1.5rem;">
+            <button class="btn btn-sm btn-outline" style="border-color:var(--danger); color:var(--danger);" onclick="clearAllData()">ಎಲ್ಲಾ ಸ್ಥಳೀಯ ಡೇಟಾ ಅಳಿಸಿ (Reset Data)</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
   </div>
 
-  <footer>
-    <p>© 2026 <strong>thekannadiga01</strong> • ಕರ್ನಾಟಕದಲ್ಲಿ ಹೆಮ್ಮೆಯಿಂದ ನಿರ್ಮಿಸಲಾಗಿದೆ</p>
-    <p style="margin-top: 0.5rem;">Instagram ನಲ್ಲಿ ಫಾಲೋ ಮಾಡಿ: <a href="https://instagram.com/acchu__kannadiga" target="_blank">@acchu__kannadiga</a></p>
-  </footer>
+  <script>
+    const PASSWORDS = { staff: 'staff123', admin: 'admin2026' };
+    let currentRole = 'staff';
+
+    let stockData = JSON.parse(localStorage.getItem('portal_stock') || '[]');
+    let meterData = JSON.parse(localStorage.getItem('portal_meter') || '[]');
+    let attData = JSON.parse(localStorage.getItem('portal_att') || '[]');
+
+    // Set default date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('sDate').value = today;
+    document.getElementById('mDate').value = today;
+    document.getElementById('aDate').value = today;
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const role = document.getElementById('loginRole').value;
+      const pass = document.getElementById('loginPass').value;
+      const err = document.getElementById('loginError');
+
+      if (pass === PASSWORDS[role]) {
+        currentRole = role;
+        err.style.display = 'none';
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('portalApp').style.display = 'block';
+        document.getElementById('roleBadge').textContent = role.toUpperCase();
+        document.getElementById('adminTabBtn').style.display = (role === 'admin') ? 'inline-block' : 'none';
+        renderAll();
+      } else {
+        err.style.display = 'block';
+      }
+    }
+
+    function logout() {
+      document.getElementById('loginPass').value = '';
+      document.getElementById('portalApp').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function addStock(e) {
+      e.preventDefault();
+      const open = parseFloat(document.getElementById('sOpen').value);
+      const rec = parseFloat(document.getElementById('sRec').value);
+      const close = parseFloat(document.getElementById('sClose').value);
+      const used = (open + rec - close).toFixed(2);
+
+      stockData.unshift({
+        date: document.getElementById('sDate').value,
+        client: document.getElementById('sClient').value,
+        item: document.getElementById('sItem').value,
+        open, rec, close, used
+      });
+      localStorage.setItem('portal_stock', JSON.stringify(stockData));
+      e.target.reset();
+      document.getElementById('sDate').value = today;
+      document.getElementById('sRec').value = 0;
+      renderAll();
+    }
+
+    function addMeter(e) {
+      e.preventDefault();
+      meterData.unshift({
+        date: document.getElementById('mDate').value,
+        client: document.getElementById('mClient').value,
+        machine: document.getElementById('mMachine').value,
+        val: document.getElementById('mVal').value
+      });
+      localStorage.setItem('portal_meter', JSON.stringify(meterData));
+      e.target.reset();
+      document.getElementById('mDate').value = today;
+      renderAll();
+    }
+
+    function addAtt(e) {
+      e.preventDefault();
+      attData.unshift({
+        date: document.getElementById('aDate').value,
+        name: document.getElementById('aName').value,
+        site: document.getElementById('aSite').value,
+        status: document.getElementById('aStatus').value
+      });
+      localStorage.setItem('portal_att', JSON.stringify(attData));
+      e.target.reset();
+      document.getElementById('aDate').value = today;
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById('statStock').textContent = stockData.length;
+      document.getElementById('statMeter').textContent = meterData.length;
+      document.getElementById('statAtt').textContent = attData.filter(a => a.status === 'Present').length;
+
+      document.getElementById('stockTable').innerHTML = stockData.map(r => `
+        <tr><td>${r.date}</td><td>${r.client}</td><td>${r.item}</td><td>${r.open}</td><td>${r.rec}</td><td>${r.close}</td><td><strong>${r.used}</strong></td></tr>
+      `).join('');
+
+      document.getElementById('meterTable').innerHTML = meterData.map(r => `
+        <tr><td>${r.date}</td><td>${r.client}</td><td>${r.machine}</td><td><strong>${r.val}</strong></td></tr>
+      `).join('');
+
+      document.getElementById('attTable').innerHTML = attData.map(r => `
+        <tr><td>${r.date}</td><td>${r.name}</td><td>${r.site}</td><td class="${r.status === 'Present' ? 'badge-ok' : 'badge-no'}">${r.status}</td></tr>
+      `).join('');
+    }
+
+    function exportCSV(type) {
+      let rows = [];
+      if (type === 'stock') {
+        rows = [['Date', 'Client', 'Item', 'Opening', 'Received', 'Closing', 'Consumption'], ...stockData.map(r => [r.date, r.client, r.item, r.open, r.rec, r.close, r.used])];
+      } else if (type === 'meter') {
+        rows = [['Date', 'Client', 'Machine', 'Reading'], ...meterData.map(r => [r.date, r.client, r.machine, r.val])];
+      } else {
+        rows = [['Date', 'Operator', 'Site', 'Status'], ...attData.map(r => [r.date, r.name, r.site, r.status])];
+      }
+      const csv = rows.map(e => e.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${type}_report_${today}.csv`;
+      a.click();
+    }
+
+    function clearAllData() {
+      if (confirm('ಎಲ್ಲಾ ಡೇಟಾ ಅಳಿಸಲು ಖಚಿತವಾಗಿ ಬಯಸುತ್ತೀರಾ?')) {
+        localStorage.clear();
+        stockData = []; meterData = []; attData = [];
+        renderAll();
+      }
+    }
+  </script>
 </body>
 </html>
