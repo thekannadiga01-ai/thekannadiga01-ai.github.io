@@ -313,3 +313,249 @@
       color: var(--text-muted);
       margin: 0;
     }
+
+    /* Three Pillars Section */
+    .pillars {
+      padding: 90px 64px;
+      background-color: #091915;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 56px;
+    }
+
+    .section-header span {
+      color: var(--ka-yellow);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-header h2 {
+      font-size: 38px;
+      font-weight: 800;
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 36px 28px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Karnataka Flag Top Bar on Each Card */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--ka-yellow) 50%, var(--ka-red) 50%);
+    }
+
+    .card:hover {
+      background-color: var(--bg-card-hover);
+      transform: translateY(-6px);
+      border-color: var(--ka-yellow);
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.22) 50%, rgba(220, 38, 38, 0.22) 50%);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      color: var(--ka-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: var(--text-white);
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 64px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 16px;
+      background: linear-gradient(to right, rgba(250, 204, 21, 0.04), rgba(220, 38, 38, 0.04));
+    }
+
+    footer strong {
+      color: var(--ka-yellow);
+    }
+
+    .footer-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 960px) {
+      header {
+        padding: 16px 24px;
+      }
+      nav a:not(.nav-btn) {
+        display: none;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 115px 24px 60px;
+      }
+      .hero h1 {
+        font-size: 42px;
+      }
+      .pillars {
+        padding: 64px 24px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      footer {
+        padding: 28px 24px;
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Karnataka Flag Ribbon -->
+  <div class="ka-top-ribbon"></div>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand">
+      <div class="ka-flag-icon" title="Karnataka Flag">
+        <div class="yellow"></div>
+        <div class="red"></div>
+      </div>
+      thekannadiga01
+    </a>
+    <nav>
+      <a href="#language">Language</a>
+      <a href="#places">Places</a>
+      <a href="#arts">Arts</a>
+      <a href="#explore" class="nav-btn">Swagatha</a>
+    </nav>
+  </header>
+
+  <!-- Welcome Hero Section -->
+  <section class="hero">
+    <div>
+      <div class="welcome-badge">
+        <span class="mini-flag"></span>
+        NAMASKARA &bull; JAI KARNATAKA
+      </div>
+      <h1>Ondu nadu.<br><span>Ondu bhasha.</span></h1>
+      <p>
+        Swagatha! A proud digital home celebrating Kannada language, rich heritage, iconic places, and timeless arts — uniting Kannadigas across Karnataka and around the world.
+      </p>
+      <div class="hero-buttons">
+        <a href="#explore" class="btn-primary">Explore Karnataka</a>
+        <a href="#language" class="btn-secondary">Learn &amp; Connect</a>
+      </div>
+    </div>
+
+    <!-- Right Card with Yellow & Red Karnataka Flag Border -->
+    <div class="hero-visual-wrapper">
+      <div class="hero-visual">
+        <!-- Fallback Karnataka Flag Showcase -->
+        <div class="flag-showcase">
+          <div class="top-yellow"></div>
+          <div class="bottom-red"></div>
+        </div>
+        <!-- palace.jpg upload maadidre flag mele photo kaanisutte -->
+        <img src="palace.jpg" alt="Mysore Palace Illumination" onerror="this.style.display='none'">
+        <div class="visual-overlay">
+          <h3>Arishina &bull; Kumkuma &bull; Karnataka</h3>
+          <p>One State. Many Worlds. Pride of every Kannadiga.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three Core Pillars -->
+  <section class="pillars" id="explore">
+    <div class="section-header">
+      <span>OUR HERITAGE</span>
+      <h2>Discover the Spirit of Karnataka</h2>
+      <p>From classical literature to architectural marvels, explore what makes our land truly extraordinary.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card" id="language">
+        <div class="card-icon">ಕ</div>
+        <h3>Kannada Language</h3>
+        <p>Over 2,000 years of rich literary history, eight Jnanpith awards, and a script celebrated as the queen of all scripts.</p>
+      </div>
+
+      <div class="card" id="places">
+        <div class="card-icon">🏛️</div>
+        <h3>Iconic Places</h3>
+        <p>From the stone chariots of Hampi and royal Mysuru to the misty hills of Kodagu and coastal Gokarna.</p>
+      </div>
+
+      <div class="card" id="arts">
+        <div class="card-icon">🎭</div>
+        <h3>Culture &amp; Arts</h3>
+        <p>Vibrant Yakshagana performances, Carnatic &amp; Hindustani music, traditional crafts, and timeless festivals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div>&copy; 2026 <strong>thekannadiga01</strong>. All rights reserved.</div>
+    <div class="footer-flag">
+      <span class="mini-flag"></span>
+      Sirigannadam Gelge &bull; Sirigannadam Balge
+    </div>
+  </footer>
+
+</body>
+</html>
