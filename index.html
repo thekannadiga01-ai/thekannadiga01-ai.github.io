@@ -14,9 +14,15 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; }
 
+    /* Split-Screen Login Gate with Autoplay Video */
     #siteGate { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; background: var(--white); }
-    .gate-left { background: #e2e0d8; overflow: hidden; min-height: 100vh; }
-    .gate-left img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gate-left { position: relative; background: #0f172a; overflow: hidden; min-height: 100vh; }
+    .gate-left video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .gate-right { display: flex; align-items: center; justify-content: center; padding: 2rem 8%; background: var(--white); }
     .gate-card { width: 100%; max-width: 380px; text-align: center; }
     .badge { display: inline-block; background: #eff6ff; color: var(--blue); font-size: 0.72rem; font-weight: 800; padding: 0.35rem 0.9rem; border-radius: 20px; margin-bottom: 0.9rem; }
@@ -35,8 +41,8 @@
     .btn-sec { background: #fff; color: var(--dark); border: 1px solid var(--bdr); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
 
     @media (max-width: 800px) {
-      #siteGate { grid-template-columns: 1fr; grid-template-rows: 190px 1fr; }
-      .gate-left { min-height: 190px; height: 190px; }
+      #siteGate { grid-template-columns: 1fr; grid-template-rows: 210px 1fr; }
+      .gate-left { min-height: 210px; height: 210px; }
       .gate-right { padding: 1.8rem 1.4rem; align-items: flex-start; }
     }
 
@@ -72,7 +78,7 @@
     th { background: #eff6ff; color: var(--blue); }
 
     .cam-box { margin-top: 0.8rem; padding: 0.9rem; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; text-align: center; }
-    video { width: 100%; max-width: 240px; border-radius: 8px; background: #000; display: none; margin: 0 auto 0.5rem auto; }
+    .cam-box video { width: 100%; max-width: 240px; border-radius: 8px; background: #000; display: none; margin: 0 auto 0.5rem auto; }
     img.face-thumb { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blue); }
 
     footer { background: #fff; border-top: 1px solid var(--bdr); padding: 1.8rem 6%; text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 2rem; }
@@ -80,10 +86,12 @@
 </head>
 <body>
 
-  <!-- 1. SPLIT-SCREEN LOGIN -->
+  <!-- 1. SPLIT-SCREEN LOGIN WITH VIDEO -->
   <div id="siteGate">
     <div class="gate-left">
-      <img src="login-bg.jpg" onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4065876/pexels-photo-4065876.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2';" alt="Workspace" />
+      <video autoplay muted loop playsinline poster="login-bg.jpg">
+        <source src="https://cdn.dribbble.com/userupload/10711457/file/original-273186925f8f3277fa8a4f313ad7ea1d.mp4" type="video/mp4" />
+      </video>
     </div>
     <div class="gate-right">
       <div class="gate-card">
@@ -206,7 +214,7 @@
           </div>
         </div>
 
-        <!-- 3. ADD CLIENT STOCK RECEIVED (Updates Closing Stock for Operator) -->
+        <!-- 3. ADD CLIENT STOCK RECEIVED -->
         <div id="tStock" class="mod">
           <h3 style="margin-bottom:0.8rem;">Update Client Stock Received (Updates Operator Closing Stock)</h3>
           <form class="form-grid" onsubmit="addAdminStock(event)">
