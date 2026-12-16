@@ -31,68 +31,34 @@
       overflow-x: hidden;
     }
 
-    /* =========================================================
-       KARNATAKA 3-SECOND WELCOME SPLASH (YELLOW & RED THEME)
-       ========================================================= */
+    /* KARNATAKA 3-SECOND WELCOME SPLASH */
     #karnatakaSplash {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: linear-gradient(180deg, #facc15 0%, #eab308 46%, #dc2626 54%, #991b1b 100%);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      text-align: center;
-      z-index: 9999;
-      overflow: hidden;
-      padding: 1.5rem;
+      display: none; align-items: center; justify-content: center; flex-direction: column;
+      text-align: center; z-index: 9999; overflow: hidden; padding: 1.5rem;
       animation: splashFadeOut 3s ease-in-out forwards;
     }
-
     @keyframes splashFadeOut {
-      0% { opacity: 0; }
-      10% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { opacity: 0; visibility: hidden; }
+      0% { opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; visibility: hidden; }
     }
-
-    #kannadaFloatLayer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
+    #kannadaFloatLayer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .kn-float {
-      position: absolute;
-      bottom: -60px;
-      font-family: 'Noto Sans Kannada', sans-serif;
-      font-weight: 900;
-      color: rgba(255, 255, 255, 0.34);
+      position: absolute; bottom: -60px; font-family: 'Noto Sans Kannada', sans-serif;
+      font-weight: 900; color: rgba(255, 255, 255, 0.34);
       text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      animation: floatUpKannada 3s linear forwards;
-      user-select: none;
+      animation: floatUpKannada 3s linear forwards; user-select: none;
     }
     @keyframes floatUpKannada {
       0% { transform: translateY(0) rotate(-8deg) scale(0.7); opacity: 0; }
-      20% { opacity: 0.9; }
-      85% { opacity: 0.85; }
+      20% { opacity: 0.9; } 85% { opacity: 0.85; }
       100% { transform: translateY(-110vh) rotate(12deg) scale(1.25); opacity: 0; }
     }
-
     .ka-emblem-wrap {
-      position: relative;
-      z-index: 3;
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.22);
-      backdrop-filter: blur(8px);
-      border: 3px solid #fef08a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1rem;
-      box-shadow: 0 0 35px rgba(250, 204, 21, 0.65);
+      position: relative; z-index: 3; width: 110px; height: 110px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.22); backdrop-filter: blur(8px);
+      border: 3px solid #fef08a; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem; box-shadow: 0 0 35px rgba(250, 204, 21, 0.65);
       animation: emblemSpinPulse 3s ease-in-out forwards;
     }
     @keyframes emblemSpinPulse {
@@ -101,10 +67,8 @@
       75% { transform: scale(1.0) rotate(0deg); opacity: 1; }
       100% { transform: scale(0.6) rotate(15deg); opacity: 0; }
     }
-
     .ka-zoom-box {
-      position: relative;
-      z-index: 3;
+      position: relative; z-index: 3;
       animation: bharathZoomInOut 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes bharathZoomInOut {
@@ -113,207 +77,94 @@
       68% { transform: scale(1.0); opacity: 1; letter-spacing: 0.5px; }
       100% { transform: scale(0.45); opacity: 0; }
     }
-
     .ka-welcome-title {
-      font-size: clamp(1.9rem, 5vw, 3.4rem);
-      font-weight: 900;
-      color: #ffffff;
+      font-size: clamp(1.9rem, 5vw, 3.4rem); font-weight: 900; color: #ffffff;
       text-shadow: 0 4px 18px rgba(127, 29, 29, 0.75), 0 0 25px rgba(250, 204, 21, 0.5);
       margin-bottom: 0.4rem;
     }
     .ka-world-sub {
-      display: inline-block;
-      font-size: clamp(1.25rem, 3.5vw, 2.2rem);
-      font-weight: 900;
-      padding: 0.35rem 1.4rem;
-      border-radius: 40px;
+      display: inline-block; font-size: clamp(1.25rem, 3.5vw, 2.2rem); font-weight: 900;
+      padding: 0.35rem 1.4rem; border-radius: 40px;
       background: linear-gradient(90deg, #dc2626 0%, #facc15 100%);
-      color: #0f172a;
-      border: 2px solid #ffffff;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-      margin-top: 0.35rem;
+      color: #0f172a; border: 2px solid #ffffff;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); margin-top: 0.35rem;
     }
     .ka-tagline {
-      margin-top: 0.75rem;
-      font-family: 'Noto Sans Kannada', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #fef08a;
+      margin-top: 0.75rem; font-family: 'Noto Sans Kannada', sans-serif;
+      font-size: 1.15rem; font-weight: 800; color: #fef08a;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
     }
 
-    /* =========================================================
-       MODERN ANIMATED SPLIT-SCREEN LOGIN
-       ========================================================= */
-    #siteGate {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      background: var(--white);
-      overflow: hidden;
-    }
-
+    /* SPLIT-SCREEN LOGIN */
+    #siteGate { min-height: 100vh; display: grid; grid-template-columns: 1.15fr 0.85fr; background: var(--white); overflow: hidden; }
     .gate-left {
-      position: relative;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #2563eb 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 3rem 3.5rem;
-      color: #fff;
-      overflow: hidden;
+      position: relative; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #2563eb 100%);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 3rem 3.5rem; color: #fff; overflow: hidden;
     }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(55px);
-      opacity: 0.55;
-      animation: floatOrb 9s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
+    .orb { position: absolute; border-radius: 50%; filter: blur(55px); opacity: 0.55; animation: floatOrb 9s ease-in-out infinite alternate; pointer-events: none; }
     .orb-1 { width: 340px; height: 340px; background: #38bdf8; top: -60px; left: -60px; }
     .orb-2 { width: 300px; height: 300px; background: #818cf8; bottom: -50px; right: -40px; animation-delay: 2.5s; }
     .orb-3 { width: 220px; height: 220px; background: #34d399; top: 45%; left: 50%; animation-delay: 4s; }
-
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(25px, -30px) scale(1.08); }
       100% { transform: translate(-20px, 20px) scale(0.95); }
     }
-
     .brand-pill {
-      position: relative;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 0.5rem 1rem;
-      border-radius: 30px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      width: fit-content;
+      position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2); padding: 0.5rem 1rem;
+      border-radius: 30px; font-size: 0.78rem; font-weight: 700; width: fit-content;
     }
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px #34d399;
-      animation: pulse 1.8s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.5); opacity: 0.5; }
-    }
-
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.5; } }
     .showcase-center { position: relative; z-index: 2; max-width: 480px; }
     .showcase-center h1 { font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
     .showcase-center p { font-size: 0.98rem; color: rgba(255, 255, 255, 0.82); margin-bottom: 2rem; }
-
     .preview-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .glass-stat {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 16px;
-      padding: 1.1rem;
-      animation: cardHoverFloat 5s ease-in-out infinite;
+      background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 16px;
+      padding: 1.1rem; animation: cardHoverFloat 5s ease-in-out infinite;
     }
     .glass-stat:nth-child(2) { animation-delay: 1.5s; }
-    @keyframes cardHoverFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
+    @keyframes cardHoverFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
     .glass-stat .gs-top { font-size: 0.75rem; color: rgba(255,255,255,0.75); font-weight: 600; }
     .glass-stat .gs-val { font-size: 1.35rem; font-weight: 800; margin-top: 0.2rem; }
-    .glass-stat .gs-tag {
-      display: inline-block;
-      margin-top: 0.4rem;
-      font-size: 0.7rem;
-      background: rgba(52, 211, 153, 0.22);
-      color: #6ee7b7;
-      padding: 0.15rem 0.55rem;
-      border-radius: 12px;
-      font-weight: 700;
-    }
-
+    .glass-stat .gs-tag { display: inline-block; margin-top: 0.4rem; font-size: 0.7rem; background: rgba(52, 211, 153, 0.22); color: #6ee7b7; padding: 0.15rem 0.55rem; border-radius: 12px; font-weight: 700; }
     .showcase-foot { position: relative; z-index: 2; font-size: 0.8rem; color: rgba(255, 255, 255, 0.65); }
 
     .gate-right { display: flex; align-items: center; justify-content: center; padding: 2.5rem 8%; background: var(--white); }
     .gate-card { width: 100%; max-width: 390px; animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-    @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(30px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
     .logo-mark {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--blue), var(--indigo));
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.2rem;
-      margin-bottom: 1.2rem;
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--indigo)); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.2rem; margin-bottom: 1.2rem;
       box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
     }
     .gate-card h2 { font-size: 1.65rem; font-weight: 800; color: var(--dark); margin-bottom: 0.25rem; }
     .gate-card p.sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.8rem; }
-
     .input-group { position: relative; margin-bottom: 1.15rem; text-align: left; }
     .input-group label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--dark); margin-bottom: 0.35rem; }
     .input-wrap { position: relative; display: flex; align-items: center; }
     .input-wrap input {
-      width: 100%;
-      padding: 0.85rem 2.8rem 0.85rem 1rem;
-      background: var(--inp);
-      border: 1.5px solid transparent;
-      border-radius: 12px;
-      color: var(--dark);
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: all 0.25s ease;
+      width: 100%; padding: 0.85rem 2.8rem 0.85rem 1rem; background: var(--inp);
+      border: 1.5px solid transparent; border-radius: 12px; color: var(--dark);
+      font-family: inherit; font-size: 0.95rem; font-weight: 600; transition: all 0.25s ease;
     }
-    .input-wrap input:focus {
-      outline: none;
-      background: #fff;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
-    }
+    .input-wrap input:focus { outline: none; background: #fff; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); }
     .eye-btn { position: absolute; right: 0.85rem; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; }
-
     .login-submit {
-      width: 100%;
-      padding: 0.92rem;
-      border-radius: 12px;
-      border: none;
+      width: 100%; padding: 0.92rem; border-radius: 12px; border: none;
       background: linear-gradient(135deg, var(--blue) 0%, var(--indigo) 100%);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 0.4rem;
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
-      transition: transform 0.2s ease;
+      color: #fff; font-family: inherit; font-size: 0.98rem; font-weight: 700;
+      cursor: pointer; margin-top: 0.4rem; box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
     }
-    .login-submit:hover { transform: translateY(-2px); }
-
     .shake { animation: shakeBox 0.4s ease; }
-    @keyframes shakeBox {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      75% { transform: translateX(8px); }
-    }
+    @keyframes shakeBox { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 
     @media (max-width: 880px) {
       #siteGate { grid-template-columns: 1fr; }
@@ -324,159 +175,61 @@
       .gate-right { padding: 2rem 1.5rem 3rem 1.5rem; }
     }
 
-    /* =========================================================
-       STYLISH HOME PAGE & PROTECTED PORTAL
-       ========================================================= */
+    /* MAIN PORTAL */
     #protectedApp { display: none; }
-
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.95rem 6%;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--bdr);
-      position: sticky;
-      top: 0;
-      z-index: 99;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.95rem 6%; background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--bdr);
+      position: sticky; top: 0; z-index: 99; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--dark);
-      cursor: pointer;
-    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-size: 1.05rem; font-weight: 800; color: var(--dark); cursor: pointer; }
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 34px; height: 34px; border-radius: 9px;
       background: linear-gradient(135deg, #facc15 0%, #dc2626 100%);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 0.95rem;
-      box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.95rem; box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
     }
     .brand span { color: var(--blue); }
     nav { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 
     .btn { background: var(--blue); color: #fff; padding: 0.78rem 1.4rem; border-radius: 10px; border: none; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: 0.2s; }
-    .btn:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .btn:hover { background: var(--blue-dark); }
     .btn:disabled { opacity: 0.6; }
-    .btn-out { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.55rem 1.05rem; border-radius: 9px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
-    .btn-out:hover { background: #dbeafe; }
+    .btn-out { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.55rem 1.05rem; border-radius: 9px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .btn-red { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.55rem 0.95rem; border-radius: 9px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .btn-del { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
     .btn-sec { background: #fff; color: var(--dark); border: 1px solid var(--bdr); padding: 0.55rem 1.1rem; border-radius: 9px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
 
-    /* Stylish Split Hero Section with High-Res Images */
     .stylish-hero {
-      position: relative;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1e3a8a 100%);
-      color: #fff;
-      padding: 4.5rem 6%;
-      overflow: hidden;
+      position: relative; background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1e3a8a 100%);
+      color: #fff; padding: 4.5rem 6%; overflow: hidden;
     }
     .stylish-hero::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
       background: linear-gradient(90deg, #facc15 0%, #facc15 50%, #dc2626 50%, #dc2626 100%);
     }
-    .hero-grid {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 3rem;
-      align-items: center;
-    }
+    .hero-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
     .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(250, 204, 21, 0.16);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      color: #fde047;
-      padding: 0.38rem 0.95rem;
-      border-radius: 30px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.7px;
-      margin-bottom: 1.1rem;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047; padding: 0.38rem 0.95rem; border-radius: 30px;
+      font-size: 0.76rem; font-weight: 800; margin-bottom: 1.1rem;
     }
-    .hero-left h1 {
-      font-size: clamp(2rem, 3.8vw, 3.2rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 1rem;
-      letter-spacing: -0.5px;
-    }
-    .hero-left h1 span {
-      background: linear-gradient(90deg, #fde047, #60a5fa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-left p {
-      color: #cbd5e1;
-      font-size: 1.04rem;
-      margin-bottom: 1.8rem;
-      max-width: 560px;
-    }
-    .hero-tags {
-      display: flex;
-      gap: 0.7rem;
-      flex-wrap: wrap;
-    }
-    .h-tag {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 0.45rem 0.9rem;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #f8fafc;
-    }
+    .hero-left h1 { font-size: clamp(2rem, 3.8vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+    .hero-left h1 span { background: linear-gradient(90deg, #fde047, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-left p { color: #cbd5e1; font-size: 1.04rem; margin-bottom: 1.8rem; max-width: 560px; }
+    .hero-tags { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+    .h-tag { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); padding: 0.45rem 0.9rem; border-radius: 10px; font-size: 0.82rem; font-weight: 600; color: #f8fafc; }
 
-    /* Hero Image Collage */
-    .hero-visual {
-      position: relative;
-    }
-    .hero-main-img {
-      width: 100%;
-      height: 360px;
-      object-fit: cover;
-      border-radius: 22px;
-      border: 3px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
-    }
+    .hero-visual { position: relative; }
+    .hero-main-img { width: 100%; height: 360px; object-fit: cover; border-radius: 22px; border: 3px solid rgba(255, 255, 255, 0.18); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45); }
     .hero-float-card {
-      position: absolute;
-      bottom: -18px;
-      left: -18px;
-      background: rgba(255, 255, 255, 0.96);
-      color: var(--dark);
-      padding: 0.9rem 1.2rem;
-      border-radius: 16px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
+      position: absolute; bottom: -18px; left: -18px; background: rgba(255, 255, 255, 0.96);
+      color: var(--dark); padding: 0.9rem 1.2rem; border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25); display: flex; align-items: center; gap: 0.8rem;
     }
-    .hero-float-card img {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      object-fit: cover;
-    }
+    .hero-float-card img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; }
 
     @media (max-width: 880px) {
       .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
@@ -484,24 +237,11 @@
       .hero-float-card { left: 10px; bottom: -14px; }
     }
 
-    /* Corporate Metrics Strip */
-    .metrics-strip {
-      max-width: 1180px;
-      margin: -1.8rem auto 0 auto;
-      padding: 0 6%;
-      position: relative;
-      z-index: 5;
-    }
+    .metrics-strip { max-width: 1180px; margin: -1.8rem auto 0 auto; padding: 0 6%; position: relative; z-index: 5; }
     .metrics-box {
-      background: #fff;
-      border: 1px solid var(--bdr);
-      border-radius: 18px;
-      padding: 1.5rem 2rem;
+      background: #fff; border: 1px solid var(--bdr); border-radius: 18px; padding: 1.5rem 2rem;
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1.2rem;
-      text-align: center;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.2rem; text-align: center;
     }
     .m-item h4 { font-size: 1.55rem; font-weight: 800; color: var(--blue); }
     .m-item span { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
@@ -512,52 +252,20 @@
     .sec-head h2 { font-size: 1.9rem; font-weight: 800; color: var(--dark); }
     .sec-head p { color: var(--muted); font-size: 0.98rem; max-width: 580px; margin: 0.3rem auto 0 auto; }
 
-    /* Stylish Photo Service Cards */
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.6rem; }
-    .srv-card {
-      background: #fff;
-      border: 1px solid var(--bdr);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .srv-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.12);
-    }
-    .srv-card img {
-      width: 100%;
-      height: 195px;
-      object-fit: cover;
-      display: block;
-    }
+    .srv-card { background: #fff; border: 1px solid var(--bdr); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .srv-card img { width: 100%; height: 195px; object-fit: cover; display: block; }
     .srv-body { padding: 1.5rem; }
-    .srv-tag {
-      display: inline-block;
-      background: #eff6ff;
-      color: var(--blue);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 0.25rem 0.7rem;
-      border-radius: 20px;
-      margin-bottom: 0.6rem;
-    }
+    .srv-tag { display: inline-block; background: #eff6ff; color: var(--blue); font-size: 0.72rem; font-weight: 800; padding: 0.25rem 0.7rem; border-radius: 20px; margin-bottom: 0.6rem; }
     .srv-body h3 { font-size: 1.18rem; font-weight: 800; margin-bottom: 0.45rem; color: var(--dark); }
     .srv-body p { color: var(--muted); font-size: 0.92rem; }
 
-    /* Company Info Banner */
     .info-banner {
       background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
-      border: 1px solid #bfdbfe;
-      border-radius: 20px;
-      padding: 2.2rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      border: 1px solid #bfdbfe; border-radius: 20px; padding: 2.2rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;
     }
-    .info-col h4 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--blue); font-weight: 800; margin-bottom: 0.4rem; }
+    .info-col h4 { font-size: 0.82rem; text-transform: uppercase; color: var(--blue); font-weight: 800; margin-bottom: 0.4rem; }
     .info-col p { font-size: 0.95rem; font-weight: 600; color: var(--dark); }
 
     /* Admin Portal Box */
@@ -571,6 +279,16 @@
     .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
     .mod { display: none; }
     .mod.active { display: block; }
+
+    .smart-panel {
+      background: #f8fafc; border: 1px solid var(--bdr); border-radius: 12px;
+      padding: 1.2rem; margin-bottom: 1.2rem;
+    }
+    .range-bar {
+      display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center;
+      margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px dashed #cbd5e1;
+    }
+    .range-bar input { width: 95px; padding: 0.55rem 0.7rem; background: #fff; border: 1px solid var(--bdr); border-radius: 8px; font-weight: 700; }
 
     .msg { margin-top: 0.8rem; font-size: 0.85rem; font-weight: 700; padding: 0.6rem 0.9rem; border-radius: 8px; display: none; }
     .ok { background: #ecfdf5; color: var(--ok); border: 1px solid #a7f3d0; }
@@ -594,14 +312,12 @@
   <!-- KARNATAKA 3-SECOND WELCOME SPLASH SCREEN -->
   <div id="karnatakaSplash">
     <div id="kannadaFloatLayer"></div>
-
     <div class="ka-emblem-wrap">
       <svg width="64" height="64" viewBox="0 0 100 100" fill="none">
         <path d="M46 10 L62 18 L68 35 L76 48 L66 68 L58 88 L44 92 L34 78 L28 58 L36 38 L38 22 Z" fill="#facc15" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
         <circle cx="51" cy="52" r="9" fill="#dc2626"/>
       </svg>
     </div>
-
     <div class="ka-zoom-box">
       <div class="ka-welcome-title">Welcome Bharath K R</div>
       <div class="ka-world-sub">Kannadiga World</div>
@@ -615,33 +331,16 @@
       <div class="orb orb-1"></div>
       <div class="orb orb-2"></div>
       <div class="orb orb-3"></div>
-
-      <div class="brand-pill">
-        <span class="pulse-dot"></span>
-        KBFS CLOUD OPERATIONS • BENGALURU
-      </div>
-
+      <div class="brand-pill"><span class="pulse-dot"></span>KBFS CLOUD OPERATIONS • BENGALURU</div>
       <div class="showcase-center">
         <h1>Kannadiga Beverages &amp; Facility Services</h1>
         <p>Smart corporate beverage operations, real-time stock tracking, 8-channel vending telemetry, and AI biometric attendance.</p>
-
         <div class="preview-cards">
-          <div class="glass-stat">
-            <div class="gs-top">AI Biometric Attendance</div>
-            <div class="gs-val">100% Verified</div>
-            <span class="gs-tag">● Live Face Match</span>
-          </div>
-          <div class="glass-stat">
-            <div class="gs-top">Google Sheet Sync</div>
-            <div class="gs-val">Real-Time</div>
-            <span class="gs-tag">● Auto Closing Stock</span>
-          </div>
+          <div class="glass-stat"><div class="gs-top">AI Biometric Attendance</div><div class="gs-val">100% Verified</div><span class="gs-tag">● Live Face Match</span></div>
+          <div class="glass-stat"><div class="gs-top">Google Sheet Sync</div><div class="gs-val">Real-Time</div><span class="gs-tag">● Auto Closing Stock</span></div>
         </div>
       </div>
-
-      <div class="showcase-foot">
-        © 2026 Kannadiga Beverages &amp; Facility Services • Electronic City, Bengaluru
-      </div>
+      <div class="showcase-foot">© 2026 Kannadiga Beverages &amp; Facility Services • Electronic City, Bengaluru</div>
     </div>
 
     <div class="gate-right">
@@ -649,15 +348,11 @@
         <div class="logo-mark">KB</div>
         <h2>Welcome Back</h2>
         <p class="sub">Sign in to Kannadiga Beverages Admin Portal</p>
-
         <form onsubmit="unlockPortal(event)">
           <div class="input-group">
             <label>Admin User ID</label>
-            <div class="input-wrap">
-              <input type="text" id="adminUser" placeholder="Enter your admin ID" autocomplete="username" required />
-            </div>
+            <div class="input-wrap"><input type="text" id="adminUser" placeholder="Enter your admin ID" autocomplete="username" required /></div>
           </div>
-
           <div class="input-group">
             <label>Password</label>
             <div class="input-wrap">
@@ -665,7 +360,6 @@
               <button type="button" class="eye-btn" onclick="togglePass()" title="Show/Hide Password">👁️</button>
             </div>
           </div>
-
           <button type="submit" class="login-submit">Sign In to Workspace →</button>
           <div id="gateErr" class="msg err">Invalid Admin User ID or Password.</div>
         </form>
@@ -701,7 +395,6 @@
               <div class="h-tag">🛡️ 100% Hygiene &amp; Compliance</div>
             </div>
           </div>
-
           <div class="hero-visual">
             <img class="hero-main-img" src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Corporate Coffee Vending Service" />
             <div class="hero-float-card">
@@ -715,7 +408,6 @@
         </div>
       </div>
 
-      <!-- Corporate Metrics Strip -->
       <div class="metrics-strip">
         <div class="metrics-box">
           <div class="m-item"><h4>8+</h4><span>Beverage Varieties</span></div>
@@ -725,13 +417,11 @@
         </div>
       </div>
 
-      <!-- Stylish Photo Service Cards -->
       <section>
         <div class="sec-head">
           <h2>Our Core Corporate Services</h2>
           <p>Precision-managed beverage stations and trained workforce tailored for high-volume corporate campuses.</p>
         </div>
-
         <div class="grid-3">
           <div class="srv-card">
             <img src="https://images.pexels.com/photos/4348401/pexels-photo-4348401.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Vending Machine Operations" />
@@ -741,7 +431,6 @@
               <p>Commercial coffee &amp; tea machine installation, precision calibration, daily sanitization, and preventive maintenance.</p>
             </div>
           </div>
-
           <div class="srv-card">
             <img src="https://images.pexels.com/photos/894695/pexels-photo-894695.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Fresh Coffee Beans & Milk Supply" />
             <div class="srv-body">
@@ -750,7 +439,6 @@
               <p>Uninterrupted daily delivery of fresh milk, roasted coffee beans, premium tea powder, sugar, and eco-friendly cups.</p>
             </div>
           </div>
-
           <div class="srv-card">
             <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Facility Workforce Support" />
             <div class="srv-body">
@@ -762,21 +450,11 @@
         </div>
       </section>
 
-      <!-- Company Info Banner -->
       <section style="padding-top:1rem;">
         <div class="info-banner">
-          <div class="info-col">
-            <h4>Registered Headquarters</h4>
-            <p>Electronic City Phase I, Bengaluru, Karnataka – 560100, India</p>
-          </div>
-          <div class="info-col">
-            <h4>Enterprise Coverage</h4>
-            <p>IT Parks, Biotech Campuses, Corporate Offices &amp; Hospitality Hubs</p>
-          </div>
-          <div class="info-col">
-            <h4>Operations Desk</h4>
-            <p>thekannadiga01@gmail.com</p>
-          </div>
+          <div class="info-col"><h4>Registered Headquarters</h4><p>Electronic City Phase I, Bengaluru, Karnataka – 560100, India</p></div>
+          <div class="info-col"><h4>Enterprise Coverage</h4><p>IT Parks, Biotech Campuses, Corporate Offices &amp; Hospitality Hubs</p></div>
+          <div class="info-col"><h4>Operations Desk</h4><p>thekannadiga01@gmail.com</p></div>
         </div>
       </section>
     </div>
@@ -835,14 +513,46 @@
           </div>
         </div>
 
-        <!-- 2. CLIENTS & MACHINES -->
+        <!-- 2. SMART BULK CLIENTS & MACHINES -->
         <div id="tClients" class="mod">
-          <h3 style="margin-bottom:0.8rem;">Add New Client Site &amp; Machine Number</h3>
-          <form class="form-grid" onsubmit="addClientMachine(event)">
-            <div><label>Client Site Name</label><input type="text" id="newClient" placeholder="e.g. Syngene Park" required /></div>
-            <div><label>Machine Number / ID</label><input type="text" id="newMachine" placeholder="e.g. VM-01" required /></div>
-            <div><button type="submit" id="btnAddCm" class="btn" style="width:100%;">+ Add Client &amp; Machine</button></div>
-          </form>
+          <h3 style="margin-bottom:0.6rem;">Smart Client &amp; Bulk Machine Setup</h3>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:1rem;">
+            Select an existing client (or type a new client name), then enter multiple machines separated by commas (e.g., <strong>VM-01, VM-02, VM-03</strong>) or use the Auto-Range generator below.
+          </p>
+
+          <div class="smart-panel">
+            <form onsubmit="addBulkMachines(event)">
+              <div class="form-grid">
+                <div>
+                  <label>1. Select Existing Client</label>
+                  <select id="existClientSel" class="client-dd" onchange="pickExistingClient()">
+                    <option value="">-- New Client (Type Next) --</option>
+                  </select>
+                </div>
+                <div>
+                  <label>2. Client Site Name</label>
+                  <input type="text" id="newClient" placeholder="e.g. Syngene Park" required />
+                </div>
+                <div>
+                  <label>3. Machine Numbers (Comma separated)</label>
+                  <input type="text" id="newMachine" placeholder="e.g. VM-01, VM-02, VM-03" required />
+                </div>
+                <div>
+                  <button type="submit" id="btnAddCm" class="btn" style="width:100%;">+ Save All Machines</button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Quick Range Generator -->
+            <div class="range-bar">
+              <span style="font-size:0.8rem; font-weight:800; color:var(--blue);">⚡ Quick Auto-Fill Range:</span>
+              <input type="text" id="rngPrefix" value="VM" placeholder="Prefix (VM)" />
+              <input type="number" id="rngStart" value="1" min="1" placeholder="From (1)" />
+              <input type="number" id="rngEnd" value="5" min="1" placeholder="To (5)" />
+              <button type="button" class="btn-out" onclick="fillMachineRange()">Fill Numbers ↑</button>
+            </div>
+          </div>
+
           <div id="msgCm" class="msg"></div>
 
           <div class="tbl-wrap">
@@ -926,9 +636,7 @@
       }
 
       splash.style.display = 'flex';
-      setTimeout(() => {
-        splash.style.display = 'none';
-      }, 3000);
+      setTimeout(() => { splash.style.display = 'none'; }, 3000);
     }
 
     function unlockPortal(e) {
@@ -993,7 +701,8 @@
       const uniqueClients = [...new Set(["Syngene Park", "Wipro Campus", "HCLTech", "Bosch", ...cms.map(x => x.client)])];
       document.querySelectorAll('.client-dd').forEach(sel => {
         const cur = sel.value;
-        sel.innerHTML = '<option value="">-- Select Client --</option>' + uniqueClients.map(c => `<option value="${c}">${c}</option>`).join('');
+        const firstLabel = (sel.id === 'existClientSel') ? '-- Pick Existing Client --' : '-- Select Client --';
+        sel.innerHTML = `<option value="">${firstLabel}</option>` + uniqueClients.map(c => `<option value="${c}">${c}</option>`).join('');
         if (cur) sel.value = cur;
       });
 
@@ -1016,6 +725,61 @@
             <td><button type="button" class="btn-del" onclick="deleteOperator('${o.userId.replace(/'/g, "\\'")}', '${o.name.replace(/'/g, "\\'")}')">🗑️ Delete</button></td>
           </tr>`).join('')
         : '<tr><td colspan="6" style="color:var(--muted);">No operators created yet.</td></tr>';
+    }
+
+    function pickExistingClient() {
+      const val = document.getElementById('existClientSel').value;
+      if (val) document.getElementById('newClient').value = val;
+    }
+
+    function fillMachineRange() {
+      const prefix = (document.getElementById('rngPrefix').value.trim() || "VM").toUpperCase();
+      const start = parseInt(document.getElementById('rngStart').value) || 1;
+      const end = parseInt(document.getElementById('rngEnd').value) || 1;
+      if (end < start || (end - start) > 50) {
+        alert("Please enter a valid range (max 50 machines at once).");
+        return;
+      }
+      const list = [];
+      for (let i = start; i <= end; i++) {
+        list.push(`${prefix}-${String(i).padStart(2, '0')}`);
+      }
+      document.getElementById('newMachine').value = list.join(', ');
+    }
+
+    async function addBulkMachines(e) {
+      e.preventDefault();
+      const client = document.getElementById('newClient').value.trim();
+      const raw = document.getElementById('newMachine').value;
+      const machines = raw.split(',').map(m => m.trim().toUpperCase()).filter(Boolean);
+
+      if (!client || machines.length === 0) return;
+
+      const btn = document.getElementById('btnAddCm');
+      const old = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = `Saving ${machines.length} machines...`;
+
+      try {
+        for (const machine of machines) {
+          await fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({ type: "AddClientMachine", client, machine })
+          });
+          if (!serverData.clientMachines) serverData.clientMachines = [];
+          serverData.clientMachines.push({ client, machine });
+        }
+        document.getElementById('newMachine').value = '';
+        renderAll();
+        showMsg('msgCm', `✓ Added ${machines.length} machine(s) to ${client}!`, true);
+      } catch (err) {
+        showMsg('msgCm', "⚠ Network Error", false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = old;
+      }
     }
 
     async function startAdminCam() {
@@ -1088,18 +852,6 @@
       if (!confirm(`Delete operator "${name}" (${userId})?`)) return;
       postSheet({ type: "DeleteOperator", userId: userId }, null, 'msgOp', () => {
         serverData.operators = (serverData.operators || []).filter(o => o.userId.toLowerCase() !== userId.toLowerCase());
-        renderAll();
-      });
-    }
-
-    function addClientMachine(e) {
-      e.preventDefault();
-      const client = document.getElementById('newClient').value.trim();
-      const machine = document.getElementById('newMachine').value.trim().toUpperCase();
-      postSheet({ type: "AddClientMachine", client, machine }, 'btnAddCm', 'msgCm', () => {
-        if (!serverData.clientMachines) serverData.clientMachines = [];
-        serverData.clientMachines.push({ client, machine });
-        e.target.reset();
         renderAll();
       });
     }
