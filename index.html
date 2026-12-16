@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,28 +8,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
-      --white: #ffffff;
-      --inp: #f1f5f9;
-      --blue: #2563eb;
-      --blue-dark: #1d4ed8;
-      --indigo: #4f46e5;
-      --dark: #0f172a;
-      --muted: #475569;
-      --bdr: #e2e8f0;
-      --ok: #059669;
-      --err: #dc2626;
-      --gold: #facc15;
+      --bg: #f8fafc; --white: #ffffff; --inp: #f1f5f9; --blue: #2563eb;
+      --blue-dark: #1d4ed8; --indigo: #4f46e5; --dark: #0f172a;
+      --muted: #475569; --bdr: #e2e8f0; --ok: #059669; --err: #dc2626;
     }
-
     * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-    body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', sans-serif;
-      background: var(--bg);
-      color: var(--dark);
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
+    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.65; overflow-x: hidden; }
 
     /* KARNATAKA 3-SECOND WELCOME SPLASH */
     #karnatakaSplash {
@@ -39,9 +23,7 @@
       text-align: center; z-index: 9999; overflow: hidden; padding: 1.5rem;
       animation: splashFadeOut 3s ease-in-out forwards;
     }
-    @keyframes splashFadeOut {
-      0% { opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; visibility: hidden; }
-    }
+    @keyframes splashFadeOut { 0% { opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
     #kannadaFloatLayer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .kn-float {
       position: absolute; bottom: -60px; font-family: 'Noto Sans Kannada', sans-serif;
@@ -67,33 +49,21 @@
       75% { transform: scale(1.0) rotate(0deg); opacity: 1; }
       100% { transform: scale(0.6) rotate(15deg); opacity: 0; }
     }
-    .ka-zoom-box {
-      position: relative; z-index: 3;
-      animation: bharathZoomInOut 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .ka-zoom-box { position: relative; z-index: 3; animation: bharathZoomInOut 3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes bharathZoomInOut {
       0% { transform: scale(0.35); opacity: 0; letter-spacing: -2px; }
       35% { transform: scale(1.18); opacity: 1; letter-spacing: 1.5px; }
       68% { transform: scale(1.0); opacity: 1; letter-spacing: 0.5px; }
       100% { transform: scale(0.45); opacity: 0; }
     }
-    .ka-welcome-title {
-      font-size: clamp(1.9rem, 5vw, 3.4rem); font-weight: 900; color: #ffffff;
-      text-shadow: 0 4px 18px rgba(127, 29, 29, 0.75), 0 0 25px rgba(250, 204, 21, 0.5);
-      margin-bottom: 0.4rem;
-    }
+    .ka-welcome-title { font-size: clamp(1.9rem, 5vw, 3.4rem); font-weight: 900; color: #ffffff; text-shadow: 0 4px 18px rgba(127, 29, 29, 0.75); margin-bottom: 0.4rem; }
     .ka-world-sub {
       display: inline-block; font-size: clamp(1.25rem, 3.5vw, 2.2rem); font-weight: 900;
       padding: 0.35rem 1.4rem; border-radius: 40px;
       background: linear-gradient(90deg, #dc2626 0%, #facc15 100%);
-      color: #0f172a; border: 2px solid #ffffff;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); margin-top: 0.35rem;
+      color: #0f172a; border: 2px solid #ffffff; margin-top: 0.35rem;
     }
-    .ka-tagline {
-      margin-top: 0.75rem; font-family: 'Noto Sans Kannada', sans-serif;
-      font-size: 1.15rem; font-weight: 800; color: #fef08a;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-    }
+    .ka-tagline { margin-top: 0.75rem; font-family: 'Noto Sans Kannada', sans-serif; font-size: 1.15rem; font-weight: 800; color: #fef08a; }
 
     /* SPLIT-SCREEN LOGIN */
     #siteGate { min-height: 100vh; display: grid; grid-template-columns: 1.15fr 0.85fr; background: var(--white); overflow: hidden; }
@@ -106,11 +76,7 @@
     .orb-1 { width: 340px; height: 340px; background: #38bdf8; top: -60px; left: -60px; }
     .orb-2 { width: 300px; height: 300px; background: #818cf8; bottom: -50px; right: -40px; animation-delay: 2.5s; }
     .orb-3 { width: 220px; height: 220px; background: #34d399; top: 45%; left: 50%; animation-delay: 4s; }
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(25px, -30px) scale(1.08); }
-      100% { transform: translate(-20px, 20px) scale(0.95); }
-    }
+    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(25px, -30px) scale(1.08); } 100% { transform: translate(-20px, 20px) scale(0.95); } }
     .brand-pill {
       position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 0.6rem;
       background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(12px);
@@ -123,27 +89,18 @@
     .showcase-center h1 { font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
     .showcase-center p { font-size: 0.98rem; color: rgba(255, 255, 255, 0.82); margin-bottom: 2rem; }
     .preview-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .glass-stat {
-      background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 16px;
-      padding: 1.1rem; animation: cardHoverFloat 5s ease-in-out infinite;
-    }
-    .glass-stat:nth-child(2) { animation-delay: 1.5s; }
-    @keyframes cardHoverFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .glass-stat { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 16px; padding: 1.1rem; }
     .glass-stat .gs-top { font-size: 0.75rem; color: rgba(255,255,255,0.75); font-weight: 600; }
     .glass-stat .gs-val { font-size: 1.35rem; font-weight: 800; margin-top: 0.2rem; }
     .glass-stat .gs-tag { display: inline-block; margin-top: 0.4rem; font-size: 0.7rem; background: rgba(52, 211, 153, 0.22); color: #6ee7b7; padding: 0.15rem 0.55rem; border-radius: 12px; font-weight: 700; }
     .showcase-foot { position: relative; z-index: 2; font-size: 0.8rem; color: rgba(255, 255, 255, 0.65); }
 
     .gate-right { display: flex; align-items: center; justify-content: center; padding: 2.5rem 8%; background: var(--white); }
-    .gate-card { width: 100%; max-width: 390px; animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-    @keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    .gate-card { width: 100%; max-width: 390px; }
     .logo-mark {
       width: 48px; height: 48px; border-radius: 14px;
       background: linear-gradient(135deg, var(--blue), var(--indigo)); color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 1.2rem; margin-bottom: 1.2rem;
-      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; margin-bottom: 1.2rem;
     }
     .gate-card h2 { font-size: 1.65rem; font-weight: 800; color: var(--dark); margin-bottom: 0.25rem; }
     .gate-card p.sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.8rem; }
@@ -153,26 +110,19 @@
     .input-wrap input {
       width: 100%; padding: 0.85rem 2.8rem 0.85rem 1rem; background: var(--inp);
       border: 1.5px solid transparent; border-radius: 12px; color: var(--dark);
-      font-family: inherit; font-size: 0.95rem; font-weight: 600; transition: all 0.25s ease;
+      font-family: inherit; font-size: 0.95rem; font-weight: 600;
     }
-    .input-wrap input:focus { outline: none; background: #fff; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); }
+    .input-wrap input:focus { outline: none; background: #fff; border-color: var(--blue); }
     .eye-btn { position: absolute; right: 0.85rem; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; }
     .login-submit {
       width: 100%; padding: 0.92rem; border-radius: 12px; border: none;
       background: linear-gradient(135deg, var(--blue) 0%, var(--indigo) 100%);
-      color: #fff; font-family: inherit; font-size: 0.98rem; font-weight: 700;
-      cursor: pointer; margin-top: 0.4rem; box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+      color: #fff; font-family: inherit; font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-top: 0.4rem;
     }
-    .shake { animation: shakeBox 0.4s ease; }
-    @keyframes shakeBox { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
-
     @media (max-width: 880px) {
       #siteGate { grid-template-columns: 1fr; }
       .gate-left { padding: 2rem 1.5rem; min-height: auto; }
       .preview-cards, .showcase-foot { display: none; }
-      .showcase-center h1 { font-size: 1.55rem; margin-bottom: 0.4rem; }
-      .showcase-center p { margin-bottom: 0; font-size: 0.86rem; }
-      .gate-right { padding: 2rem 1.5rem 3rem 1.5rem; }
     }
 
     /* MAIN PORTAL */
@@ -180,25 +130,23 @@
     header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 0.95rem 6%; background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px); border-bottom: 1px solid var(--bdr);
-      position: sticky; top: 0; z-index: 99; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+      border-bottom: 1px solid var(--bdr); position: sticky; top: 0; z-index: 99;
     }
     .brand { display: flex; align-items: center; gap: 0.65rem; font-size: 1.05rem; font-weight: 800; color: var(--dark); cursor: pointer; }
     .brand-icon {
       width: 34px; height: 34px; border-radius: 9px;
       background: linear-gradient(135deg, #facc15 0%, #dc2626 100%);
-      color: #fff; display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 0.95rem; box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+      color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.95rem;
     }
     .brand span { color: var(--blue); }
     nav { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 
-    .btn { background: var(--blue); color: #fff; padding: 0.78rem 1.4rem; border-radius: 10px; border: none; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: 0.2s; }
-    .btn:hover { background: var(--blue-dark); }
+    .btn { background: var(--blue); color: #fff; padding: 0.75rem 1.3rem; border-radius: 10px; border: none; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
     .btn:disabled { opacity: 0.6; }
-    .btn-out { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.55rem 1.05rem; border-radius: 9px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .btn-out { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.55rem 1rem; border-radius: 9px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .btn-red { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.55rem 0.95rem; border-radius: 9px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
-    .btn-del { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .btn-edit { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.35rem 0.7rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; margin-right: 0.35rem; }
+    .btn-del { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.35rem 0.7rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
     .btn-sec { background: #fff; color: var(--dark); border: 1px solid var(--bdr); padding: 0.55rem 1.1rem; border-radius: 9px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
 
     .stylish-hero {
@@ -213,29 +161,22 @@
     .hero-pill {
       display: inline-flex; align-items: center; gap: 0.5rem;
       background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.45);
-      color: #fde047; padding: 0.38rem 0.95rem; border-radius: 30px;
-      font-size: 0.76rem; font-weight: 800; margin-bottom: 1.1rem;
+      color: #fde047; padding: 0.38rem 0.95rem; border-radius: 30px; font-size: 0.76rem; font-weight: 800; margin-bottom: 1.1rem;
     }
     .hero-left h1 { font-size: clamp(2rem, 3.8vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
     .hero-left h1 span { background: linear-gradient(90deg, #fde047, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .hero-left p { color: #cbd5e1; font-size: 1.04rem; margin-bottom: 1.8rem; max-width: 560px; }
     .hero-tags { display: flex; gap: 0.7rem; flex-wrap: wrap; }
     .h-tag { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); padding: 0.45rem 0.9rem; border-radius: 10px; font-size: 0.82rem; font-weight: 600; color: #f8fafc; }
-
     .hero-visual { position: relative; }
-    .hero-main-img { width: 100%; height: 360px; object-fit: cover; border-radius: 22px; border: 3px solid rgba(255, 255, 255, 0.18); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45); }
+    .hero-main-img { width: 100%; height: 360px; object-fit: cover; border-radius: 22px; border: 3px solid rgba(255, 255, 255, 0.18); }
     .hero-float-card {
       position: absolute; bottom: -18px; left: -18px; background: rgba(255, 255, 255, 0.96);
       color: var(--dark); padding: 0.9rem 1.2rem; border-radius: 16px;
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25); display: flex; align-items: center; gap: 0.8rem;
     }
     .hero-float-card img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; }
-
-    @media (max-width: 880px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .hero-main-img { height: 260px; }
-      .hero-float-card { left: 10px; bottom: -14px; }
-    }
+    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } .hero-main-img { height: 250px; } }
 
     .metrics-strip { max-width: 1180px; margin: -1.8rem auto 0 auto; padding: 0 6%; position: relative; z-index: 5; }
     .metrics-box {
@@ -284,11 +225,10 @@
       background: #f8fafc; border: 1px solid var(--bdr); border-radius: 12px;
       padding: 1.2rem; margin-bottom: 1.2rem;
     }
-    .range-bar {
-      display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center;
-      margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px dashed #cbd5e1;
+    .excel-box {
+      background: #ecfdf5; border: 1px dashed #10b981; border-radius: 12px;
+      padding: 1.1rem; margin-bottom: 1.2rem;
     }
-    .range-bar input { width: 95px; padding: 0.55rem 0.7rem; background: #fff; border: 1px solid var(--bdr); border-radius: 8px; font-weight: 700; }
 
     .msg { margin-top: 0.8rem; font-size: 0.85rem; font-weight: 700; padding: 0.6rem 0.9rem; border-radius: 8px; display: none; }
     .ok { background: #ecfdf5; color: var(--ok); border: 1px solid #a7f3d0; }
@@ -357,7 +297,7 @@
             <label>Password</label>
             <div class="input-wrap">
               <input type="password" id="adminPass" placeholder="••••••••••••" autocomplete="current-password" required />
-              <button type="button" class="eye-btn" onclick="togglePass()" title="Show/Hide Password">👁️</button>
+              <button type="button" class="eye-btn" onclick="togglePass()">👁️</button>
             </div>
           </div>
           <button type="submit" class="login-submit">Sign In to Workspace →</button>
@@ -367,7 +307,7 @@
     </div>
   </div>
 
-  <!-- 2. STYLISH PROTECTED HOME & ADMIN PORTAL -->
+  <!-- 2. PROTECTED HOME & ADMIN PORTAL -->
   <div id="protectedApp">
     <header>
       <div class="brand" onclick="showHome()">
@@ -466,14 +406,14 @@
           <button class="btn-sec" onclick="showHome()" style="margin-bottom:0.5rem;">← Back to Home</button>
           <h2 style="font-size:1.65rem; font-weight:800;">Admin Operations Dashboard</h2>
         </div>
-        <span id="syncInd" style="font-size:0.84rem; color:var(--ok); font-weight:700;">● Sheet Connected</span>
+        <button class="btn-out" id="syncInd" onclick="syncSheet()">🔄 Sync from Google Sheet</button>
       </div>
 
       <div class="box">
         <div class="tabs">
           <button class="tab-btn active" onclick="openTab('tOps', this)">👤 Operator Logins &amp; Face</button>
-          <button class="tab-btn" onclick="openTab('tClients', this)">🏢 Clients &amp; Machines</button>
-          <button class="tab-btn" onclick="openTab('tStock', this)">📦 Add Client Stock</button>
+          <button class="tab-btn" onclick="openTab('tClients', this)">🏢 Clients &amp; Machines (Excel Sync)</button>
+          <button class="tab-btn" onclick="openTab('tStock', this)">📦 Stock, Clients &amp; Consumables</button>
         </div>
 
         <!-- 1. OPERATORS & FACE REGISTER -->
@@ -513,44 +453,43 @@
           </div>
         </div>
 
-        <!-- 2. SMART BULK CLIENTS & MACHINES -->
+        <!-- 2. EXCEL / GOOGLE SHEET AUTO-SYNC CLIENTS & MACHINES -->
         <div id="tClients" class="mod">
-          <h3 style="margin-bottom:0.6rem;">Smart Client &amp; Bulk Machine Setup</h3>
-          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:1rem;">
-            Select an existing client (or type a new client name), then enter multiple machines separated by commas (e.g., <strong>VM-01, VM-02, VM-03</strong>) or use the Auto-Range generator below.
-          </p>
+          <div class="excel-box">
+            <h3 style="font-size:1.05rem; color:#065f46; margin-bottom:0.3rem;">📊 Option 1: Direct Google Sheet / Excel Auto-Add</h3>
+            <p style="font-size:0.84rem; color:#047857; margin-bottom:0.8rem;">
+              1. Type Client Name &amp; Machine Numbers directly inside your Google Sheet (<strong>Clients</strong> tab) and click <strong>Sync Now</strong>.<br>
+              2. Or upload an Excel CSV file (columns: <code>Client Name, Machine ID</code>) below to add all machines in 1 click!
+            </p>
+            <div style="display:flex; gap:0.7rem; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn" style="background:#059669;" onclick="syncSheet()">🔄 Sync Now from Google Sheet</button>
+              <input type="file" id="csvFile" accept=".csv" onchange="uploadExcelCsv(event)" style="background:#fff; padding:0.45rem; border-radius:8px; border:1px solid #10b981; font-size:0.82rem;" />
+            </div>
+          </div>
 
           <div class="smart-panel">
+            <h3 style="font-size:1rem; margin-bottom:0.6rem;">⚡ Option 2: Quick Add Client &amp; Machines</h3>
             <form onsubmit="addBulkMachines(event)">
               <div class="form-grid">
                 <div>
-                  <label>1. Select Existing Client</label>
+                  <label>Pick Existing Client</label>
                   <select id="existClientSel" class="client-dd" onchange="pickExistingClient()">
-                    <option value="">-- New Client (Type Next) --</option>
+                    <option value="">-- New Client --</option>
                   </select>
                 </div>
                 <div>
-                  <label>2. Client Site Name</label>
+                  <label>Client Site Name</label>
                   <input type="text" id="newClient" placeholder="e.g. Syngene Park" required />
                 </div>
                 <div>
-                  <label>3. Machine Numbers (Comma separated)</label>
-                  <input type="text" id="newMachine" placeholder="e.g. VM-01, VM-02, VM-03" required />
+                  <label>Machine IDs (Comma separated)</label>
+                  <input type="text" id="newMachine" placeholder="e.g. VM-01, VM-02" required />
                 </div>
                 <div>
-                  <button type="submit" id="btnAddCm" class="btn" style="width:100%;">+ Save All Machines</button>
+                  <button type="submit" id="btnAddCm" class="btn" style="width:100%;">+ Save Machines</button>
                 </div>
               </div>
             </form>
-
-            <!-- Quick Range Generator -->
-            <div class="range-bar">
-              <span style="font-size:0.8rem; font-weight:800; color:var(--blue);">⚡ Quick Auto-Fill Range:</span>
-              <input type="text" id="rngPrefix" value="VM" placeholder="Prefix (VM)" />
-              <input type="number" id="rngStart" value="1" min="1" placeholder="From (1)" />
-              <input type="number" id="rngEnd" value="5" min="1" placeholder="To (5)" />
-              <button type="button" class="btn-out" onclick="fillMachineRange()">Fill Numbers ↑</button>
-            </div>
           </div>
 
           <div id="msgCm" class="msg"></div>
@@ -563,35 +502,62 @@
           </div>
         </div>
 
-        <!-- 3. ADD CLIENT STOCK RECEIVED -->
+        <!-- 3. CLIENT STOCK RECEIVED + ADD NEW CLIENT + ADD NEW CONSUMABLE + EDIT/DELETE -->
         <div id="tStock" class="mod">
-          <h3 style="margin-bottom:0.8rem;">Update Client Stock Received (Updates Operator Closing Stock)</h3>
+          
+          <!-- A. Add New Client or New Consumable Name -->
+          <div class="smart-panel">
+            <h3 style="font-size:1rem; margin-bottom:0.7rem;">➕ Quick Add New Client Name or New Consumable Item</h3>
+            <div class="form-grid">
+              <form onsubmit="quickAddClientOnly(event)" style="display:flex; gap:0.5rem; align-items:end;">
+                <div style="flex:1;">
+                  <label>New Client Name</label>
+                  <input type="text" id="quickClientInp" placeholder="e.g. Biocon Campus" required />
+                </div>
+                <button type="submit" id="btnQuickCl" class="btn-out" style="padding:0.72rem 1rem;">+ Add Client</button>
+              </form>
+
+              <form onsubmit="quickAddConsumable(event)" style="display:flex; gap:0.5rem; align-items:end;">
+                <div style="flex:1;">
+                  <label>New Consumable Item</label>
+                  <input type="text" id="quickItemInp" placeholder="e.g. Green Tea (Box)" required />
+                </div>
+                <button type="submit" id="btnQuickIt" class="btn-out" style="padding:0.72rem 1rem;">+ Add Consumable</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- B. Update Client Stock Received -->
+          <h3 style="margin-bottom:0.7rem; font-size:1.05rem;">📦 Update Client Stock Received (Updates Operator Closing Stock)</h3>
           <form class="form-grid" onsubmit="addAdminStock(event)">
             <div>
               <label>Client Site</label>
               <select id="admStClient" class="client-dd" required><option value="">-- Select Client --</option></select>
             </div>
             <div>
-              <label>Item Name</label>
-              <select id="admStItem">
-                <option value="Milk (Ltr)">Milk (Ltr)</option>
-                <option value="Coffee Beans (Kg)">Coffee Beans (Kg)</option>
-                <option value="Tea Powder (Kg)">Tea Powder (Kg)</option>
-                <option value="Sugar (Kg)">Sugar (Kg)</option>
-                <option value="Paper Cups (Pkt)">Paper Cups (Pkt)</option>
-                <option value="Lemon Tea Premix">Lemon Tea Premix</option>
-              </select>
+              <label>Consumable Item</label>
+              <select id="admStItem" class="item-dd" required></select>
             </div>
             <div>
               <label>Stock Added / Received Qty</label>
               <input type="number" step="0.1" id="admStQty" placeholder="e.g. 50" required />
             </div>
             <div>
-              <button type="submit" id="btnAdmSt" class="btn" style="width:100%;">+ Add Stock to Client</button>
+              <button type="submit" id="btnAdmSt" class="btn" style="width:100%;">+ Add Stock</button>
             </div>
           </form>
           <div id="msgAdmSt" class="msg"></div>
+
+          <!-- C. Live Client Closing Stock Table with Edit & Delete -->
+          <h4 style="margin-top:1.6rem; margin-bottom:0.4rem; font-size:0.98rem;">Live Client Closing Stock Registry (Edit / Delete)</h4>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Client Site</th><th>Consumable Item</th><th>Current Closing Stock</th><th>Action (Edit / Delete)</th></tr></thead>
+              <tbody id="tblLiveStock"></tbody>
+            </table>
+          </div>
         </div>
+
       </div>
     </div>
 
@@ -603,7 +569,7 @@
     const ADMIN_PASS = "Kannadiga@098";
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbziI6vXBXlUnjYBtiPme9_nCBHVWRhmokMhlIO-XUWlz-zIQeBUmPCbIZZGo-WAuqQ-/exec";
 
-    let serverData = { operators: [], clientMachines: [], clientStock: {} };
+    let serverData = { operators: [], clientMachines: [], clientStock: {}, items: [] };
     let capturedFaceBase64 = "";
     let adminStream = null;
 
@@ -618,12 +584,7 @@
       const splash = document.getElementById('karnatakaSplash');
       const layer = document.getElementById('kannadaFloatLayer');
       layer.innerHTML = '';
-
-      const words = [
-        "ಕನ್ನಡ", "ಕ", "ನ್ನ", "ಡ", "ಕರ್ನಾಟಕ", "ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ",
-        "ಜೈ ಕರ್ನಾಟಕ", "ಕನ್ನಡ ನಾಡು", "ಕನ್ನಡಿಗ", "ಬೆಂಗಳೂರು", "ಕ", "ನ್ನ", "ಡ"
-      ];
-
+      const words = ["ಕನ್ನಡ", "ಕ", "ನ್ನ", "ಡ", "ಕರ್ನಾಟಕ", "ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ", "ಜೈ ಕರ್ನಾಟಕ", "ಕನ್ನಡ ನಾಡು", "ಕನ್ನಡಿಗ", "ಬೆಂಗಳೂರು"];
       for (let i = 0; i < 28; i++) {
         const span = document.createElement('span');
         span.className = 'kn-float';
@@ -634,22 +595,17 @@
         span.style.animationDuration = (2.1 + Math.random() * 0.9) + 's';
         layer.appendChild(span);
       }
-
       splash.style.display = 'flex';
       setTimeout(() => { splash.style.display = 'none'; }, 3000);
     }
 
     function unlockPortal(e) {
       e.preventDefault();
-      const card = document.getElementById('gateCard');
       if (document.getElementById('adminUser').value.trim() === ADMIN_ID && document.getElementById('adminPass').value === ADMIN_PASS) {
         sessionStorage.setItem('kbfs_admin_unlocked', 'true');
         showApp(true);
       } else {
         document.getElementById('gateErr').style.display = 'block';
-        card.classList.remove('shake');
-        void card.offsetWidth;
-        card.classList.add('shake');
       }
     }
 
@@ -685,14 +641,14 @@
 
     async function syncSheet() {
       const ind = document.getElementById('syncInd');
-      ind.textContent = "● Syncing...";
+      ind.textContent = "⏳ Syncing...";
       try {
         const res = await fetch(SCRIPT_URL);
         serverData = await res.json();
-        ind.textContent = "● Sheet Connected";
+        ind.textContent = "✅ Sheet Synced (Refresh)";
         renderAll();
       } catch (e) {
-        ind.textContent = "● Offline";
+        ind.textContent = "⚠ Offline (Retry)";
       }
     }
 
@@ -706,14 +662,27 @@
         if (cur) sel.value = cur;
       });
 
-      document.getElementById('tblCm').innerHTML = cms.length
-        ? cms.map(x => `<tr>
+      // Populate Consumables Dropdown
+      const itemsList = (serverData.items && serverData.items.length)
+        ? serverData.items
+        : ["Milk (Ltr)", "Coffee Beans (Kg)", "Tea Powder (Kg)", "Sugar (Kg)", "Paper Cups (Pkt)", "Lemon Tea Premix"];
+      document.querySelectorAll('.item-dd').forEach(sel => {
+        const cur = sel.value;
+        sel.innerHTML = itemsList.map(it => `<option value="${it}">${it}</option>`).join('');
+        if (cur) sel.value = cur;
+      });
+
+      // Render Machines Table
+      const machineRows = cms.filter(x => x.machine);
+      document.getElementById('tblCm').innerHTML = machineRows.length
+        ? machineRows.map(x => `<tr>
             <td><strong>${x.client}</strong></td>
             <td>${x.machine}</td>
             <td><button type="button" class="btn-del" onclick="deleteClientMachine('${x.client.replace(/'/g, "\\'")}', '${x.machine.replace(/'/g, "\\'")}')">🗑️ Delete</button></td>
           </tr>`).join('')
-        : '<tr><td colspan="3" style="color:var(--muted);">No custom machines added yet. Add above.</td></tr>';
+        : '<tr><td colspan="3" style="color:var(--muted);">No machines added yet.</td></tr>';
 
+      // Render Operators Table
       const ops = serverData.operators || [];
       document.getElementById('tblOps').innerHTML = ops.length
         ? ops.map(o => `<tr>
@@ -725,6 +694,25 @@
             <td><button type="button" class="btn-del" onclick="deleteOperator('${o.userId.replace(/'/g, "\\'")}', '${o.name.replace(/'/g, "\\'")}')">🗑️ Delete</button></td>
           </tr>`).join('')
         : '<tr><td colspan="6" style="color:var(--muted);">No operators created yet.</td></tr>';
+
+      // Render Live Client Closing Stock Table (with Edit & Delete)
+      const stockObj = serverData.clientStock || {};
+      const keys = Object.keys(stockObj);
+      document.getElementById('tblLiveStock').innerHTML = keys.length
+        ? keys.map(k => {
+            const [cl, it] = k.split('|');
+            const val = stockObj[k];
+            return `<tr>
+              <td><strong>${cl}</strong></td>
+              <td>${it}</td>
+              <td><strong style="color:var(--blue); font-size:0.95rem;">${val}</strong></td>
+              <td>
+                <button type="button" class="btn-edit" onclick="editClientStock('${cl.replace(/'/g, "\\'")}', '${it.replace(/'/g, "\\'")}', ${val})">✏️ Edit</button>
+                <button type="button" class="btn-del" onclick="deleteClientStock('${cl.replace(/'/g, "\\'")}', '${it.replace(/'/g, "\\'")}')">🗑️ Delete</button>
+              </td>
+            </tr>`;
+          }).join('')
+        : '<tr><td colspan="4" style="color:var(--muted);">No client stock added yet. Add above.</td></tr>';
     }
 
     function pickExistingClient() {
@@ -732,54 +720,127 @@
       if (val) document.getElementById('newClient').value = val;
     }
 
-    function fillMachineRange() {
-      const prefix = (document.getElementById('rngPrefix').value.trim() || "VM").toUpperCase();
-      const start = parseInt(document.getElementById('rngStart').value) || 1;
-      const end = parseInt(document.getElementById('rngEnd').value) || 1;
-      if (end < start || (end - start) > 50) {
-        alert("Please enter a valid range (max 50 machines at once).");
-        return;
+    // Upload CSV / Excel file with Client Name, Machine ID
+    async function uploadExcelCsv(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const text = await file.text();
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let added = 0;
+
+      for (let i = 0; i < lines.length; i++) {
+        const parts = lines[i].split(',');
+        if (parts.length < 2) continue;
+        const cl = parts[0].trim();
+        const mc = parts[1].trim().toUpperCase();
+        if (cl.toLowerCase() === 'client name' || cl.toLowerCase() === 'client') continue;
+        if (cl && mc) {
+          await fetch(SCRIPT_URL, {
+            method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({ type: "AddClientMachine", client: cl, machine: mc })
+          });
+          if (!serverData.clientMachines) serverData.clientMachines = [];
+          serverData.clientMachines.push({ client: cl, machine: mc });
+          added++;
+        }
       }
-      const list = [];
-      for (let i = start; i <= end; i++) {
-        list.push(`${prefix}-${String(i).padStart(2, '0')}`);
-      }
-      document.getElementById('newMachine').value = list.join(', ');
+      e.target.value = '';
+      renderAll();
+      showMsg('msgCm', `✓ Imported ${added} machines from Excel CSV!`, true);
     }
 
     async function addBulkMachines(e) {
       e.preventDefault();
       const client = document.getElementById('newClient').value.trim();
-      const raw = document.getElementById('newMachine').value;
-      const machines = raw.split(',').map(m => m.trim().toUpperCase()).filter(Boolean);
-
+      const machines = document.getElementById('newMachine').value.split(',').map(m => m.trim().toUpperCase()).filter(Boolean);
       if (!client || machines.length === 0) return;
 
       const btn = document.getElementById('btnAddCm');
-      const old = btn.textContent;
       btn.disabled = true;
-      btn.textContent = `Saving ${machines.length} machines...`;
-
-      try {
-        for (const machine of machines) {
-          await fetch(SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain' },
-            body: JSON.stringify({ type: "AddClientMachine", client, machine })
-          });
-          if (!serverData.clientMachines) serverData.clientMachines = [];
-          serverData.clientMachines.push({ client, machine });
-        }
-        document.getElementById('newMachine').value = '';
-        renderAll();
-        showMsg('msgCm', `✓ Added ${machines.length} machine(s) to ${client}!`, true);
-      } catch (err) {
-        showMsg('msgCm', "⚠ Network Error", false);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = old;
+      for (const machine of machines) {
+        await fetch(SCRIPT_URL, {
+          method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({ type: "AddClientMachine", client, machine })
+        });
+        if (!serverData.clientMachines) serverData.clientMachines = [];
+        serverData.clientMachines.push({ client, machine });
       }
+      btn.disabled = false;
+      document.getElementById('newMachine').value = '';
+      renderAll();
+      showMsg('msgCm', `✓ Added ${machines.length} machine(s) to ${client}!`, true);
+    }
+
+    function quickAddClientOnly(e) {
+      e.preventDefault();
+      const cl = document.getElementById('quickClientInp').value.trim();
+      if (!cl) return;
+      postSheet({ type: "AddClientMachine", client: cl, machine: "" }, 'btnQuickCl', 'msgAdmSt', () => {
+        if (!serverData.clientMachines) serverData.clientMachines = [];
+        serverData.clientMachines.push({ client: cl, machine: "" });
+        document.getElementById('quickClientInp').value = '';
+        renderAll();
+      });
+    }
+
+    function quickAddConsumable(e) {
+      e.preventDefault();
+      const itemName = document.getElementById('quickItemInp').value.trim();
+      if (!itemName) return;
+      postSheet({ type: "AddConsumable", itemName }, 'btnQuickIt', 'msgAdmSt', () => {
+        if (!serverData.items) serverData.items = ["Milk (Ltr)", "Coffee Beans (Kg)", "Tea Powder (Kg)", "Sugar (Kg)", "Paper Cups (Pkt)", "Lemon Tea Premix"];
+        if (!serverData.items.includes(itemName)) serverData.items.push(itemName);
+        document.getElementById('quickItemInp').value = '';
+        renderAll();
+      });
+    }
+
+    function addAdminStock(e) {
+      e.preventDefault();
+      const cl = document.getElementById('admStClient').value;
+      const it = document.getElementById('admStItem').value;
+      const qty = parseFloat(document.getElementById('admStQty').value) || 0;
+      const curClose = (serverData.clientStock && serverData.clientStock[cl + "|" + it] !== undefined)
+        ? parseFloat(serverData.clientStock[cl + "|" + it]) : 0;
+      const newClose = +(curClose + qty).toFixed(2);
+      const today = new Date().toISOString().split('T')[0];
+
+      postSheet({
+        type: "StockBulk", date: today, operator: "ADMIN", client: cl,
+        items: [{ name: it, received: qty, consumed: 0, closing: newClose, status: "ACTIVE" }]
+      }, 'btnAdmSt', 'msgAdmSt', () => {
+        if (!serverData.clientStock) serverData.clientStock = {};
+        serverData.clientStock[cl + "|" + it] = newClose;
+        document.getElementById('admStQty').value = '';
+        renderAll();
+      });
+    }
+
+    function editClientStock(cl, it, oldVal) {
+      const inp = prompt(`Edit Closing Stock for "${it}" at "${cl}":`, oldVal);
+      if (inp === null) return;
+      const newVal = parseFloat(inp);
+      if (isNaN(newVal) || newVal < 0) {
+        alert("Please enter a valid number.");
+        return;
+      }
+      const today = new Date().toISOString().split('T')[0];
+      postSheet({
+        type: "StockBulk", date: today, operator: "ADMIN_EDIT", client: cl,
+        items: [{ name: it, received: 0, consumed: 0, closing: newVal, status: "ACTIVE" }]
+      }, null, 'msgAdmSt', () => {
+        serverData.clientStock[cl + "|" + it] = newVal;
+        renderAll();
+      });
+    }
+
+    function deleteClientStock(cl, it) {
+      if (!confirm(`Delete stock entry for "${it}" at "${cl}"?`)) return;
+      const today = new Date().toISOString().split('T')[0];
+      postSheet({ type: "DeleteStockRecord", date: today, client: cl, item: it }, null, 'msgAdmSt', () => {
+        delete serverData.clientStock[cl + "|" + it];
+        renderAll();
+      });
     }
 
     async function startAdminCam() {
@@ -789,16 +850,13 @@
         vid.srcObject = adminStream;
         vid.style.display = 'block';
         document.getElementById('btnSnap').style.display = 'inline-block';
-      } catch (e) {
-        alert("Camera permission denied or unavailable.");
-      }
+      } catch (e) { alert("Camera permission denied."); }
     }
 
     function snapAdminFace() {
       const vid = document.getElementById('adminVid');
       const can = document.getElementById('adminCan');
-      const ctx = can.getContext('2d');
-      ctx.drawImage(vid, 0, 0, 160, 160);
+      can.getContext('2d').drawImage(vid, 0, 0, 160, 160);
       capturedFaceBase64 = can.toDataURL('image/jpeg', 0.6);
       const prev = document.getElementById('facePreview');
       prev.src = capturedFaceBase64;
@@ -820,7 +878,7 @@
     async function postSheet(payload, btnId, msgId, cb) {
       const btn = btnId ? document.getElementById(btnId) : null;
       const old = btn ? btn.textContent : "";
-      if (btn) { btn.disabled = true; btn.textContent = "Processing..."; }
+      if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
       try {
         await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) });
         cb();
@@ -861,28 +919,6 @@
       postSheet({ type: "DeleteClientMachine", client: client, machine: machine }, null, 'msgCm', () => {
         serverData.clientMachines = (serverData.clientMachines || []).filter(x => !(x.client === client && x.machine === machine));
         renderAll();
-      });
-    }
-
-    function addAdminStock(e) {
-      e.preventDefault();
-      const cl = document.getElementById('admStClient').value;
-      const it = document.getElementById('admStItem').value;
-      const qty = parseFloat(document.getElementById('admStQty').value) || 0;
-      const curClose = (serverData.clientStock && serverData.clientStock[cl + "|" + it]) ? parseFloat(serverData.clientStock[cl + "|" + it]) : 0;
-      const newClose = +(curClose + qty).toFixed(2);
-      const today = new Date().toISOString().split('T')[0];
-
-      postSheet({
-        type: "StockBulk",
-        date: today,
-        operator: "ADMIN",
-        client: cl,
-        items: [{ name: it, received: qty, consumed: 0, closing: newClose }]
-      }, 'btnAdmSt', 'msgAdmSt', () => {
-        if (!serverData.clientStock) serverData.clientStock = {};
-        serverData.clientStock[cl + "|" + it] = newClose;
-        e.target.reset();
       });
     }
   </script>
