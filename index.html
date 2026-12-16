@@ -125,7 +125,7 @@
     }
 
     .hero {
-      padding: 5rem 6% 4.2rem 6%;
+      padding: 5.2rem 6% 4.5rem 6%;
       text-align: center;
       background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
       border-bottom: 1px solid var(--border);
@@ -141,8 +141,8 @@
       margin-bottom: 1rem;
     }
     .hero h1 { font-size: clamp(2rem, 4vw, 3.3rem); font-weight: 800; color: var(--text-dark); margin-bottom: 0.9rem; line-height: 1.15; }
-    .hero p { color: var(--text-muted); font-size: 1.05rem; max-width: 630px; margin: 0 auto 2rem auto; }
-    .hero-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .hero p { color: var(--text-muted); font-size: 1.05rem; max-width: 630px; margin: 0 auto; }
+
     .btn-primary {
       background-color: var(--accent);
       color: #fff;
@@ -157,19 +157,6 @@
     }
     .btn-primary:hover { background-color: var(--accent-hover); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-admin-portal {
-      background-color: #0f172a;
-      color: #ffffff;
-      border: none;
-      padding: 0.88rem 1.75rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
-    }
-    .btn-admin-portal:hover { background-color: #1e293b; }
     .btn-secondary {
       background-color: #ffffff;
       color: var(--text-dark);
@@ -197,7 +184,7 @@
     .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--text-dark); }
     .card p { color: var(--text-muted); font-size: 0.92rem; }
 
-    /* Admin Portal Section (Hidden until Admin Portal button clicked) */
+    /* Admin Portal Section */
     #adminPortalView {
       display: none;
       padding: 2.5rem 6% 4rem 6%;
@@ -311,7 +298,7 @@
       <nav>
         <a href="#services" onclick="showHomeView()">Services</a>
         <a href="#about" onclick="showHomeView()">Company Info</a>
-        <button class="nav-btn-outline" onclick="window.location.href='operator.html'">Open Operator App</button>
+        <button class="nav-btn-outline" onclick="window.location.href='operator.html'">Operator Portal</button>
         <button class="nav-btn" onclick="openAdminPortal()">Admin Portal</button>
         <button class="logout-btn" onclick="lockPortal()">Logout</button>
       </nav>
@@ -323,10 +310,6 @@
         <div class="badge">BENGALURU • CORPORATE BEVERAGES & FACILITY MANAGEMENT</div>
         <h1>Kannadiga Beverages & Facility Services</h1>
         <p>Delivering reliable corporate tea & coffee vending solutions, seamless consumables supply, and dedicated facility workforce across Bengaluru.</p>
-        <div class="hero-actions">
-          <a href="operator.html" class="btn-primary">📱 Open Operator App</a>
-          <button class="btn-admin-portal" onclick="openAdminPortal()">🔐 Admin Portal</button>
-        </div>
       </div>
 
       <section id="services">
@@ -368,7 +351,7 @@
       </section>
     </div>
 
-    <!-- DEDICATED ADMIN PORTAL VIEW (Opens when Admin Portal button is clicked) -->
+    <!-- DEDICATED ADMIN PORTAL VIEW -->
     <div id="adminPortalView">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; margin-bottom:1.2rem;">
         <div>
