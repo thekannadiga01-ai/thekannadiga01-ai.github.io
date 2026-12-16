@@ -4,34 +4,318 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="rqbFMKGqPXKjhTj3sV2Tqc52IONa6kV8QJHZqxz5gaU" />
-  <title>KANNADIGA BEVERAGES & FACILITY SERVICES | Portal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <title>KANNADIGA BEVERAGES & FACILITY SERVICES | Corporate Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc; --white: #ffffff; --inp: #f1f5f9; --blue: #2563eb;
-      --dark: #0f172a; --muted: #475569; --bdr: #e2e8f0; --ok: #059669; --err: #dc2626;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --inp: #f1f5f9;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --indigo: #4f46e5;
+      --dark: #0f172a;
+      --muted: #64748b;
+      --bdr: #e2e8f0;
+      --ok: #059669;
+      --err: #dc2626;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; }
 
-    /* Split-Screen Login Gate with Autoplay Video */
-    #siteGate { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; background: var(--white); }
-    .gate-left { position: relative; background: #0f172a; overflow: hidden; min-height: 100vh; }
-    .gate-left video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
     }
-    .gate-right { display: flex; align-items: center; justify-content: center; padding: 2rem 8%; background: var(--white); }
-    .gate-card { width: 100%; max-width: 380px; text-align: center; }
-    .badge { display: inline-block; background: #eff6ff; color: var(--blue); font-size: 0.72rem; font-weight: 800; padding: 0.35rem 0.9rem; border-radius: 20px; margin-bottom: 0.9rem; }
-    .gate-card h2 { font-size: 1.65rem; font-weight: 800; margin-bottom: 0.25rem; }
-    .gate-card p { font-size: 0.95rem; color: var(--muted); font-weight: 600; margin-bottom: 1.6rem; }
-    .field { text-align: left; margin-bottom: 1rem; }
-    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; font-weight: 700; }
-    input, select { width: 100%; padding: 0.72rem 0.9rem; background: var(--inp); border: 1px solid var(--bdr); border-radius: 8px; color: var(--dark); font-family: inherit; font-size: 0.94rem; }
-    input:focus, select:focus { outline: none; border-color: var(--blue); background: #fff; }
+
+    /* =========================================================
+       MODERN ANIMATED SPLIT-SCREEN LOGIN (DRIBBBLE MOTION STYLE)
+       ========================================================= */
+    #siteGate {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    /* Left Animated Showcase Panel */
+    .gate-left {
+      position: relative;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #2563eb 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3rem 3.5rem;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    /* Floating Animated Gradient Orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.55;
+      animation: floatOrb 9s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .orb-1 { width: 340px; height: 340px; background: #38bdf8; top: -60px; left: -60px; }
+    .orb-2 { width: 300px; height: 300px; background: #818cf8; bottom: -50px; right: -40px; animation-delay: 2.5s; }
+    .orb-3 { width: 220px; height: 220px; background: #34d399; top: 45%; left: 50%; animation-delay: 4s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(25px, -30px) scale(1.08); }
+      100% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    .brand-pill {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      width: fit-content;
+      animation: slideDown 0.7s ease-out;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.5; }
+    }
+
+    .showcase-center {
+      position: relative;
+      z-index: 2;
+      max-width: 480px;
+      animation: fadeUp 0.9s ease-out;
+    }
+    .showcase-center h1 {
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+    .showcase-center p {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 2rem;
+    }
+
+    /* Animated Floating UI Preview Cards */
+    .preview-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .glass-stat {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 1.1rem;
+      animation: cardHoverFloat 5s ease-in-out infinite;
+    }
+    .glass-stat:nth-child(2) { animation-delay: 1.5s; }
+    @keyframes cardHoverFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .glass-stat .gs-top { font-size: 0.75rem; color: rgba(255,255,255,0.75); font-weight: 600; }
+    .glass-stat .gs-val { font-size: 1.35rem; font-weight: 800; margin-top: 0.2rem; }
+    .glass-stat .gs-tag {
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-size: 0.7rem;
+      background: rgba(52, 211, 153, 0.22);
+      color: #6ee7b7;
+      padding: 0.15rem 0.55rem;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .showcase-foot {
+      position: relative;
+      z-index: 2;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Right Interactive Form Panel */
+    .gate-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 8%;
+      background: var(--white);
+      position: relative;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 390px;
+      animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+    }
+    .gate-card h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.4px;
+      margin-bottom: 0.25rem;
+    }
+    .gate-card p.sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 1.15rem;
+      text-align: left;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.35rem;
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-wrap input {
+      width: 100%;
+      padding: 0.85rem 2.8rem 0.85rem 1rem;
+      background: var(--inp);
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      color: var(--dark);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+    .input-wrap input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+    .eye-btn {
+      position: absolute;
+      right: 0.85rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.2rem;
+    }
+
+    .login-submit {
+      width: 100%;
+      padding: 0.92rem;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--indigo) 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.4rem;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .login-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.35);
+    }
+    .login-submit:active { transform: translateY(0); }
+
+    .shake { animation: shakeBox 0.4s ease; }
+    @keyframes shakeBox {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    @media (max-width: 880px) {
+      #siteGate { grid-template-columns: 1fr; }
+      .gate-left { padding: 2rem 1.5rem; min-height: auto; }
+      .preview-cards { display: none; }
+      .showcase-center h1 { font-size: 1.55rem; margin-bottom: 0.4rem; }
+      .showcase-center p { margin-bottom: 0; font-size: 0.86rem; }
+      .showcase-foot { display: none; }
+      .gate-right { padding: 2rem 1.5rem 3rem 1.5rem; }
+    }
+
+    /* =========================================================
+       MAIN PROTECTED PORTAL STYLES
+       ========================================================= */
+    #protectedApp { display: none; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 6%;
+      background: #fff;
+      border-bottom: 1px solid var(--bdr);
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+    .brand { font-size: 1.08rem; font-weight: 800; color: var(--dark); cursor: pointer; }
+    .brand span { color: var(--blue); }
+    nav { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
 
     .btn { background: var(--blue); color: #fff; padding: 0.78rem 1.4rem; border-radius: 8px; border: none; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
     .btn:disabled { opacity: 0.6; }
@@ -39,18 +323,6 @@
     .btn-red { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.5rem 0.95rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .btn-del { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
     .btn-sec { background: #fff; color: var(--dark); border: 1px solid var(--bdr); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
-
-    @media (max-width: 800px) {
-      #siteGate { grid-template-columns: 1fr; grid-template-rows: 210px 1fr; }
-      .gate-left { min-height: 210px; height: 210px; }
-      .gate-right { padding: 1.8rem 1.4rem; align-items: flex-start; }
-    }
-
-    #protectedApp { display: none; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 6%; background: #fff; border-bottom: 1px solid var(--bdr); position: sticky; top: 0; z-index: 99; }
-    .brand { font-size: 1.08rem; font-weight: 800; color: var(--dark); cursor: pointer; }
-    .brand span { color: var(--blue); }
-    nav { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
 
     .hero { padding: 4.8rem 6% 4rem 6%; text-align: center; background: linear-gradient(180deg, #fff 0%, #eff6ff 100%); border-bottom: 1px solid var(--bdr); }
     .hero h1 { font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 800; margin-bottom: 0.8rem; }
@@ -61,6 +333,8 @@
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.3rem; margin-top: 1.5rem; }
     .card, .box { background: #fff; border: 1px solid var(--bdr); border-radius: 14px; padding: 1.8rem; box-shadow: 0 6px 20px rgba(15,23,42,0.05); }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.9rem; align-items: end; }
+    .form-grid label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; font-weight: 700; }
+    .form-grid input, .form-grid select { width: 100%; padding: 0.72rem 0.9rem; background: var(--inp); border: 1px solid var(--bdr); border-radius: 8px; color: var(--dark); font-family: inherit; font-size: 0.94rem; }
 
     .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.3rem; border-bottom: 1px solid var(--bdr); padding-bottom: 0.8rem; }
     .tab-btn { background: var(--inp); color: var(--muted); border: 1px solid var(--bdr); padding: 0.55rem 1rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
@@ -78,7 +352,7 @@
     th { background: #eff6ff; color: var(--blue); }
 
     .cam-box { margin-top: 0.8rem; padding: 0.9rem; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; text-align: center; }
-    .cam-box video { width: 100%; max-width: 240px; border-radius: 8px; background: #000; display: none; margin: 0 auto 0.5rem auto; }
+    video { width: 100%; max-width: 240px; border-radius: 8px; background: #000; display: none; margin: 0 auto 0.5rem auto; }
     img.face-thumb { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blue); }
 
     footer { background: #fff; border-top: 1px solid var(--bdr); padding: 1.8rem 6%; text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 2rem; }
@@ -86,22 +360,64 @@
 </head>
 <body>
 
-  <!-- 1. SPLIT-SCREEN LOGIN WITH VIDEO -->
+  <!-- 1. MODERN ANIMATED SPLIT-SCREEN LOGIN -->
   <div id="siteGate">
     <div class="gate-left">
-      <video autoplay muted loop playsinline poster="login-bg.jpg">
-        <source src="https://cdn.dribbble.com/userupload/10711457/file/original-273186925f8f3277fa8a4f313ad7ea1d.mp4" type="video/mp4" />
-      </video>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+
+      <div class="brand-pill">
+        <span class="pulse-dot"></span>
+        KBFS CLOUD OPERATIONS • BENGALURU
+      </div>
+
+      <div class="showcase-center">
+        <h1>Kannadiga Beverages &amp; Facility Services</h1>
+        <p>Smart corporate beverage operations, real-time stock tracking, 8-channel vending telemetry, and AI biometric attendance.</p>
+
+        <div class="preview-cards">
+          <div class="glass-stat">
+            <div class="gs-top">AI Biometric Attendance</div>
+            <div class="gs-val">100% Verified</div>
+            <span class="gs-tag">● Live Face Match</span>
+          </div>
+          <div class="glass-stat">
+            <div class="gs-top">Google Sheet Sync</div>
+            <div class="gs-val">Real-Time</div>
+            <span class="gs-tag">● Auto Closing Stock</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-foot">
+        © 2026 Kannadiga Beverages &amp; Facility Services • Electronic City, Bengaluru
+      </div>
     </div>
+
     <div class="gate-right">
-      <div class="gate-card">
-        <div class="badge">CORPORATE ACCESS</div>
-        <h2>KANNADIGA BEVERAGES</h2>
-        <p>& Facility Services</p>
+      <div class="gate-card" id="gateCard">
+        <div class="logo-mark">KB</div>
+        <h2>Welcome Back</h2>
+        <p class="sub">Sign in to Kannadiga Beverages Admin Portal</p>
+
         <form onsubmit="unlockPortal(event)">
-          <div class="field"><label>Admin User ID</label><input type="text" id="adminUser" placeholder="Enter User ID" required /></div>
-          <div class="field" style="margin-bottom:1.2rem;"><label>Password</label><input type="password" id="adminPass" placeholder="Enter Password" required /></div>
-          <button type="submit" class="btn" style="width:100%;">Login</button>
+          <div class="input-group">
+            <label>Admin User ID</label>
+            <div class="input-wrap">
+              <input type="text" id="adminUser" placeholder="Enter your admin ID" autocomplete="username" required />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+            <div class="input-wrap">
+              <input type="password" id="adminPass" placeholder="••••••••••••" autocomplete="current-password" required />
+              <button type="button" class="eye-btn" onclick="togglePass()" title="Show/Hide Password">👁️</button>
+            </div>
+          </div>
+
+          <button type="submit" class="login-submit">Sign In to Workspace →</button>
           <div id="gateErr" class="msg err">Invalid Admin User ID or Password.</div>
         </form>
       </div>
@@ -111,7 +427,7 @@
   <!-- 2. PROTECTED APP -->
   <div id="protectedApp">
     <header>
-      <div class="brand" onclick="showHome()">KANNADIGA BEVERAGES <span>& FACILITY SERVICES</span></div>
+      <div class="brand" onclick="showHome()">KANNADIGA BEVERAGES <span>&amp; FACILITY SERVICES</span></div>
       <nav>
         <button class="btn-out" onclick="window.location.href='operator.html'">Operator Portal</button>
         <button class="btn" style="padding:0.5rem 1rem; font-size:0.85rem;" onclick="openAdmin()">Admin Portal</button>
@@ -121,16 +437,16 @@
 
     <div id="homeView">
       <div class="hero">
-        <div class="badge">BENGALURU • CORPORATE BEVERAGES & FACILITY MANAGEMENT</div>
-        <h1>Kannadiga Beverages & Facility Services</h1>
-        <p>Delivering reliable corporate tea & coffee vending solutions, seamless consumables supply, and dedicated facility workforce across Bengaluru.</p>
+        <div class="badge" style="background:#dbeafe; color:var(--blue); padding:0.35rem 0.9rem; border-radius:20px; font-size:0.75rem; font-weight:800; display:inline-block; margin-bottom:1rem;">BENGALURU • CORPORATE BEVERAGES &amp; FACILITY MANAGEMENT</div>
+        <h1>Kannadiga Beverages &amp; Facility Services</h1>
+        <p>Delivering reliable corporate tea &amp; coffee vending solutions, seamless consumables supply, and dedicated facility workforce across Bengaluru.</p>
       </div>
       <section>
         <h2 style="font-size:1.6rem; font-weight:800;">Our Core Services</h2>
         <div class="grid-3">
-          <div class="card"><h3>Vending & Beverage Operations</h3><p>Automated tea and coffee machine deployment, calibration, and preventive maintenance.</p></div>
-          <div class="card"><h3>Consumables & Supply Chain</h3><p>Timely supply of fresh milk, coffee beans, tea powder, sugar, and eco-friendly cups.</p></div>
-          <div class="card"><h3>Facility & Workforce Support</h3><p>Trained machine operators and site supervisors ensuring hygiene and quality daily service.</p></div>
+          <div class="card"><h3>Vending &amp; Beverage Operations</h3><p>Automated tea and coffee machine deployment, calibration, and preventive maintenance.</p></div>
+          <div class="card"><h3>Consumables &amp; Supply Chain</h3><p>Timely supply of fresh milk, coffee beans, tea powder, sugar, and eco-friendly cups.</p></div>
+          <div class="card"><h3>Facility &amp; Workforce Support</h3><p>Trained machine operators and site supervisors ensuring hygiene and quality daily service.</p></div>
         </div>
       </section>
       <section>
@@ -154,14 +470,14 @@
 
       <div class="box">
         <div class="tabs">
-          <button class="tab-btn active" onclick="openTab('tOps', this)">👤 Operator Logins & Face</button>
-          <button class="tab-btn" onclick="openTab('tClients', this)">🏢 Clients & Machines</button>
+          <button class="tab-btn active" onclick="openTab('tOps', this)">👤 Operator Logins &amp; Face</button>
+          <button class="tab-btn" onclick="openTab('tClients', this)">🏢 Clients &amp; Machines</button>
           <button class="tab-btn" onclick="openTab('tStock', this)">📦 Add Client Stock</button>
         </div>
 
         <!-- 1. OPERATORS & FACE REGISTER -->
         <div id="tOps" class="mod active">
-          <h3 style="margin-bottom:0.8rem;">Create Operator ID, Password & Face ID</h3>
+          <h3 style="margin-bottom:0.8rem;">Create Operator ID, Password &amp; Face ID</h3>
           <form onsubmit="createOperator(event)">
             <div class="form-grid">
               <div><label>Operator Name</label><input type="text" id="opName" placeholder="e.g. NARENDRA MURTHY" required /></div>
@@ -184,7 +500,7 @@
               <p id="faceStatus" style="font-size:0.78rem; color:var(--muted); margin-top:0.4rem;">Capture operator face photo for attendance verification</p>
             </div>
 
-            <button type="submit" id="btnAddOp" class="btn" style="width:100%; margin-top:1rem;">+ Save Operator & Face ID</button>
+            <button type="submit" id="btnAddOp" class="btn" style="width:100%; margin-top:1rem;">+ Save Operator &amp; Face ID</button>
           </form>
           <div id="msgOp" class="msg"></div>
 
@@ -198,11 +514,11 @@
 
         <!-- 2. CLIENTS & MACHINES -->
         <div id="tClients" class="mod">
-          <h3 style="margin-bottom:0.8rem;">Add New Client Site & Machine Number</h3>
+          <h3 style="margin-bottom:0.8rem;">Add New Client Site &amp; Machine Number</h3>
           <form class="form-grid" onsubmit="addClientMachine(event)">
             <div><label>Client Site Name</label><input type="text" id="newClient" placeholder="e.g. Syngene Park" required /></div>
             <div><label>Machine Number / ID</label><input type="text" id="newMachine" placeholder="e.g. VM-01" required /></div>
-            <div><button type="submit" id="btnAddCm" class="btn" style="width:100%;">+ Add Client & Machine</button></div>
+            <div><button type="submit" id="btnAddCm" class="btn" style="width:100%;">+ Add Client &amp; Machine</button></div>
           </form>
           <div id="msgCm" class="msg"></div>
 
@@ -246,7 +562,7 @@
       </div>
     </div>
 
-    <footer>© 2026 <strong>KANNADIGA BEVERAGES & FACILITY SERVICES</strong> | thekannadiga01@gmail.com</footer>
+    <footer>© 2026 <strong>KANNADIGA BEVERAGES &amp; FACILITY SERVICES</strong> | thekannadiga01@gmail.com</footer>
   </div>
 
   <script>
@@ -260,13 +576,22 @@
 
     if (sessionStorage.getItem('kbfs_admin_unlocked') === 'true') showApp();
 
+    function togglePass() {
+      const p = document.getElementById('adminPass');
+      p.type = (p.type === 'password') ? 'text' : 'password';
+    }
+
     function unlockPortal(e) {
       e.preventDefault();
+      const card = document.getElementById('gateCard');
       if (document.getElementById('adminUser').value.trim() === ADMIN_ID && document.getElementById('adminPass').value === ADMIN_PASS) {
         sessionStorage.setItem('kbfs_admin_unlocked', 'true');
         showApp();
       } else {
         document.getElementById('gateErr').style.display = 'block';
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
       }
     }
 
