@@ -8,7 +8,6 @@
   <meta name="apple-mobile-web-app-title" content="KBFS Operator" />
   <title>Kannadiga Beverages | Operator Portal</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Real AI Face Recognition Library -->
   <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
   <style>
     :root {
@@ -36,14 +35,49 @@
     }
     .wrap { max-width: 450px; margin: 0 auto; padding: 1rem; }
 
+    /* Welcome Zoom-In to Zoom-Out Splash */
+    #welcomeSplash {
+      position: fixed; inset: 0; background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff; display: none; align-items: center; justify-content: center;
+      text-align: center; padding: 2rem; z-index: 9999;
+    }
+    .welcome-text {
+      font-size: 1.75rem; font-weight: 800; line-height: 1.3;
+      animation: zoomInOut 2.6s ease-in-out forwards;
+    }
+    @keyframes zoomInOut {
+      0% { transform: scale(0.4); opacity: 0; }
+      35% { transform: scale(1.15); opacity: 1; }
+      70% { transform: scale(1.0); opacity: 1; }
+      100% { transform: scale(0.5); opacity: 0; }
+    }
+
+    /* Side Drawer Menu (Left 3-line icon) */
+    #drawerBackdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      display: none; z-index: 900;
+    }
+    #sideDrawer {
+      position: fixed; top: 0; left: -270px; width: 255px; height: 100%;
+      background: #fff; box-shadow: 4px 0 24px rgba(15,23,42,0.15);
+      z-index: 950; transition: left 0.25s ease; padding: 1.5rem 1.1rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    #sideDrawer.open { left: 0; }
+    .drawer-head { border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem; }
+    .drawer-item {
+      display: flex; align-items: center; gap: 0.7rem; width: 100%;
+      padding: 0.85rem 1rem; border-radius: 10px; border: none;
+      background: #f8fafc; color: var(--text-dark); font-weight: 700;
+      font-size: 0.95rem; cursor: pointer; margin-bottom: 0.6rem; text-align: left;
+    }
+    .drawer-item:hover { background: #eff6ff; color: var(--accent); }
+    .drawer-logout { background: #fef2f2; color: var(--err); }
+
+    /* Login Card */
     .login-box {
-      margin-top: 3rem;
-      background: var(--card-bg);
-      border-radius: 22px;
-      padding: 2.2rem 1.5rem;
-      box-shadow: var(--shadow);
-      text-align: center;
-      border: 1px solid #fff;
+      margin-top: 3rem; background: var(--card-bg); border-radius: 22px;
+      padding: 2.2rem 1.5rem; box-shadow: var(--shadow); text-align: center; border: 1px solid #fff;
     }
     .avatar {
       width: 74px; height: 74px; border-radius: 50%; background: #e2e8f0;
@@ -53,34 +87,26 @@
     .avatar svg { width: 40px; height: 40px; fill: #475569; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
+    /* Top Profile Card (No right logout button) */
     .profile-card {
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 1.2rem;
-      box-shadow: var(--shadow);
-      text-align: center;
-      position: relative;
-      margin-bottom: 0.9rem;
-      border: 1px solid #fff;
+      background: var(--card-bg); border-radius: 20px; padding: 1.2rem;
+      box-shadow: var(--shadow); text-align: center; position: relative;
+      margin-bottom: 0.9rem; border: 1px solid #fff;
     }
-    .icon-l, .icon-r {
-      position: absolute; top: 1rem; width: 36px; height: 36px; border-radius: 10px;
-      background: #e2e8f0; border: none; font-weight: 800; color: #334155; cursor: pointer;
+    .icon-l {
+      position: absolute; top: 1rem; left: 1rem; width: 38px; height: 38px;
+      border-radius: 10px; background: #e2e8f0; border: none;
+      font-weight: 800; font-size: 1.15rem; color: #334155; cursor: pointer;
     }
-    .icon-l { left: 1rem; }
-    .icon-r { right: 1rem; }
     .profile-card h2 { font-size: 1.15rem; font-weight: 800; color: #1e293b; }
     .hi-name { font-size: 1rem; font-weight: 800; color: #0f172a; text-transform: uppercase; margin-top: 0.2rem; }
-    .site-sub { font-size: 0.88rem; font-weight: 700; color: var(--accent); margin-top: 0.15rem; }
+    .site-sub { font-size: 0.9rem; font-weight: 800; color: var(--accent); margin-top: 0.15rem; }
     .login-ts { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; margin-top: 0.25rem; }
 
+    /* 3x3 Summary Card */
     .sum-card {
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 1.1rem 0.9rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 0.9rem;
-      border: 1px solid #fff;
+      background: var(--card-bg); border-radius: 20px; padding: 1.1rem 0.9rem;
+      box-shadow: var(--shadow); margin-bottom: 0.9rem; border: 1px solid #fff;
     }
     .sum-card h3 { text-align: center; font-size: 1.02rem; font-weight: 800; margin-bottom: 0.85rem; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
@@ -94,12 +120,10 @@
     .t-ico { font-size: 1.1rem; margin: 0.25rem 0; }
     .t-lbl { font-size: 0.68rem; font-weight: 700; color: #475569; line-height: 1.2; }
 
+    /* Form Card */
     .form-card {
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 1.3rem;
-      box-shadow: var(--shadow);
-      border: 1px solid #fff;
+      background: var(--card-bg); border-radius: 20px; padding: 1.3rem;
+      box-shadow: var(--shadow); border: 1px solid #fff;
     }
     .form-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.9rem; }
     .field { margin-bottom: 0.85rem; text-align: left; }
@@ -109,31 +133,38 @@
       border: 1px solid var(--border); border-radius: 10px; color: #0f172a;
       font-size: 0.92rem; font-family: inherit; font-weight: 600;
     }
-    input:focus, select:focus { outline: none; border-color: var(--accent); background: #fff; }
-    input[readonly] { background: #e0f2fe; color: #0369a1; border-style: dashed; }
+    input[readonly] { background: #e0f2fe; color: #0369a1; border-style: dashed; font-weight: 700; }
 
+    /* Line-by-line Stock (Consumption + Closing Stock) */
     .stock-header {
       display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 0.5rem;
-      font-size: 0.74rem; font-weight: 800; color: var(--accent);
+      font-size: 0.72rem; font-weight: 800; color: var(--accent);
       padding: 0.45rem 0.5rem; background: #eff6ff; border-radius: 8px; margin-bottom: 0.5rem;
     }
     .stock-row {
       display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 0.5rem;
-      align-items: center; padding: 0.4rem 0; border-bottom: 1px solid var(--border);
+      align-items: center; padding: 0.42rem 0; border-bottom: 1px solid var(--border);
     }
-    .stock-row span { font-size: 0.84rem; font-weight: 700; color: #1e293b; }
-    .stock-row input { padding: 0.55rem 0.5rem; text-align: center; font-size: 0.9rem; }
+    .stock-row span { font-size: 0.82rem; font-weight: 700; color: #1e293b; }
+    .stock-row input { padding: 0.52rem 0.4rem; text-align: center; font-size: 0.88rem; }
 
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    /* 8-Beverage Meter Grid */
+    .meter-row {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.65rem; margin-bottom: 0.6rem;
+    }
+    .meter-title { font-size: 0.84rem; font-weight: 800; color: #1e293b; margin-bottom: 0.4rem; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+
     .btn {
       width: 100%; background: var(--accent); color: #fff; border: none;
       padding: 0.9rem; border-radius: 12px; font-size: 0.96rem; font-weight: 700;
       cursor: pointer; margin-top: 0.5rem;
     }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.5; }
     .btn-cam {
       width: 100%; background: #0f172a; color: #fff; border: none;
-      padding: 0.75rem; border-radius: 10px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+      padding: 0.8rem; border-radius: 10px; font-size: 0.9rem; font-weight: 700; cursor: pointer;
     }
 
     .cam-wrap {
@@ -142,7 +173,16 @@
     }
     video { width: 100%; max-width: 240px; border-radius: 10px; background: #000; display: none; margin: 0 auto 0.5rem auto; }
     .face-compare { display: flex; justify-content: center; gap: 1rem; align-items: center; margin: 0.5rem 0; }
-    .face-compare img { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); }
+    .face-compare img { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ok); }
+
+    /* Monthly Attendance Calendar */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; margin-top: 0.7rem; text-align: center; }
+    .cal-head { font-size: 0.72rem; font-weight: 800; color: var(--muted); padding: 0.3rem 0; }
+    .cal-day {
+      padding: 0.55rem 0; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+      background: #f1f5f9; color: #475569;
+    }
+    .cal-present { background: #10b981; color: #fff; box-shadow: 0 2px 6px rgba(16,185,129,0.3); }
 
     .msg {
       margin-top: 0.8rem; padding: 0.7rem; border-radius: 10px;
@@ -156,6 +196,25 @@
   </style>
 </head>
 <body>
+
+  <!-- WELCOME ZOOM-IN TO ZOOM-OUT OVERLAY -->
+  <div id="welcomeSplash">
+    <div class="welcome-text">Welcome to<br>Kannadiga Beverages &amp; Facility Services</div>
+  </div>
+
+  <!-- SIDE DRAWER MENU -->
+  <div id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <div id="sideDrawer">
+    <div>
+      <div class="drawer-head">
+        <strong style="font-size:1.05rem; color:var(--accent);">KBFS Operator Menu</strong>
+        <div id="drawerOpName" style="font-size:0.82rem; color:var(--muted); font-weight:700; margin-top:0.2rem;">Operator</div>
+      </div>
+      <button class="drawer-item" onclick="goDashboard()">🏠 Dashboard</button>
+      <button class="drawer-item" onclick="syncSheet(); toggleDrawer(false);">🔄 Refresh Cloud Data</button>
+    </div>
+    <button class="drawer-item drawer-logout" onclick="doLogout()">↪ Logout</button>
+  </div>
 
   <div class="wrap">
     <!-- 1. LOGIN SCREEN -->
@@ -177,31 +236,32 @@
     <!-- 2. DASHBOARD -->
     <div id="dashView" style="display:none;">
       
+      <!-- Profile Header Card (Left 3-line drawer trigger only) -->
       <div class="profile-card">
-        <button class="icon-l" onclick="syncSheet()" title="Refresh">☰</button>
-        <button class="icon-r" onclick="doLogout()" title="Logout">↪</button>
+        <button class="icon-l" onclick="toggleDrawer(true)" title="Menu">☰</button>
 
         <div class="avatar" id="profAvatar">
           <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
         </div>
         <h2>Kannadiga Beverages</h2>
         <div class="hi-name" id="dispName">Hi OPERATOR</div>
-        <div class="site-sub" id="dispSite">Site: --</div>
+        <div class="site-sub" id="dispSite">Assigned Client</div>
         <div class="login-ts" id="dispTime">Login: --</div>
       </div>
 
+      <!-- 3x3 Summary Grid -->
       <div class="sum-card">
         <h3>Docket & Operations Summary</h3>
         <div class="grid-3">
           <div class="tile active" id="tSt" onclick="showSec('secStock', 'tSt')">
             <div class="t-num" id="cSt">0</div>
             <div class="t-ico">📦</div>
-            <div class="t-lbl">Stock<br>Today</div>
+            <div class="t-lbl">Daily<br>Consumption</div>
           </div>
           <div class="tile" id="tMt" onclick="showSec('secMeter', 'tMt')">
             <div class="t-num" id="cMt">0</div>
             <div class="t-ico">📟</div>
-            <div class="t-lbl">Meter<br>Today</div>
+            <div class="t-lbl">Meter<br>Reading</div>
           </div>
           <div class="tile" id="tAt" onclick="showSec('secAtt', 'tAt')">
             <div class="t-num" id="cAt">0</div>
@@ -209,10 +269,10 @@
             <div class="t-lbl">Face<br>Attendance</div>
           </div>
 
-          <div class="tile" onclick="showSec('secStock', 'tSt')">
-            <div class="t-num" id="cMonth" style="color:var(--accent);">0</div>
+          <div class="tile" id="tCal" onclick="showSec('secCal', 'tCal')">
+            <div class="t-num" id="cMonth" style="color:var(--ok);">0</div>
             <div class="t-ico">📅</div>
-            <div class="t-lbl">Monthly<br>Total Entries</div>
+            <div class="t-lbl">Present Days<br>Calendar</div>
           </div>
           <div class="tile" onclick="showSec('secMeter', 'tMt')">
             <div class="t-num" id="cMach">0</div>
@@ -227,11 +287,12 @@
         </div>
       </div>
 
+      <!-- Forms Card -->
       <div class="form-card">
 
-        <!-- 1. DAILY STOCK ENTRY -->
+        <!-- 1. DAILY CONSUMPTION & CLOSING STOCK -->
         <div id="secStock" class="sec active">
-          <h3>📦 Daily Consumption & Wastage</h3>
+          <h3>📦 Daily Consumption &amp; Closing Stock</h3>
           <form onsubmit="submitStock(event)">
             <div class="row-2">
               <div class="field">
@@ -239,47 +300,47 @@
                 <input type="date" id="stDate" readonly />
               </div>
               <div class="field">
-                <label>Client Site</label>
-                <select id="stClient" class="client-dd" required></select>
+                <label>Onboarded Client</label>
+                <input type="text" id="stClient" readonly />
               </div>
             </div>
 
             <div class="stock-header">
               <div>Item Name</div>
-              <div style="text-align:center;">Consumed</div>
-              <div style="text-align:center;">Wastage</div>
+              <div style="text-align:center;">Today Consumed</div>
+              <div style="text-align:center;">Closing Stock</div>
             </div>
 
             <div id="stockRows">
               <div class="stock-row" data-item="Milk (Ltr)">
                 <span>Milk (Ltr)</span>
-                <input type="number" step="0.1" min="0" class="inp-cons" placeholder="0" />
-                <input type="number" step="0.1" min="0" class="inp-wast" placeholder="0" />
+                <input type="number" step="0.1" min="0" class="inp-cons" oninput="recalcClosing()" placeholder="0" />
+                <input type="number" step="0.1" class="inp-close" readonly />
               </div>
               <div class="stock-row" data-item="Coffee Beans (Kg)">
                 <span>Coffee Beans (Kg)</span>
-                <input type="number" step="0.1" min="0" class="inp-cons" placeholder="0" />
-                <input type="number" step="0.1" min="0" class="inp-wast" placeholder="0" />
+                <input type="number" step="0.1" min="0" class="inp-cons" oninput="recalcClosing()" placeholder="0" />
+                <input type="number" step="0.1" class="inp-close" readonly />
               </div>
               <div class="stock-row" data-item="Tea Powder (Kg)">
                 <span>Tea Powder (Kg)</span>
-                <input type="number" step="0.1" min="0" class="inp-cons" placeholder="0" />
-                <input type="number" step="0.1" min="0" class="inp-wast" placeholder="0" />
+                <input type="number" step="0.1" min="0" class="inp-cons" oninput="recalcClosing()" placeholder="0" />
+                <input type="number" step="0.1" class="inp-close" readonly />
               </div>
               <div class="stock-row" data-item="Sugar (Kg)">
                 <span>Sugar (Kg)</span>
-                <input type="number" step="0.1" min="0" class="inp-cons" placeholder="0" />
-                <input type="number" step="0.1" min="0" class="inp-wast" placeholder="0" />
+                <input type="number" step="0.1" min="0" class="inp-cons" oninput="recalcClosing()" placeholder="0" />
+                <input type="number" step="0.1" class="inp-close" readonly />
               </div>
               <div class="stock-row" data-item="Paper Cups (Pkt)">
                 <span>Paper Cups (Pkt)</span>
-                <input type="number" step="0.1" min="0" class="inp-cons" placeholder="0" />
-                <input type="number" step="0.1" min="0" class="inp-wast" placeholder="0" />
+                <input type="number" step="0.1" min="0" class="inp-cons" oninput="recalcClosing()" placeholder="0" />
+                <input type="number" step="0.1" class="inp-close" readonly />
               </div>
               <div class="stock-row" data-item="Lemon Tea Premix">
                 <span>Lemon Tea Premix</span>
-                <input type="number" step="0.1" min="0" class="inp-cons" placeholder="0" />
-                <input type="number" step="0.1" min="0" class="inp-wast" placeholder="0" />
+                <input type="number" step="0.1" min="0" class="inp-cons" oninput="recalcClosing()" placeholder="0" />
+                <input type="number" step="0.1" class="inp-close" readonly />
               </div>
             </div>
 
@@ -288,78 +349,77 @@
           </form>
         </div>
 
-        <!-- 2. MACHINE METER READING -->
+        <!-- 2. 8-CHANNEL MACHINE METER READING -->
         <div id="secMeter" class="sec">
-          <h3>📟 Machine Meter Reading</h3>
+          <h3>📟 Machine Meter Reading (8 Items)</h3>
           <form onsubmit="submitMeter(event)">
-            <div class="field">
-              <label>Date (Auto)</label>
-              <input type="date" id="mtDate" readonly />
-            </div>
-            <div class="field">
-              <label>Client Site</label>
-              <select id="mtClient" class="client-dd" onchange="updateMachines()" required></select>
+            <div class="row-2">
+              <div class="field">
+                <label>Date (Auto)</label>
+                <input type="date" id="mtDate" readonly />
+              </div>
+              <div class="field">
+                <label>Onboarded Client</label>
+                <input type="text" id="mtClient" readonly />
+              </div>
             </div>
             <div class="field">
               <label>Select Machine Number</label>
-              <select id="mtId" onchange="autoFillMeter()" required>
+              <select id="mtId" onchange="autoFillMeter8()" required>
                 <option value="">-- Select Machine --</option>
               </select>
             </div>
-            <div class="row-2">
-              <div class="field">
-                <label>Opening (Auto)</label>
-                <input type="number" id="mtOpen" value="0" readonly />
-              </div>
-              <div class="field">
-                <label>Closing Reading</label>
-                <input type="number" id="mtVal" placeholder="Enter closing" required />
-              </div>
-            </div>
-            <button type="submit" id="btnMt" class="btn">Submit Meter Reading</button>
+
+            <div id="meterChannels"></div>
+
+            <button type="submit" id="btnMt" class="btn">Submit All 8 Meter Readings</button>
             <div id="msgMt" class="msg"></div>
           </form>
         </div>
 
-        <!-- 3. REAL AI FACE VERIFICATION ATTENDANCE -->
+        <!-- 3. AUTOMATIC HANDS-FREE FACE ATTENDANCE -->
         <div id="secAtt" class="sec">
-          <h3>🤳 AI Face Verification Attendance</h3>
-          <form onsubmit="submitAtt(event)">
-            <div class="row-2">
-              <div class="field">
-                <label>Date (Auto)</label>
-                <input type="date" id="atDate" readonly />
+          <h3>🤳 Auto Face Recognition Attendance</h3>
+          <div class="row-2">
+            <div class="field">
+              <label>Date (Auto)</label>
+              <input type="date" id="atDate" readonly />
+            </div>
+            <div class="field">
+              <label>Onboarded Client</label>
+              <input type="text" id="atSite" readonly />
+            </div>
+          </div>
+
+          <div class="cam-wrap">
+            <video id="opVid" autoplay playsinline></video>
+            <canvas id="opCan" width="220" height="220" style="display:none;"></canvas>
+
+            <div class="face-compare" id="faceCompareBox" style="display:none;">
+              <div>
+                <img id="regFaceImg" alt="Registered" />
+                <div style="font-size:0.68rem; font-weight:700; color:var(--muted);">Registered</div>
               </div>
-              <div class="field">
-                <label>Client Site</label>
-                <select id="atSite" class="client-dd" required></select>
+              <div id="matchBadge" style="font-size:1.3rem; font-weight:800; color:var(--ok);">✔</div>
+              <div>
+                <img id="liveFaceImg" alt="Live" />
+                <div style="font-size:0.68rem; font-weight:700; color:var(--ok);">Auto Punched</div>
               </div>
             </div>
 
-            <div class="cam-wrap">
-              <video id="opVid" autoplay playsinline></video>
-              <canvas id="opCan" width="220" height="220" style="display:none;"></canvas>
+            <button type="button" class="btn-cam" id="btnOpenCam" onclick="startAutoFacePunch()">📷 Open Front Camera (Auto Punch)</button>
+            <p id="camHint" style="font-size:0.78rem; color:var(--muted); margin-top:0.5rem;">Camera will automatically detect your face and mark Present</p>
+          </div>
+          <div id="msgAt" class="msg"></div>
+        </div>
 
-              <div class="face-compare" id="faceCompareBox" style="display:none;">
-                <div>
-                  <img id="regFaceImg" alt="Registered" />
-                  <div style="font-size:0.68rem; font-weight:700; color:var(--muted);">Registered</div>
-                </div>
-                <div id="matchBadge" style="font-size:1.2rem; font-weight:800;">...</div>
-                <div>
-                  <img id="liveFaceImg" alt="Live Selfie" />
-                  <div style="font-size:0.68rem; font-weight:700;" id="liveStatusTxt">Live Selfie</div>
-                </div>
-              </div>
-
-              <button type="button" class="btn-cam" id="btnOpenCam" onclick="openFaceCam()">📷 Open Front Camera</button>
-              <button type="button" class="btn" id="btnVerifyFace" style="display:none; background:#059669;" onclick="captureAndVerify()">🔍 Scan & Verify Face</button>
-              <p id="camHint" style="font-size:0.76rem; color:var(--muted); margin-top:0.45rem;">Only registered operator's live face will be accepted</p>
-            </div>
-
-            <button type="submit" id="btnAt" class="btn" disabled>Mark Present (Verify Face First)</button>
-            <div id="msgAt" class="msg"></div>
-          </form>
+        <!-- 4. MONTHLY PRESENT DAYS CALENDAR -->
+        <div id="secCal" class="sec">
+          <h3 id="calMonthTitle">📅 Monthly Attendance Calendar</h3>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:0.5rem;">
+            <span style="display:inline-block; width:10px; height:10px; background:#10b981; border-radius:3px;"></span> Green = Present Day
+          </p>
+          <div class="cal-grid" id="calGrid"></div>
         </div>
 
       </div>
@@ -369,21 +429,42 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbziI6vXBXlUnjYBtiPme9_nCBHVWRhmokMhlIO-XUWlz-zIQeBUmPCbIZZGo-WAuqQ-/exec";
     const MODEL_URL = "https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights";
+    const BEVERAGES = [
+      "1. Light Coffee / Latte",
+      "2. Strong Coffee / Cappuccino",
+      "3. Black Coffee / Espresso",
+      "4. Light Tea",
+      "5. Strong Tea",
+      "6. Black Tea",
+      "7. Milk",
+      "8. Hot Water"
+    ];
 
-    let serverData = { meter: {}, operators: [], clientMachines: [], monthlyCounts: {} };
+    let serverData = { clientStock: {}, meter: {}, operators: [], clientMachines: [], attendanceDates: {} };
     let user = null;
     let todayCounts = { st: 0, mt: 0, at: 0 };
-    let faceVerified = false;
     let opStream = null;
+    let scanTimer = null;
     let modelsLoaded = false;
 
     const today = new Date().toISOString().split('T')[0];
     ['stDate', 'mtDate', 'atDate'].forEach(id => document.getElementById(id).value = today);
 
+    // Build 8-Beverage Meter UI
+    document.getElementById('meterChannels').innerHTML = BEVERAGES.map((b, idx) => `
+      <div class="meter-row">
+        <div class="meter-title">${b}</div>
+        <div class="row-2">
+          <div><label>Opening (Auto)</label><input type="number" id="mOpen_${idx}" value="0" readonly /></div>
+          <div><label>Closing Reading</label><input type="number" id="mClose_${idx}" placeholder="Closing" required /></div>
+        </div>
+      </div>
+    `).join('');
+
     const saved = localStorage.getItem('kbfs_op_user');
     if (saved) {
       user = JSON.parse(saved);
-      enterDash(user, localStorage.getItem('kbfs_op_ts') || getNow());
+      enterDash(user, localStorage.getItem('kbfs_op_ts') || getNow(), false);
       syncSheet();
     }
 
@@ -391,6 +472,17 @@
       const d = new Date();
       const p = n => String(n).padStart(2, '0');
       return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} at ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('sideDrawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').style.display = open ? 'block' : 'none';
+    }
+
+    function goDashboard() {
+      toggleDrawer(false);
+      showSec('secStock', 'tSt');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     async function loadFaceModels() {
@@ -423,7 +515,7 @@
           user = found;
           localStorage.setItem('kbfs_op_user', JSON.stringify(found));
           localStorage.setItem('kbfs_op_ts', ts);
-          enterDash(found, ts);
+          enterDash(found, ts, true);
         } else {
           err.textContent = "Invalid User ID or Password.";
           err.style.display = 'block';
@@ -437,21 +529,34 @@
       }
     }
 
-    function enterDash(u, ts) {
+    function enterDash(u, ts, showSplash) {
+      if (showSplash) {
+        const splash = document.getElementById('welcomeSplash');
+        splash.style.display = 'flex';
+        setTimeout(() => { splash.style.display = 'none'; }, 2600);
+      }
       document.getElementById('loginView').style.display = 'none';
       document.getElementById('dashView').style.display = 'block';
+
       document.getElementById('dispName').textContent = "Hi " + u.name;
+      document.getElementById('drawerOpName').textContent = u.name;
       document.getElementById('dispSite').textContent = u.site || "Site Assigned";
       document.getElementById('dispTime').textContent = "Login: " + ts;
+
+      // Lock onboarded client across all tabs
+      document.getElementById('stClient').value = u.site || "";
+      document.getElementById('mtClient').value = u.site || "";
+      document.getElementById('atSite').value = u.site || "";
 
       if (u.faceData) {
         document.getElementById('profAvatar').innerHTML = `<img src="${u.faceData}" alt="Profile"/>`;
       }
-      populateDropdowns();
+      refreshClientData();
       loadFaceModels();
     }
 
     function doLogout() {
+      stopCam();
       localStorage.removeItem('kbfs_op_user');
       localStorage.removeItem('kbfs_op_ts');
       location.reload();
@@ -465,174 +570,183 @@
         serverData = await res.json();
         txt.innerHTML = "Cloud<br>Synced";
         if (user && serverData.operators) {
-          const freshUser = serverData.operators.find(o => o.userId.toLowerCase() === user.userId.toLowerCase());
-          if (freshUser) {
-            user = freshUser;
-            localStorage.setItem('kbfs_op_user', JSON.stringify(freshUser));
+          const fresh = serverData.operators.find(o => o.userId.toLowerCase() === user.userId.toLowerCase());
+          if (fresh) {
+            user = fresh;
+            localStorage.setItem('kbfs_op_user', JSON.stringify(fresh));
           }
         }
-        populateDropdowns();
+        refreshClientData();
       } catch (e) {
         txt.innerHTML = "Offline";
       }
     }
 
-    function populateDropdowns() {
-      const cms = serverData.clientMachines || [];
-      const clients = [...new Set(["Syngene Park", "Wipro Campus", "HCLTech", "Bosch", ...cms.map(x => x.client)])];
+    function refreshClientData() {
+      if (!user) return;
+      const site = user.site || "";
 
-      document.querySelectorAll('.client-dd').forEach(sel => {
-        sel.innerHTML = '<option value="">-- Select Client --</option>' + clients.map(c => `<option value="${c}">${c}</option>`).join('');
-        if (user && user.site) sel.value = user.site;
-      });
-
-      if (user && serverData.monthlyCounts) {
-        const mCnt = serverData.monthlyCounts[user.name.toUpperCase()] || 0;
-        document.getElementById('cMonth').textContent = mCnt;
-      }
-
-      updateMachines();
-    }
-
-    function updateMachines() {
-      const selectedClient = document.getElementById('mtClient').value;
-      const cms = (serverData.clientMachines || []).filter(x => x.client === selectedClient);
+      // Filter machines strictly for onboarded client
+      const cms = (serverData.clientMachines || []).filter(x => x.client === site);
       const mSel = document.getElementById('mtId');
       document.getElementById('cMach').textContent = cms.length;
+      mSel.innerHTML = '<option value="">-- Select Machine --</option>' + cms.map(x => `<option value="${x.machine}">${x.machine}</option>`).join('');
+      autoFillMeter8();
 
-      if (cms.length > 0) {
-        mSel.innerHTML = '<option value="">-- Select Machine --</option>' + cms.map(x => `<option value="${x.machine}">${x.machine}</option>`).join('');
-      } else {
-        mSel.innerHTML = '<option value="">-- Select Machine --</option><option value="VM-01">VM-01</option><option value="VM-02">VM-02</option>';
-      }
-      autoFillMeter();
+      // Recalculate Closing Stock for onboarded client
+      recalcClosing();
+
+      // Render Attendance Calendar
+      renderCalendar();
     }
 
-    function autoFillMeter() {
-      const client = document.getElementById('mtClient').value;
-      const mId = document.getElementById('mtId').value.trim().toUpperCase();
-      const key = client + "|" + mId;
-      document.getElementById('mtOpen').value = (serverData.meter && serverData.meter[key] !== undefined) ? serverData.meter[key] : 0;
+    function recalcClosing() {
+      if (!user) return;
+      const site = user.site || "";
+      document.querySelectorAll('#stockRows .stock-row').forEach(r => {
+        const item = r.getAttribute('data-item');
+        const avail = (serverData.clientStock && serverData.clientStock[site + "|" + item] !== undefined)
+          ? parseFloat(serverData.clientStock[site + "|" + item]) : 0;
+        const cons = parseFloat(r.querySelector('.inp-cons').value) || 0;
+        r.querySelector('.inp-close').value = +(avail - cons).toFixed(2);
+      });
+    }
+
+    function autoFillMeter8() {
+      if (!user) return;
+      const key = (user.site || "") + "|" + document.getElementById('mtId').value.trim().toUpperCase();
+      const arr = (serverData.meter && serverData.meter[key]) ? serverData.meter[key] : [0,0,0,0,0,0,0,0];
+      for (let i = 0; i < 8; i++) {
+        document.getElementById(`mOpen_${i}`).value = arr[i] || 0;
+      }
+    }
+
+    function renderCalendar() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      document.getElementById('calMonthTitle').textContent = `📅 ${monthNames[month]} ${year} Attendance`;
+
+      const presentList = (user && serverData.attendanceDates && serverData.attendanceDates[user.name.toUpperCase()])
+        ? serverData.attendanceDates[user.name.toUpperCase()] : [];
+      document.getElementById('cMonth').textContent = presentList.length;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+      let html = days.map(d => `<div class="cal-head">${d}</div>`).join('');
+      for (let b = 0; b < firstDay; b++) html += `<div></div>`;
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+        const isPresent = presentList.includes(iso);
+        html += `<div class="cal-day ${isPresent ? 'cal-present' : ''}">${day}</div>`;
+      }
+      document.getElementById('calGrid').innerHTML = html;
     }
 
     function showSec(secId, tileId) {
+      stopCam();
       document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.tile').forEach(t => t.classList.remove('active'));
       document.getElementById(secId).classList.add('active');
       document.getElementById(tileId).classList.add('active');
     }
 
-    // REAL BIOMETRIC FACE VERIFICATION
-    async function openFaceCam() {
+    function stopCam() {
+      if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+      if (opStream) { opStream.getTracks().forEach(t => t.stop()); opStream = null; }
+      document.getElementById('opVid').style.display = 'none';
+    }
+
+    // HANDS-FREE AUTOMATIC FACE RECOGNITION & AUTO PUNCH
+    async function startAutoFacePunch() {
       const hint = document.getElementById('camHint');
       if (!user || !user.faceData) {
-        hint.textContent = "⚠ Registered face not found in Admin Portal. Ask Admin to register your face first.";
+        hint.textContent = "⚠ Registered face missing. Ask Admin to capture your face.";
         hint.style.color = "var(--err)";
         return;
       }
 
-      hint.textContent = "Loading Face AI & Camera...";
+      hint.textContent = "Starting Auto Face Camera...";
       hint.style.color = "var(--accent)";
 
       try {
         await loadFaceModels();
+        const regImg = document.getElementById('regFaceImg');
+        regImg.src = user.faceData;
+        await new Promise(r => setTimeout(r, 200));
+
+        const opt = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.4 });
+        const regDet = await faceapi.detectSingleFace(regImg, opt).withFaceLandmarks().withFaceDescriptor();
+        if (!regDet) {
+          hint.textContent = "⚠ Registered photo unclear. Ask Admin to re-register.";
+          hint.style.color = "var(--err)";
+          return;
+        }
+
         opStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
         const vid = document.getElementById('opVid');
         vid.srcObject = opStream;
         vid.style.display = 'block';
-        document.getElementById('faceCompareBox').style.display = 'none';
         document.getElementById('btnOpenCam').style.display = 'none';
-        document.getElementById('btnVerifyFace').style.display = 'block';
-        hint.textContent = "Keep your face clearly inside the camera frame and click Scan";
+        hint.textContent = "👀 Looking for " + user.name + "... Hold still for auto punch";
+
+        let busy = false;
+        scanTimer = setInterval(async () => {
+          if (busy || vid.readyState < 2) return;
+          busy = true;
+          try {
+            const liveDet = await faceapi.detectSingleFace(vid, opt).withFaceLandmarks().withFaceDescriptor();
+            if (liveDet) {
+              const dist = faceapi.euclideanDistance(regDet.descriptor, liveDet.descriptor);
+              if (dist < 0.52) {
+                const can = document.getElementById('opCan');
+                can.getContext('2d').drawImage(vid, 0, 0, 220, 220);
+                document.getElementById('liveFaceImg').src = can.toDataURL('image/jpeg', 0.8);
+                document.getElementById('faceCompareBox').style.display = 'flex';
+                stopCam();
+                autoPunchAttendance();
+              } else {
+                hint.textContent = "❌ Face does not match " + user.name + ". Scanning...";
+                hint.style.color = "var(--err)";
+              }
+            }
+          } catch (e) {}
+          busy = false;
+        }, 1200);
       } catch (e) {
-        hint.textContent = "⚠ Camera permission denied or AI failed to load.";
+        hint.textContent = "⚠ Camera permission denied.";
         hint.style.color = "var(--err)";
       }
     }
 
-    async function captureAndVerify() {
-      const vid = document.getElementById('opVid');
-      const can = document.getElementById('opCan');
-      const btn = document.getElementById('btnVerifyFace');
+    function autoPunchAttendance() {
       const hint = document.getElementById('camHint');
+      hint.textContent = "✅ Face Matched! Marking Present automatically...";
+      hint.style.color = "var(--ok)";
 
-      btn.disabled = true;
-      btn.textContent = "Matching Face...";
-
-      const ctx = can.getContext('2d');
-      ctx.drawImage(vid, 0, 0, 220, 220);
-      const selfieData = can.toDataURL('image/jpeg', 0.8);
-
-      if (opStream) opStream.getTracks().forEach(t => t.stop());
-      vid.style.display = 'none';
-      btn.style.display = 'none';
-      btn.disabled = false;
-      btn.textContent = "🔍 Scan & Verify Face";
-
-      const regImg = document.getElementById('regFaceImg');
-      const liveImg = document.getElementById('liveFaceImg');
-      regImg.src = user.faceData;
-      liveImg.src = selfieData;
-      document.getElementById('faceCompareBox').style.display = 'flex';
-
-      try {
-        await new Promise(r => setTimeout(r, 200));
-        const opt = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.4 });
-        const regDet = await faceapi.detectSingleFace(regImg, opt).withFaceLandmarks().withFaceDescriptor();
-        const liveDet = await faceapi.detectSingleFace(liveImg, opt).withFaceLandmarks().withFaceDescriptor();
-
-        if (!liveDet) {
-          failVerification("No face detected in camera! Look straight at camera and retry.");
-          return;
+      postSheet({
+        type: "Attendance",
+        date: document.getElementById('atDate').value,
+        operator: user.name,
+        site: user.site,
+        status: "Present",
+        faceVerified: "Auto AI Face Punch"
+      }, null, 'msgAt', () => {
+        todayCounts.at++;
+        document.getElementById('cAt').textContent = todayCounts.at;
+        const dStr = document.getElementById('atDate').value;
+        const key = user.name.toUpperCase();
+        if (!serverData.attendanceDates) serverData.attendanceDates = {};
+        if (!serverData.attendanceDates[key]) serverData.attendanceDates[key] = [];
+        if (!serverData.attendanceDates[key].includes(dStr)) {
+          serverData.attendanceDates[key].push(dStr);
         }
-        if (!regDet) {
-          failVerification("Registered photo unclear. Ask Admin to re-capture your face.");
-          return;
-        }
-
-        const distance = faceapi.euclideanDistance(regDet.descriptor, liveDet.descriptor);
-        // Threshold 0.52: strictly rejects different people while allowing lighting changes
-        if (distance < 0.52) {
-          faceVerified = true;
-          document.getElementById('matchBadge').textContent = "✔";
-          document.getElementById('matchBadge').style.color = "var(--ok)";
-          document.getElementById('liveStatusTxt').textContent = "Matched";
-          document.getElementById('liveStatusTxt').style.color = "var(--ok)";
-          liveImg.style.borderColor = "var(--ok)";
-          regImg.style.borderColor = "var(--ok)";
-
-          const subBtn = document.getElementById('btnAt');
-          subBtn.disabled = false;
-          subBtn.textContent = "✅ Submit Present Attendance";
-          hint.textContent = "✓ Face Verified (" + user.name + ")";
-          hint.style.color = "var(--ok)";
-        } else {
-          failVerification("❌ Face Not Matched! Another person cannot mark attendance for " + user.name);
-        }
-      } catch (err) {
-        failVerification("Verification error. Please retry.");
-      }
-    }
-
-    function failVerification(reason) {
-      faceVerified = false;
-      document.getElementById('matchBadge').textContent = "✖";
-      document.getElementById('matchBadge').style.color = "var(--err)";
-      document.getElementById('liveStatusTxt').textContent = "Not Matched";
-      document.getElementById('liveStatusTxt').style.color = "var(--err)";
-      document.getElementById('liveFaceImg').style.borderColor = "var(--err)";
-
-      const subBtn = document.getElementById('btnAt');
-      subBtn.disabled = true;
-      subBtn.textContent = "Mark Present (Verify Face First)";
-
-      const openBtn = document.getElementById('btnOpenCam');
-      openBtn.style.display = 'block';
-      openBtn.textContent = "🔄 Retry Face Scan";
-
-      const hint = document.getElementById('camHint');
-      hint.textContent = reason;
-      hint.style.color = "var(--err)";
+        renderCalendar();
+        hint.textContent = "✓ Present Attendance Punched Automatically!";
+      });
     }
 
     function showToast(id, txt, ok) {
@@ -644,10 +758,9 @@
     }
 
     async function postSheet(payload, btnId, msgId, onOk) {
-      const btn = document.getElementById(btnId);
-      const old = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = "Submitting...";
+      const btn = btnId ? document.getElementById(btnId) : null;
+      const old = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "Submitting..."; }
       try {
         await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) });
         onOk();
@@ -655,25 +768,26 @@
       } catch (e) {
         showToast(msgId, "⚠ Network error. Try again.", false);
       } finally {
-        btn.disabled = false;
-        btn.textContent = old;
+        if (btn) { btn.disabled = false; btn.textContent = old; }
       }
     }
 
     function submitStock(e) {
       e.preventDefault();
+      const site = user.site;
       const rows = document.querySelectorAll('#stockRows .stock-row');
       const items = [];
       rows.forEach(r => {
+        const name = r.getAttribute('data-item');
         const c = parseFloat(r.querySelector('.inp-cons').value) || 0;
-        const w = parseFloat(r.querySelector('.inp-wast').value) || 0;
-        if (c > 0 || w > 0) {
-          items.push({ name: r.getAttribute('data-item'), consumed: c, wastage: w });
+        const closeVal = parseFloat(r.querySelector('.inp-close').value) || 0;
+        if (c > 0) {
+          items.push({ name: name, received: 0, consumed: c, closing: closeVal });
         }
       });
 
       if (items.length === 0) {
-        showToast('msgSt', "⚠ Enter at least one consumption or wastage value.", false);
+        showToast('msgSt', "⚠ Enter at least one item consumption.", false);
         return;
       }
 
@@ -681,59 +795,40 @@
         type: "StockBulk",
         date: document.getElementById('stDate').value,
         operator: user.name,
-        client: document.getElementById('stClient').value,
+        client: site,
         items: items
       }, 'btnSt', 'msgSt', () => {
+        if (!serverData.clientStock) serverData.clientStock = {};
+        items.forEach(it => { serverData.clientStock[site + "|" + it.name] = it.closing; });
         todayCounts.st += items.length;
         document.getElementById('cSt').textContent = todayCounts.st;
-        const curM = parseInt(document.getElementById('cMonth').textContent) || 0;
-        document.getElementById('cMonth').textContent = curM + items.length;
-        rows.forEach(r => { r.querySelector('.inp-cons').value = ''; r.querySelector('.inp-wast').value = ''; });
+        rows.forEach(r => { r.querySelector('.inp-cons').value = ''; });
+        recalcClosing();
       });
     }
 
     function submitMeter(e) {
       e.preventDefault();
-      const client = document.getElementById('mtClient').value;
       const mId = document.getElementById('mtId').value;
-      const openVal = document.getElementById('mtOpen').value;
-      const closeVal = document.getElementById('mtVal').value;
+      const closings = [];
+      for (let i = 0; i < 8; i++) {
+        closings.push(parseFloat(document.getElementById(`mClose_${i}`).value) || 0);
+      }
 
       postSheet({
-        type: "Meter",
+        type: "Meter8",
         date: document.getElementById('mtDate').value,
         operator: user.name,
-        client: client,
+        client: user.site,
         machineId: mId,
-        opening: openVal,
-        closing: closeVal
+        closings: closings
       }, 'btnMt', 'msgMt', () => {
         if (!serverData.meter) serverData.meter = {};
-        serverData.meter[client + "|" + mId] = closeVal;
+        serverData.meter[user.site + "|" + mId] = closings;
         todayCounts.mt++;
         document.getElementById('cMt').textContent = todayCounts.mt;
-        const curM = parseInt(document.getElementById('cMonth').textContent) || 0;
-        document.getElementById('cMonth').textContent = curM + 1;
-        document.getElementById('mtVal').value = '';
-        autoFillMeter();
-      });
-    }
-
-    function submitAtt(e) {
-      e.preventDefault();
-      if (!faceVerified) return;
-      postSheet({
-        type: "Attendance",
-        date: document.getElementById('atDate').value,
-        operator: user.name,
-        site: document.getElementById('atSite').value,
-        status: "Present",
-        faceVerified: "AI Face Verified"
-      }, 'btnAt', 'msgAt', () => {
-        todayCounts.at++;
-        document.getElementById('cAt').textContent = todayCounts.at;
-        const curM = parseInt(document.getElementById('cMonth').textContent) || 0;
-        document.getElementById('cMonth').textContent = curM + 1;
+        for (let i = 0; i < 8; i++) document.getElementById(`mClose_${i}`).value = '';
+        autoFillMeter8();
       });
     }
   </script>
