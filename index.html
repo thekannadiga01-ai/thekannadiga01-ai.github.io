@@ -27,12 +27,13 @@
     label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; font-weight: 700; }
     input, select { width: 100%; padding: 0.72rem 0.9rem; background: var(--inp); border: 1px solid var(--bdr); border-radius: 8px; color: var(--dark); font-family: inherit; font-size: 0.94rem; }
     input:focus, select:focus { outline: none; border-color: var(--blue); background: #fff; }
-    input[readonly] { background: #e0f2fe; color: #0369a1; font-weight: 700; border-style: dashed; }
 
     .btn { background: var(--blue); color: #fff; padding: 0.78rem 1.4rem; border-radius: 8px; border: none; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
     .btn:disabled { opacity: 0.6; }
     .btn-out { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .btn-red { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.5rem 0.95rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .btn-del { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .btn-del:hover { background: #fee2e2; }
     .btn-sec { background: #fff; color: var(--dark); border: 1px solid var(--bdr); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
 
     @media (max-width: 800px) {
@@ -72,7 +73,6 @@
     th, td { text-align: left; padding: 0.72rem; border-bottom: 1px solid var(--bdr); }
     th { background: #eff6ff; color: var(--blue); }
 
-    /* Camera Modal for Face Registration */
     .cam-box { margin-top: 0.8rem; padding: 0.9rem; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; text-align: center; }
     video { width: 100%; max-width: 240px; border-radius: 8px; background: #000; display: none; margin: 0 auto 0.5rem auto; }
     img.face-thumb { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blue); }
@@ -187,7 +187,7 @@
 
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>Face</th><th>Operator Name</th><th>User ID</th><th>Password</th><th>Site</th></tr></thead>
+              <thead><tr><th>Face</th><th>Operator Name</th><th>User ID</th><th>Password</th><th>Site</th><th>Action</th></tr></thead>
               <tbody id="tblOps"></tbody>
             </table>
           </div>
@@ -205,7 +205,7 @@
 
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>Client Site Name</th><th>Machine Number / ID</th></tr></thead>
+              <thead><tr><th>Client Site Name</th><th>Machine Number / ID</th><th>Action</th></tr></thead>
               <tbody id="tblCm"></tbody>
             </table>
           </div>
@@ -290,7 +290,6 @@
     }
 
     function renderAll() {
-      // Populate Client Dropdowns
       const cms = serverData.clientMachines || [];
       const uniqueClients = [...new Set(["Syngene Park", "Wipro Campus", "HCLTech", "Bosch", ...cms.map(x => x.client)])];
       document.querySelectorAll('.client-dd').forEach(sel => {
@@ -299,12 +298,14 @@
         if (cur) sel.value = cur;
       });
 
-      // Render Client-Machine Table
       document.getElementById('tblCm').innerHTML = cms.length
-        ? cms.map(x => `<tr><td><strong>${x.client}</strong></td><td>${x.machine}</td></tr>`).join('')
-        : '<tr><td colspan="2" style="color:var(--muted);">No custom machines added yet. Add above.</td></tr>';
+        ? cms.map(x => `<tr>
+            <td><strong>${x.client}</strong></td>
+            <td>${x.machine}</td>
+            <td><button type="button" class="btn-del" onclick="deleteClientMachine('${x.client.replace(/'/g, "\\'")}', '${x.machine.replace(/'/g, "\\'")}')">🗑️ Delete</button></td>
+          </tr>`).join('')
+        : '<tr><td colspan="3" style="color:var(--muted);">No custom machines added yet. Add above.</td></tr>';
 
-      // Render Operators Table
       const ops = serverData.operators || [];
       document.getElementById('tblOps').innerHTML = ops.length
         ? ops.map(o => `<tr>
@@ -313,8 +314,9 @@
             <td><code>${o.userId}</code></td>
             <td><code>${o.password}</code></td>
             <td>${o.site}</td>
+            <td><button type="button" class="btn-del" onclick="deleteOperator('${o.userId.replace(/'/g, "\\'")}', '${o.name.replace(/'/g, "\\'")}')">🗑️ Delete</button></td>
           </tr>`).join('')
-        : '<tr><td colspan="5" style="color:var(--muted);">No operators created yet.</td></tr>';
+        : '<tr><td colspan="6" style="color:var(--muted);">No operators created yet.</td></tr>';
     }
 
     async function startAdminCam() {
@@ -353,19 +355,17 @@
     }
 
     async function postSheet(payload, btnId, msgId, cb) {
-      const btn = document.getElementById(btnId);
-      const old = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = "Saving...";
+      const btn = btnId ? document.getElementById(btnId) : null;
+      const old = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "Processing..."; }
       try {
         await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) });
         cb();
-        showMsg(msgId, "✓ Saved Successfully!", true);
+        if (msgId) showMsg(msgId, "✓ Updated Successfully!", true);
       } catch (e) {
-        showMsg(msgId, "⚠ Network Error", false);
+        if (msgId) showMsg(msgId, "⚠ Network Error", false);
       } finally {
-        btn.disabled = false;
-        btn.textContent = old;
+        if (btn) { btn.disabled = false; btn.textContent = old; }
       }
     }
 
@@ -385,6 +385,14 @@
       });
     }
 
+    function deleteOperator(userId, name) {
+      if (!confirm(`Are you sure you want to delete operator "${name}" (${userId})?`)) return;
+      postSheet({ type: "DeleteOperator", userId: userId }, null, 'msgOp', () => {
+        serverData.operators = (serverData.operators || []).filter(o => o.userId.toLowerCase() !== userId.toLowerCase());
+        renderAll();
+      });
+    }
+
     function addClientMachine(e) {
       e.preventDefault();
       const client = document.getElementById('newClient').value.trim();
@@ -393,6 +401,14 @@
         if (!serverData.clientMachines) serverData.clientMachines = [];
         serverData.clientMachines.push({ client, machine });
         e.target.reset();
+        renderAll();
+      });
+    }
+
+    function deleteClientMachine(client, machine) {
+      if (!confirm(`Delete machine "${machine}" at "${client}"?`)) return;
+      postSheet({ type: "DeleteClientMachine", client: client, machine: machine }, null, 'msgCm', () => {
+        serverData.clientMachines = (serverData.clientMachines || []).filter(x => !(x.client === client && x.machine === machine));
         renderAll();
       });
     }
