@@ -14,7 +14,6 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; }
 
-    /* Split Login Gate */
     #siteGate { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; background: var(--white); }
     .gate-left { background: #e2e0d8; overflow: hidden; min-height: 100vh; }
     .gate-left img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -33,7 +32,6 @@
     .btn-out { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .btn-red { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.5rem 0.95rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .btn-del { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
-    .btn-del:hover { background: #fee2e2; }
     .btn-sec { background: #fff; color: var(--dark); border: 1px solid var(--bdr); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
 
     @media (max-width: 800px) {
@@ -82,7 +80,6 @@
 </head>
 <body>
 
-  <!-- 1. SPLIT-SCREEN LOGIN -->
   <div id="siteGate">
     <div class="gate-left">
       <img src="login-bg.jpg" onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4065876/pexels-photo-4065876.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2';" alt="Workspace" />
@@ -102,7 +99,6 @@
     </div>
   </div>
 
-  <!-- 2. PROTECTED APP -->
   <div id="protectedApp">
     <header>
       <div class="brand" onclick="showHome()">KANNADIGA BEVERAGES <span>& FACILITY SERVICES</span></div>
@@ -113,7 +109,6 @@
       </nav>
     </header>
 
-    <!-- HOME VIEW -->
     <div id="homeView">
       <div class="hero">
         <div class="badge">BENGALURU • CORPORATE BEVERAGES & FACILITY MANAGEMENT</div>
@@ -138,7 +133,6 @@
       </section>
     </div>
 
-    <!-- ADMIN PORTAL VIEW -->
     <div id="adminPortalView">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; margin-bottom:1.2rem;">
         <div>
@@ -152,8 +146,7 @@
         <div class="tabs">
           <button class="tab-btn active" onclick="openTab('tOps', this)">👤 Operator Logins & Face</button>
           <button class="tab-btn" onclick="openTab('tClients', this)">🏢 Clients & Machines</button>
-          <button class="tab-btn" onclick="openTab('tStock', this)">📦 Stock Entry</button>
-          <button class="tab-btn" onclick="openTab('tMeter', this)">📟 Meter Reading</button>
+          <button class="tab-btn" onclick="openTab('tStock', this)">📦 Update Client Stock</button>
         </div>
 
         <!-- 1. OPERATORS & FACE REGISTER -->
@@ -178,7 +171,7 @@
                 <button type="button" class="btn-sec" onclick="startAdminCam()">📷 Open Camera</button>
                 <button type="button" class="btn-out" id="btnSnap" style="display:none;" onclick="snapAdminFace()">✅ Capture Face</button>
               </div>
-              <p id="faceStatus" style="font-size:0.78rem; color:var(--muted); margin-top:0.4rem;">Capture operator face photo for attendance verification</p>
+              <p id="faceStatus" style="font-size:0.78rem; color:var(--muted); margin-top:0.4rem;">Capture operator face photo for automatic attendance</p>
             </div>
 
             <button type="submit" id="btnAddOp" class="btn" style="width:100%; margin-top:1rem;">+ Save Operator & Face ID</button>
@@ -187,7 +180,7 @@
 
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>Face</th><th>Operator Name</th><th>User ID</th><th>Password</th><th>Site</th><th>Action</th></tr></thead>
+              <thead><tr><th>Face</th><th>Operator Name</th><th>User ID</th><th>Password</th><th>Assigned Site</th><th>Action</th></tr></thead>
               <tbody id="tblOps"></tbody>
             </table>
           </div>
@@ -211,15 +204,43 @@
           </div>
         </div>
 
-        <!-- 3. ADMIN STOCK VIEW -->
+        <!-- 3. SET CLIENT CLOSING STOCK -->
         <div id="tStock" class="mod">
-          <p style="color:var(--muted); font-size:0.9rem;">Operators submit daily Consumption & Wastage directly from the <strong>Operator Portal</strong> to your Google Sheet (<code>Stock</code> tab).</p>
+          <h3 style="margin-bottom:0.8rem;">Set / Update Client Available Closing Stock</h3>
+          <form class="form-grid" onsubmit="updateClientStock(event)">
+            <div>
+              <label>Client Site</label>
+              <select id="csClient" class="client-dd" required><option value="">-- Select Client --</option></select>
+            </div>
+            <div>
+              <label>Item Name</label>
+              <select id="csItem">
+                <option value="Milk (Ltr)">Milk (Ltr)</option>
+                <option value="Coffee Beans (Kg)">Coffee Beans (Kg)</option>
+                <option value="Tea Powder (Kg)">Tea Powder (Kg)</option>
+                <option value="Sugar (Kg)">Sugar (Kg)</option>
+                <option value="Paper Cups (Pkt)">Paper Cups (Pkt)</option>
+                <option value="Lemon Tea Premix">Lemon Tea Premix</option>
+              </select>
+            </div>
+            <div>
+              <label>Available Closing Stock</label>
+              <input type="number" step="0.1" id="csVal" placeholder="e.g. 50" required />
+            </div>
+            <div>
+              <button type="submit" id="btnCs" class="btn" style="width:100%;">Update Stock</button>
+            </div>
+          </form>
+          <div id="msgCs" class="msg"></div>
+
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Client Site</th><th>Item Name</th><th>Current Closing Stock</th></tr></thead>
+              <tbody id="tblCs"></tbody>
+            </table>
+          </div>
         </div>
 
-        <!-- 4. ADMIN METER VIEW -->
-        <div id="tMeter" class="mod">
-          <p style="color:var(--muted); font-size:0.9rem;">Operators submit daily Machine Meter Readings directly from the <strong>Operator Portal</strong> to your Google Sheet (<code>Meter</code> tab).</p>
-        </div>
       </div>
     </div>
 
@@ -231,7 +252,7 @@
     const ADMIN_PASS = "Kannadiga@098";
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbziI6vXBXlUnjYBtiPme9_nCBHVWRhmokMhlIO-XUWlz-zIQeBUmPCbIZZGo-WAuqQ-/exec";
 
-    let serverData = { operators: [], clientMachines: [] };
+    let serverData = { operators: [], clientMachines: [], closingStock: {} };
     let capturedFaceBase64 = "";
     let adminStream = null;
 
@@ -304,7 +325,7 @@
             <td>${x.machine}</td>
             <td><button type="button" class="btn-del" onclick="deleteClientMachine('${x.client.replace(/'/g, "\\'")}', '${x.machine.replace(/'/g, "\\'")}')">🗑️ Delete</button></td>
           </tr>`).join('')
-        : '<tr><td colspan="3" style="color:var(--muted);">No custom machines added yet. Add above.</td></tr>';
+        : '<tr><td colspan="3" style="color:var(--muted);">No custom machines added yet.</td></tr>';
 
       const ops = serverData.operators || [];
       document.getElementById('tblOps').innerHTML = ops.length
@@ -317,6 +338,15 @@
             <td><button type="button" class="btn-del" onclick="deleteOperator('${o.userId.replace(/'/g, "\\'")}', '${o.name.replace(/'/g, "\\'")}')">🗑️ Delete</button></td>
           </tr>`).join('')
         : '<tr><td colspan="6" style="color:var(--muted);">No operators created yet.</td></tr>';
+
+      const cs = serverData.closingStock || {};
+      const csKeys = Object.keys(cs);
+      document.getElementById('tblCs').innerHTML = csKeys.length
+        ? csKeys.map(k => {
+            const parts = k.split('|');
+            return `<tr><td><strong>${parts[0]}</strong></td><td>${parts[1]}</td><td><strong>${cs[k]}</strong></td></tr>`;
+          }).join('')
+        : '<tr><td colspan="3" style="color:var(--muted);">No closing stock updated yet.</td></tr>';
     }
 
     async function startAdminCam() {
@@ -336,7 +366,7 @@
       const can = document.getElementById('adminCan');
       const ctx = can.getContext('2d');
       ctx.drawImage(vid, 0, 0, 160, 160);
-      capturedFaceBase64 = can.toDataURL('image/jpeg', 0.6);
+      capturedFaceBase64 = can.toDataURL('image/jpeg', 0.65);
       const prev = document.getElementById('facePreview');
       prev.src = capturedFaceBase64;
       prev.style.display = 'block';
@@ -386,7 +416,7 @@
     }
 
     function deleteOperator(userId, name) {
-      if (!confirm(`Are you sure you want to delete operator "${name}" (${userId})?`)) return;
+      if (!confirm(`Delete operator "${name}" (${userId})?`)) return;
       postSheet({ type: "DeleteOperator", userId: userId }, null, 'msgOp', () => {
         serverData.operators = (serverData.operators || []).filter(o => o.userId.toLowerCase() !== userId.toLowerCase());
         renderAll();
@@ -409,6 +439,19 @@
       if (!confirm(`Delete machine "${machine}" at "${client}"?`)) return;
       postSheet({ type: "DeleteClientMachine", client: client, machine: machine }, null, 'msgCm', () => {
         serverData.clientMachines = (serverData.clientMachines || []).filter(x => !(x.client === client && x.machine === machine));
+        renderAll();
+      });
+    }
+
+    function updateClientStock(e) {
+      e.preventDefault();
+      const client = document.getElementById('csClient').value;
+      const item = document.getElementById('csItem').value;
+      const closingStock = parseFloat(document.getElementById('csVal').value) || 0;
+      postSheet({ type: "SetClosingStock", client, item, closingStock }, 'btnCs', 'msgCs', () => {
+        if (!serverData.closingStock) serverData.closingStock = {};
+        serverData.closingStock[client + "|" + item] = closingStock;
+        document.getElementById('csVal').value = '';
         renderAll();
       });
     }
