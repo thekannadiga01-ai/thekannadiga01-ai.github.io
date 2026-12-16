@@ -13,6 +13,7 @@
       --bg: #090d16;
       --card: #111827;
       --input: #060910;
+      --readonly: #161f33;
       --accent: #3b82f6;
       --accent-dark: #2563eb;
       --text: #f8fafc;
@@ -41,11 +42,10 @@
     }
     .topbar h1 { font-size: 1.05rem; font-weight: 800; }
     .topbar span { color: var(--accent); }
-    .live-dot { font-size: 0.75rem; color: var(--ok); font-weight: 700; }
+    .sync-badge { font-size: 0.75rem; color: var(--ok); font-weight: 700; }
 
     .container { max-width: 480px; margin: 0 auto; padding: 1.2rem; }
 
-    /* Big App Menu Tabs */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -97,6 +97,13 @@
       font-family: inherit;
     }
     input:focus, select:focus { outline: none; border-color: var(--accent); }
+    input[readonly] {
+      background: var(--readonly);
+      color: #60a5fa;
+      font-weight: 700;
+      border-style: dashed;
+      cursor: not-allowed;
+    }
 
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
 
@@ -146,7 +153,7 @@
 
   <div class="topbar">
     <h1>KBFS <span>OPERATOR</span></h1>
-    <div class="live-dot">● ONLINE</div>
+    <div id="syncStatus" class="sync-badge">● SYNCING...</div>
   </div>
 
   <div class="container">
@@ -155,7 +162,7 @@
       <h2>Operator Login</h2>
       <form onsubmit="doLogin(event)">
         <div class="field">
-          <label>Enter Operator PIN / Password</label>
+          <label>Enter Operator PIN</label>
           <input type="password" id="pinInput" placeholder="Enter PIN" required />
         </div>
         <button type="submit" class="submit-btn">Open Entry App</button>
@@ -181,11 +188,20 @@
           </div>
           <div class="field">
             <label>Client Site</label>
-            <input type="text" id="stClient" placeholder="e.g. Syngene / Wipro" required />
+            <select id="stClient" onchange="autoFillStock()" required>
+              <option value="">-- Select Client --</option>
+              <option value="Syngene Park">Syngene Park</option>
+              <option value="Wipro Campus">Wipro Campus</option>
+              <option value="HCLTech">HCLTech</option>
+              <option value="Bosch">Bosch</option>
+              <option value="ELCITA">ELCITA</option>
+              <option value="IDFC First Bank">IDFC First Bank</option>
+              <option value="Lemon Tree Hotel">Lemon Tree Hotel</option>
+            </select>
           </div>
           <div class="field">
             <label>Item Name</label>
-            <select id="stItem">
+            <select id="stItem" onchange="autoFillStock()">
               <option value="Milk (Ltr)">Milk (Ltr)</option>
               <option value="Coffee Beans (Kg)">Coffee Beans (Kg)</option>
               <option value="Tea Powder (Kg)">Tea Powder (Kg)</option>
@@ -196,8 +212,8 @@
           </div>
           <div class="row-2">
             <div class="field">
-              <label>Opening Stock</label>
-              <input type="number" step="0.1" id="stOpen" placeholder="0" required />
+              <label>Opening (Auto)</label>
+              <input type="number" step="0.1" id="stOpen" value="0" readonly />
             </div>
             <div class="field">
               <label>Received Stock</label>
@@ -205,8 +221,8 @@
             </div>
           </div>
           <div class="field">
-            <label>Closing Stock</label>
-            <input type="number" step="0.1" id="stClose" placeholder="0" required />
+            <label>Closing Stock (Enter Today's)</label>
+            <input type="number" step="0.1" id="stClose" placeholder="Enter closing stock" required />
           </div>
           <button type="submit" id="btnSt" class="submit-btn">Submit Stock</button>
           <div id="msgSt" class="msg"></div>
@@ -223,15 +239,30 @@
           </div>
           <div class="field">
             <label>Client Site</label>
-            <input type="text" id="mtClient" placeholder="e.g. Syngene / Bosch" required />
+            <select id="mtClient" onchange="autoFillMeter()" required>
+              <option value="">-- Select Client --</option>
+              <option value="Syngene Park">Syngene Park</option>
+              <option value="Wipro Campus">Wipro Campus</option>
+              <option value="HCLTech">HCLTech</option>
+              <option value="Bosch">Bosch</option>
+              <option value="ELCITA">ELCITA</option>
+              <option value="IDFC First Bank">IDFC First Bank</option>
+              <option value="Lemon Tree Hotel">Lemon Tree Hotel</option>
+            </select>
           </div>
           <div class="field">
             <label>Machine Number / ID</label>
-            <input type="text" id="mtId" placeholder="e.g. VM-01" required />
+            <input type="text" id="mtId" placeholder="e.g. VM-01" oninput="autoFillMeter()" required />
           </div>
-          <div class="field">
-            <label>Closing Meter Reading</label>
-            <input type="number" id="mtVal" placeholder="Enter reading" required />
+          <div class="row-2">
+            <div class="field">
+              <label>Opening (Auto)</label>
+              <input type="number" id="mtOpen" value="0" readonly />
+            </div>
+            <div class="field">
+              <label>Closing Reading</label>
+              <input type="number" id="mtVal" placeholder="Enter reading" required />
+            </div>
           </div>
           <button type="submit" id="btnMt" class="submit-btn">Submit Reading</button>
           <div id="msgMt" class="msg"></div>
@@ -252,7 +283,16 @@
           </div>
           <div class="field">
             <label>Client Site</label>
-            <input type="text" id="atSite" placeholder="Working Site Name" required />
+            <select id="atSite" required>
+              <option value="">-- Select Client --</option>
+              <option value="Syngene Park">Syngene Park</option>
+              <option value="Wipro Campus">Wipro Campus</option>
+              <option value="HCLTech">HCLTech</option>
+              <option value="Bosch">Bosch</option>
+              <option value="ELCITA">ELCITA</option>
+              <option value="IDFC First Bank">IDFC First Bank</option>
+              <option value="Lemon Tree Hotel">Lemon Tree Hotel</option>
+            </select>
           </div>
           <div class="field">
             <label>Status</label>
@@ -277,13 +317,15 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbziI6vXBXlUnjYBtiPme9_nCBHVWRhmokMhlIO-XUWlz-zIQeBUmPCbIZZGo-WAuqQ-/exec";
     const OPERATOR_PIN = "staff123";
 
+    let latestData = { stock: {}, meter: {} };
+
     const today = new Date().toISOString().split('T')[0];
     ['stDate', 'mtDate', 'atDate'].forEach(id => document.getElementById(id).value = today);
 
-    // Auto-login if already verified on this phone
     if (localStorage.getItem('kbfs_op_auth') === 'yes') {
       document.getElementById('authBox').style.display = 'none';
       document.getElementById('appBox').style.display = 'block';
+      fetchLatestReadings();
     }
 
     function doLogin(e) {
@@ -292,9 +334,40 @@
         localStorage.setItem('kbfs_op_auth', 'yes');
         document.getElementById('authBox').style.display = 'none';
         document.getElementById('appBox').style.display = 'block';
+        fetchLatestReadings();
       } else {
         document.getElementById('loginErr').style.display = 'block';
       }
+    }
+
+    async function fetchLatestReadings() {
+      const badge = document.getElementById('syncStatus');
+      badge.textContent = "● LOADING...";
+      try {
+        const res = await fetch(SCRIPT_URL);
+        latestData = await res.json();
+        badge.textContent = "● ONLINE";
+        autoFillStock();
+        autoFillMeter();
+      } catch (err) {
+        badge.textContent = "● READY";
+      }
+    }
+
+    function autoFillStock() {
+      const client = document.getElementById('stClient').value;
+      const item = document.getElementById('stItem').value;
+      const key = client + "|" + item;
+      const prevClose = latestData.stock && latestData.stock[key] !== undefined ? latestData.stock[key] : 0;
+      document.getElementById('stOpen').value = prevClose;
+    }
+
+    function autoFillMeter() {
+      const client = document.getElementById('mtClient').value;
+      const mId = document.getElementById('mtId').value.trim().toUpperCase();
+      const key = client + "|" + mId;
+      const prevRead = latestData.meter && latestData.meter[key] !== undefined ? latestData.meter[key] : 0;
+      document.getElementById('mtOpen').value = prevRead;
     }
 
     function switchSec(secId, btn) {
@@ -312,7 +385,7 @@
       setTimeout(() => { el.style.display = 'none'; }, 4000);
     }
 
-    async function postData(payload, btnId, msgId, formEl, resetFn) {
+    async function postData(payload, btnId, msgId, onSuccess) {
       const btn = document.getElementById(btnId);
       const oldText = btn.textContent;
       btn.disabled = true;
@@ -325,8 +398,7 @@
           headers: { 'Content-Type': 'text/plain' },
           body: JSON.stringify(payload)
         });
-        formEl.reset();
-        resetFn();
+        onSuccess();
         showToast(msgId, "✓ Saved Successfully!", true);
       } catch (e) {
         showToast(msgId, "⚠ Internet error. Try again.", false);
@@ -338,32 +410,49 @@
 
     function submitStock(e) {
       e.preventDefault();
+      const client = document.getElementById('stClient').value;
+      const item = document.getElementById('stItem').value;
+      const closingVal = parseFloat(document.getElementById('stClose').value);
+
       const payload = {
         type: "Stock",
         date: document.getElementById('stDate').value,
-        client: document.getElementById('stClient').value,
-        item: document.getElementById('stItem').value,
+        client: client,
+        item: item,
         opening: parseFloat(document.getElementById('stOpen').value),
         received: parseFloat(document.getElementById('stRec').value),
-        closing: parseFloat(document.getElementById('stClose').value)
+        closing: closingVal
       };
-      postData(payload, 'btnSt', 'msgSt', e.target, () => {
-        document.getElementById('stDate').value = today;
+
+      postData(payload, 'btnSt', 'msgSt', () => {
+        // Update local memory immediately so next entry shows this closing as opening
+        if (!latestData.stock) latestData.stock = {};
+        latestData.stock[client + "|" + item] = closingVal;
         document.getElementById('stRec').value = 0;
+        document.getElementById('stClose').value = '';
+        autoFillStock();
       });
     }
 
     function submitMeter(e) {
       e.preventDefault();
+      const client = document.getElementById('mtClient').value;
+      const mId = document.getElementById('mtId').value.trim().toUpperCase();
+      const readingVal = document.getElementById('mtVal').value;
+
       const payload = {
         type: "Meter",
         date: document.getElementById('mtDate').value,
-        client: document.getElementById('mtClient').value,
-        machineId: document.getElementById('mtId').value,
-        reading: document.getElementById('mtVal').value
+        client: client,
+        machineId: mId,
+        reading: readingVal
       };
-      postData(payload, 'btnMt', 'msgMt', e.target, () => {
-        document.getElementById('mtDate').value = today;
+
+      postData(payload, 'btnMt', 'msgMt', () => {
+        if (!latestData.meter) latestData.meter = {};
+        latestData.meter[client + "|" + mId] = readingVal;
+        document.getElementById('mtVal').value = '';
+        autoFillMeter();
       });
     }
 
@@ -376,8 +465,8 @@
         site: document.getElementById('atSite').value,
         status: document.getElementById('atStatus').value
       };
-      postData(payload, 'btnAt', 'msgAt', e.target, () => {
-        document.getElementById('atDate').value = today;
+      postData(payload, 'btnAt', 'msgAt', () => {
+        document.getElementById('atName').value = '';
       });
     }
   </script>
