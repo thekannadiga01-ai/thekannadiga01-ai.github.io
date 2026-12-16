@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#facc15" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="KBFS Operator" />
   <title>Kannadiga Beverages | Operator Portal</title>
@@ -11,13 +11,12 @@
   <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
   <style>
     :root {
-      --bg-overlay: rgba(248, 250, 252, 0.9);
-      --card-bg: rgba(255, 255, 255, 0.96);
+      --card-bg: rgba(255, 255, 255, 0.94);
       --accent: #2563eb;
       --text-dark: #0f172a;
-      --text-muted: #64748b;
+      --text-muted: #475569;
       --border: #e2e8f0;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
       --ok: #059669;
       --err: #dc2626;
     }
@@ -26,23 +25,76 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--text-dark);
       min-height: 100vh;
-      background-color: #f1f5f9;
-      background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1200');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
+      background-color: #dc2626;
       padding-bottom: 2.5rem;
+      overflow-x: hidden;
     }
-    .wrap { max-width: 450px; margin: 0 auto; padding: 1rem; }
+
+    /* =========================================================
+       WAVING KARNATAKA FLAG BACKGROUND (YELLOW & RED)
+       ========================================================= */
+    .ka-flag-bg {
+      position: fixed;
+      inset: -12%;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(180deg, #facc15 0%, #eab308 49.5%, #dc2626 50.5%, #b91c1c 100%);
+      animation: flagSway 7s ease-in-out infinite alternate;
+      overflow: hidden;
+    }
+
+    /* Silk Cloth Ripples / Waves Moving Across the Flag */
+    .ka-flag-bg::before {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background: repeating-linear-gradient(
+        102deg,
+        rgba(255, 255, 255, 0.0) 0%,
+        rgba(255, 255, 255, 0.24) 12%,
+        rgba(0, 0, 0, 0.14) 24%,
+        rgba(255, 255, 255, 0.0) 36%
+      );
+      animation: clothRipple 4.5s linear infinite;
+    }
+
+    .ka-flag-bg::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.18), transparent 55%),
+                  radial-gradient(circle at 75% 65%, rgba(0, 0, 0, 0.16), transparent 60%);
+      animation: windGust 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes flagSway {
+      0% { transform: skewY(-1.8deg) scale(1.04) translateX(-1%); }
+      50% { transform: skewY(1.8deg) scale(1.07) translateX(1%); }
+      100% { transform: skewY(-1.2deg) scale(1.04) translateX(-0.5%); }
+    }
+
+    @keyframes clothRipple {
+      0% { transform: translateX(-18%) translateY(-4%); }
+      100% { transform: translateX(18%) translateY(4%); }
+    }
+
+    @keyframes windGust {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.12) translate(3%, -3%); }
+    }
+
+    .wrap { max-width: 450px; margin: 0 auto; padding: 1rem; position: relative; z-index: 1; }
 
     /* Welcome Zoom-In to Zoom-Out Splash */
     #welcomeSplash {
-      position: fixed; inset: 0; background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      position: fixed; inset: 0;
+      background: linear-gradient(180deg, #facc15 0%, #eab308 48%, #dc2626 52%, #991b1b 100%);
       color: #fff; display: none; align-items: center; justify-content: center;
       text-align: center; padding: 2rem; z-index: 9999;
     }
     .welcome-text {
       font-size: 1.75rem; font-weight: 800; line-height: 1.3;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
       animation: zoomInOut 2.6s ease-in-out forwards;
     }
     @keyframes zoomInOut {
@@ -59,7 +111,7 @@
     }
     #sideDrawer {
       position: fixed; top: 0; left: -270px; width: 255px; height: 100%;
-      background: #fff; box-shadow: 4px 0 24px rgba(15,23,42,0.15);
+      background: #fff; box-shadow: 4px 0 24px rgba(15,23,42,0.2);
       z-index: 950; transition: left 0.25s ease; padding: 1.5rem 1.1rem;
       display: flex; flex-direction: column; justify-content: space-between;
     }
@@ -76,8 +128,9 @@
 
     /* Login Card */
     .login-box {
-      margin-top: 3rem; background: var(--card-bg); border-radius: 22px;
-      padding: 2.2rem 1.5rem; box-shadow: var(--shadow); text-align: center; border: 1px solid #fff;
+      margin-top: 3rem; background: var(--card-bg); backdrop-filter: blur(10px);
+      border-radius: 22px; padding: 2.2rem 1.5rem; box-shadow: var(--shadow);
+      text-align: center; border: 1px solid rgba(255, 255, 255, 0.8);
     }
     .avatar {
       width: 74px; height: 74px; border-radius: 50%; background: #e2e8f0;
@@ -87,11 +140,12 @@
     .avatar svg { width: 40px; height: 40px; fill: #475569; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Top Profile Card (No right logout button) */
+    /* Top Profile Card */
     .profile-card {
-      background: var(--card-bg); border-radius: 20px; padding: 1.2rem;
-      box-shadow: var(--shadow); text-align: center; position: relative;
-      margin-bottom: 0.9rem; border: 1px solid #fff;
+      background: var(--card-bg); backdrop-filter: blur(10px);
+      border-radius: 20px; padding: 1.2rem; box-shadow: var(--shadow);
+      text-align: center; position: relative; margin-bottom: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.85);
     }
     .icon-l {
       position: absolute; top: 1rem; left: 1rem; width: 38px; height: 38px;
@@ -105,15 +159,16 @@
 
     /* 3x3 Summary Card */
     .sum-card {
-      background: var(--card-bg); border-radius: 20px; padding: 1.1rem 0.9rem;
-      box-shadow: var(--shadow); margin-bottom: 0.9rem; border: 1px solid #fff;
+      background: var(--card-bg); backdrop-filter: blur(10px);
+      border-radius: 20px; padding: 1.1rem 0.9rem; box-shadow: var(--shadow);
+      margin-bottom: 0.9rem; border: 1px solid rgba(255, 255, 255, 0.85);
     }
     .sum-card h3 { text-align: center; font-size: 1.02rem; font-weight: 800; margin-bottom: 0.85rem; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
     .tile {
       background: #fff; border: 1px solid var(--border); border-radius: 14px;
       padding: 0.7rem 0.35rem; text-align: center; cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+      box-shadow: 0 2px 6px rgba(15,23,42,0.05);
     }
     .tile.active { border: 2px solid var(--accent); background: #eff6ff; }
     .t-num { font-size: 1.2rem; font-weight: 800; color: #0f172a; }
@@ -122,8 +177,9 @@
 
     /* Form Card */
     .form-card {
-      background: var(--card-bg); border-radius: 20px; padding: 1.3rem;
-      box-shadow: var(--shadow); border: 1px solid #fff;
+      background: var(--card-bg); backdrop-filter: blur(10px);
+      border-radius: 20px; padding: 1.3rem; box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.85);
     }
     .form-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.9rem; }
     .field { margin-bottom: 0.85rem; text-align: left; }
@@ -135,7 +191,7 @@
     }
     input[readonly] { background: #e0f2fe; color: #0369a1; border-style: dashed; font-weight: 700; }
 
-    /* Line-by-line Stock (Consumption + Closing Stock) */
+    /* Line-by-line Stock */
     .stock-header {
       display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 0.5rem;
       font-size: 0.72rem; font-weight: 800; color: var(--accent);
@@ -197,6 +253,9 @@
 </head>
 <body>
 
+  <!-- ANIMATED WAVING KARNATAKA FLAG BACKGROUND -->
+  <div class="ka-flag-bg"></div>
+
   <!-- WELCOME ZOOM-IN TO ZOOM-OUT OVERLAY -->
   <div id="welcomeSplash">
     <div class="welcome-text">Welcome to<br>Kannadiga Beverages &amp; Facility Services</div>
@@ -236,7 +295,7 @@
     <!-- 2. DASHBOARD -->
     <div id="dashView" style="display:none;">
       
-      <!-- Profile Header Card (Left 3-line drawer trigger only) -->
+      <!-- Profile Header Card -->
       <div class="profile-card">
         <button class="icon-l" onclick="toggleDrawer(true)" title="Menu">☰</button>
 
@@ -251,7 +310,7 @@
 
       <!-- 3x3 Summary Grid -->
       <div class="sum-card">
-        <h3>Docket & Operations Summary</h3>
+        <h3>Docket &amp; Operations Summary</h3>
         <div class="grid-3">
           <div class="tile active" id="tSt" onclick="showSec('secStock', 'tSt')">
             <div class="t-num" id="cSt">0</div>
@@ -450,7 +509,6 @@
     const today = new Date().toISOString().split('T')[0];
     ['stDate', 'mtDate', 'atDate'].forEach(id => document.getElementById(id).value = today);
 
-    // Build 8-Beverage Meter UI
     document.getElementById('meterChannels').innerHTML = BEVERAGES.map((b, idx) => `
       <div class="meter-row">
         <div class="meter-title">${b}</div>
@@ -543,7 +601,6 @@
       document.getElementById('dispSite').textContent = u.site || "Site Assigned";
       document.getElementById('dispTime').textContent = "Login: " + ts;
 
-      // Lock onboarded client across all tabs
       document.getElementById('stClient').value = u.site || "";
       document.getElementById('mtClient').value = u.site || "";
       document.getElementById('atSite').value = u.site || "";
@@ -586,17 +643,13 @@
       if (!user) return;
       const site = user.site || "";
 
-      // Filter machines strictly for onboarded client
       const cms = (serverData.clientMachines || []).filter(x => x.client === site);
       const mSel = document.getElementById('mtId');
       document.getElementById('cMach').textContent = cms.length;
       mSel.innerHTML = '<option value="">-- Select Machine --</option>' + cms.map(x => `<option value="${x.machine}">${x.machine}</option>`).join('');
       autoFillMeter8();
 
-      // Recalculate Closing Stock for onboarded client
       recalcClosing();
-
-      // Render Attendance Calendar
       renderCalendar();
     }
 
@@ -660,7 +713,6 @@
       document.getElementById('opVid').style.display = 'none';
     }
 
-    // HANDS-FREE AUTOMATIC FACE RECOGNITION & AUTO PUNCH
     async function startAutoFacePunch() {
       const hint = document.getElementById('camHint');
       if (!user || !user.faceData) {
