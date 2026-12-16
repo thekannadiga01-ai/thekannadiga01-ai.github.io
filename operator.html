@@ -8,6 +8,8 @@
   <meta name="apple-mobile-web-app-title" content="KBFS Operator" />
   <title>Kannadiga Beverages | Operator Portal</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Real AI Face Recognition Library -->
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
   <style>
     :root {
       --bg-overlay: rgba(248, 250, 252, 0.9);
@@ -34,7 +36,6 @@
     }
     .wrap { max-width: 450px; margin: 0 auto; padding: 1rem; }
 
-    /* Login Card */
     .login-box {
       margin-top: 3rem;
       background: var(--card-bg);
@@ -52,7 +53,6 @@
     .avatar svg { width: 40px; height: 40px; fill: #475569; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Top Profile Card */
     .profile-card {
       background: var(--card-bg);
       border-radius: 20px;
@@ -74,7 +74,6 @@
     .site-sub { font-size: 0.88rem; font-weight: 700; color: var(--accent); margin-top: 0.15rem; }
     .login-ts { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; margin-top: 0.25rem; }
 
-    /* 3x3 Summary Card */
     .sum-card {
       background: var(--card-bg);
       border-radius: 20px;
@@ -95,7 +94,6 @@
     .t-ico { font-size: 1.1rem; margin: 0.25rem 0; }
     .t-lbl { font-size: 0.68rem; font-weight: 700; color: #475569; line-height: 1.2; }
 
-    /* Form Card */
     .form-card {
       background: var(--card-bg);
       border-radius: 20px;
@@ -114,7 +112,6 @@
     input:focus, select:focus { outline: none; border-color: var(--accent); background: #fff; }
     input[readonly] { background: #e0f2fe; color: #0369a1; border-style: dashed; }
 
-    /* Line-by-line Stock Table */
     .stock-header {
       display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 0.5rem;
       font-size: 0.74rem; font-weight: 800; color: var(--accent);
@@ -133,7 +130,7 @@
       padding: 0.9rem; border-radius: 12px; font-size: 0.96rem; font-weight: 700;
       cursor: pointer; margin-top: 0.5rem;
     }
-    .btn:disabled { opacity: 0.6; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-cam {
       width: 100%; background: #0f172a; color: #fff; border: none;
       padding: 0.75rem; border-radius: 10px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
@@ -145,7 +142,7 @@
     }
     video { width: 100%; max-width: 240px; border-radius: 10px; background: #000; display: none; margin: 0 auto 0.5rem auto; }
     .face-compare { display: flex; justify-content: center; gap: 1rem; align-items: center; margin: 0.5rem 0; }
-    .face-compare img { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ok); }
+    .face-compare img { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); }
 
     .msg {
       margin-top: 0.8rem; padding: 0.7rem; border-radius: 10px;
@@ -180,7 +177,6 @@
     <!-- 2. DASHBOARD -->
     <div id="dashView" style="display:none;">
       
-      <!-- Profile Header Card -->
       <div class="profile-card">
         <button class="icon-l" onclick="syncSheet()" title="Refresh">☰</button>
         <button class="icon-r" onclick="doLogout()" title="Logout">↪</button>
@@ -194,7 +190,6 @@
         <div class="login-ts" id="dispTime">Login: --</div>
       </div>
 
-      <!-- 3x3 Summary Grid -->
       <div class="sum-card">
         <h3>Docket & Operations Summary</h3>
         <div class="grid-3">
@@ -232,10 +227,9 @@
         </div>
       </div>
 
-      <!-- Forms Card -->
       <div class="form-card">
 
-        <!-- 1. DAILY STOCK ENTRY (Line-by-Line Consumption & Wastage) -->
+        <!-- 1. DAILY STOCK ENTRY -->
         <div id="secStock" class="sec active">
           <h3>📦 Daily Consumption & Wastage</h3>
           <form onsubmit="submitStock(event)">
@@ -327,9 +321,9 @@
           </form>
         </div>
 
-        <!-- 3. CAMERA FACE ATTENDANCE -->
+        <!-- 3. REAL AI FACE VERIFICATION ATTENDANCE -->
         <div id="secAtt" class="sec">
-          <h3>🤳 Face Verification Attendance</h3>
+          <h3>🤳 AI Face Verification Attendance</h3>
           <form onsubmit="submitAtt(event)">
             <div class="row-2">
               <div class="field">
@@ -344,23 +338,23 @@
 
             <div class="cam-wrap">
               <video id="opVid" autoplay playsinline></video>
-              <canvas id="opCan" width="160" height="160" style="display:none;"></canvas>
+              <canvas id="opCan" width="220" height="220" style="display:none;"></canvas>
 
               <div class="face-compare" id="faceCompareBox" style="display:none;">
                 <div>
                   <img id="regFaceImg" alt="Registered" />
                   <div style="font-size:0.68rem; font-weight:700; color:var(--muted);">Registered</div>
                 </div>
-                <div style="font-size:1.2rem; color:var(--ok); font-weight:800;">✔</div>
+                <div id="matchBadge" style="font-size:1.2rem; font-weight:800;">...</div>
                 <div>
                   <img id="liveFaceImg" alt="Live Selfie" />
-                  <div style="font-size:0.68rem; font-weight:700; color:var(--ok);">Live Verified</div>
+                  <div style="font-size:0.68rem; font-weight:700;" id="liveStatusTxt">Live Selfie</div>
                 </div>
               </div>
 
               <button type="button" class="btn-cam" id="btnOpenCam" onclick="openFaceCam()">📷 Open Front Camera</button>
-              <button type="button" class="btn" id="btnVerifyFace" style="display:none; background:#059669;" onclick="captureAndVerify()">✅ Verify Face & Capture</button>
-              <p id="camHint" style="font-size:0.76rem; color:var(--muted); margin-top:0.45rem;">Face verification is required to mark Present</p>
+              <button type="button" class="btn" id="btnVerifyFace" style="display:none; background:#059669;" onclick="captureAndVerify()">🔍 Scan & Verify Face</button>
+              <p id="camHint" style="font-size:0.76rem; color:var(--muted); margin-top:0.45rem;">Only registered operator's live face will be accepted</p>
             </div>
 
             <button type="submit" id="btnAt" class="btn" disabled>Mark Present (Verify Face First)</button>
@@ -374,12 +368,14 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbziI6vXBXlUnjYBtiPme9_nCBHVWRhmokMhlIO-XUWlz-zIQeBUmPCbIZZGo-WAuqQ-/exec";
+    const MODEL_URL = "https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights";
 
     let serverData = { meter: {}, operators: [], clientMachines: [], monthlyCounts: {} };
     let user = null;
     let todayCounts = { st: 0, mt: 0, at: 0 };
     let faceVerified = false;
     let opStream = null;
+    let modelsLoaded = false;
 
     const today = new Date().toISOString().split('T')[0];
     ['stDate', 'mtDate', 'atDate'].forEach(id => document.getElementById(id).value = today);
@@ -395,6 +391,16 @@
       const d = new Date();
       const p = n => String(n).padStart(2, '0');
       return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} at ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    }
+
+    async function loadFaceModels() {
+      if (modelsLoaded || typeof faceapi === 'undefined') return;
+      await Promise.all([
+        faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+        faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+        faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+      ]);
+      modelsLoaded = true;
     }
 
     async function doLogin(e) {
@@ -442,6 +448,7 @@
         document.getElementById('profAvatar').innerHTML = `<img src="${u.faceData}" alt="Profile"/>`;
       }
       populateDropdowns();
+      loadFaceModels();
     }
 
     function doLogout() {
@@ -457,6 +464,13 @@
         const res = await fetch(SCRIPT_URL);
         serverData = await res.json();
         txt.innerHTML = "Cloud<br>Synced";
+        if (user && serverData.operators) {
+          const freshUser = serverData.operators.find(o => o.userId.toLowerCase() === user.userId.toLowerCase());
+          if (freshUser) {
+            user = freshUser;
+            localStorage.setItem('kbfs_op_user', JSON.stringify(freshUser));
+          }
+        }
         populateDropdowns();
       } catch (e) {
         txt.innerHTML = "Offline";
@@ -472,7 +486,6 @@
         if (user && user.site) sel.value = user.site;
       });
 
-      // Update Monthly Count for logged-in operator
       if (user && serverData.monthlyCounts) {
         const mCnt = serverData.monthlyCounts[user.name.toUpperCase()] || 0;
         document.getElementById('cMonth').textContent = mCnt;
@@ -509,41 +522,117 @@
       document.getElementById(tileId).classList.add('active');
     }
 
-    // Face Camera Logic
+    // REAL BIOMETRIC FACE VERIFICATION
     async function openFaceCam() {
+      const hint = document.getElementById('camHint');
+      if (!user || !user.faceData) {
+        hint.textContent = "⚠ Registered face not found in Admin Portal. Ask Admin to register your face first.";
+        hint.style.color = "var(--err)";
+        return;
+      }
+
+      hint.textContent = "Loading Face AI & Camera...";
+      hint.style.color = "var(--accent)";
+
       try {
+        await loadFaceModels();
         opStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
         const vid = document.getElementById('opVid');
         vid.srcObject = opStream;
         vid.style.display = 'block';
+        document.getElementById('faceCompareBox').style.display = 'none';
         document.getElementById('btnOpenCam').style.display = 'none';
         document.getElementById('btnVerifyFace').style.display = 'block';
+        hint.textContent = "Keep your face clearly inside the camera frame and click Scan";
       } catch (e) {
-        alert("Please allow camera access to mark attendance.");
+        hint.textContent = "⚠ Camera permission denied or AI failed to load.";
+        hint.style.color = "var(--err)";
       }
     }
 
-    function captureAndVerify() {
+    async function captureAndVerify() {
       const vid = document.getElementById('opVid');
       const can = document.getElementById('opCan');
+      const btn = document.getElementById('btnVerifyFace');
+      const hint = document.getElementById('camHint');
+
+      btn.disabled = true;
+      btn.textContent = "Matching Face...";
+
       const ctx = can.getContext('2d');
-      ctx.drawImage(vid, 0, 0, 160, 160);
-      const selfieData = can.toDataURL('image/jpeg', 0.6);
+      ctx.drawImage(vid, 0, 0, 220, 220);
+      const selfieData = can.toDataURL('image/jpeg', 0.8);
 
       if (opStream) opStream.getTracks().forEach(t => t.stop());
       vid.style.display = 'none';
-      document.getElementById('btnVerifyFace').style.display = 'none';
+      btn.style.display = 'none';
+      btn.disabled = false;
+      btn.textContent = "🔍 Scan & Verify Face";
 
-      document.getElementById('liveFaceImg').src = selfieData;
-      document.getElementById('regFaceImg').src = (user && user.faceData) ? user.faceData : selfieData;
+      const regImg = document.getElementById('regFaceImg');
+      const liveImg = document.getElementById('liveFaceImg');
+      regImg.src = user.faceData;
+      liveImg.src = selfieData;
       document.getElementById('faceCompareBox').style.display = 'flex';
 
-      faceVerified = true;
+      try {
+        await new Promise(r => setTimeout(r, 200));
+        const opt = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.4 });
+        const regDet = await faceapi.detectSingleFace(regImg, opt).withFaceLandmarks().withFaceDescriptor();
+        const liveDet = await faceapi.detectSingleFace(liveImg, opt).withFaceLandmarks().withFaceDescriptor();
+
+        if (!liveDet) {
+          failVerification("No face detected in camera! Look straight at camera and retry.");
+          return;
+        }
+        if (!regDet) {
+          failVerification("Registered photo unclear. Ask Admin to re-capture your face.");
+          return;
+        }
+
+        const distance = faceapi.euclideanDistance(regDet.descriptor, liveDet.descriptor);
+        // Threshold 0.52: strictly rejects different people while allowing lighting changes
+        if (distance < 0.52) {
+          faceVerified = true;
+          document.getElementById('matchBadge').textContent = "✔";
+          document.getElementById('matchBadge').style.color = "var(--ok)";
+          document.getElementById('liveStatusTxt').textContent = "Matched";
+          document.getElementById('liveStatusTxt').style.color = "var(--ok)";
+          liveImg.style.borderColor = "var(--ok)";
+          regImg.style.borderColor = "var(--ok)";
+
+          const subBtn = document.getElementById('btnAt');
+          subBtn.disabled = false;
+          subBtn.textContent = "✅ Submit Present Attendance";
+          hint.textContent = "✓ Face Verified (" + user.name + ")";
+          hint.style.color = "var(--ok)";
+        } else {
+          failVerification("❌ Face Not Matched! Another person cannot mark attendance for " + user.name);
+        }
+      } catch (err) {
+        failVerification("Verification error. Please retry.");
+      }
+    }
+
+    function failVerification(reason) {
+      faceVerified = false;
+      document.getElementById('matchBadge').textContent = "✖";
+      document.getElementById('matchBadge').style.color = "var(--err)";
+      document.getElementById('liveStatusTxt').textContent = "Not Matched";
+      document.getElementById('liveStatusTxt').style.color = "var(--err)";
+      document.getElementById('liveFaceImg').style.borderColor = "var(--err)";
+
       const subBtn = document.getElementById('btnAt');
-      subBtn.disabled = false;
-      subBtn.textContent = "✅ Submit Present Attendance";
-      document.getElementById('camHint').textContent = "✓ Face Identity Matched (" + user.name + ")";
-      document.getElementById('camHint').style.color = "var(--ok)";
+      subBtn.disabled = true;
+      subBtn.textContent = "Mark Present (Verify Face First)";
+
+      const openBtn = document.getElementById('btnOpenCam');
+      openBtn.style.display = 'block';
+      openBtn.textContent = "🔄 Retry Face Scan";
+
+      const hint = document.getElementById('camHint');
+      hint.textContent = reason;
+      hint.style.color = "var(--err)";
     }
 
     function showToast(id, txt, ok) {
@@ -639,7 +728,7 @@
         operator: user.name,
         site: document.getElementById('atSite').value,
         status: "Present",
-        faceVerified: "Face Verified"
+        faceVerified: "AI Face Verified"
       }, 'btnAt', 'msgAt', () => {
         todayCounts.at++;
         document.getElementById('cAt').textContent = todayCounts.at;
