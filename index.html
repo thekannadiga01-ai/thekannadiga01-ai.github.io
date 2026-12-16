@@ -15,18 +15,19 @@
       --blue-dark: #1d4ed8;
       --indigo: #4f46e5;
       --dark: #0f172a;
-      --muted: #64748b;
+      --muted: #475569;
       --bdr: #e2e8f0;
       --ok: #059669;
       --err: #dc2626;
+      --gold: #facc15;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', sans-serif;
       background: var(--bg);
       color: var(--dark);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
     }
 
@@ -55,7 +56,6 @@
       100% { opacity: 0; visibility: hidden; }
     }
 
-    /* Floating Kannada Letters Across Full Screen */
     #kannadaFloatLayer {
       position: absolute;
       inset: 0;
@@ -67,29 +67,18 @@
       bottom: -60px;
       font-family: 'Noto Sans Kannada', sans-serif;
       font-weight: 900;
-      color: rgba(255, 255, 255, 0.32);
+      color: rgba(255, 255, 255, 0.34);
       text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       animation: floatUpKannada 3s linear forwards;
       user-select: none;
     }
     @keyframes floatUpKannada {
-      0% {
-        transform: translateY(0) rotate(-8deg) scale(0.7);
-        opacity: 0;
-      }
-      20% {
-        opacity: 0.9;
-      }
-      85% {
-        opacity: 0.85;
-      }
-      100% {
-        transform: translateY(-110vh) rotate(12deg) scale(1.25);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) rotate(-8deg) scale(0.7); opacity: 0; }
+      20% { opacity: 0.9; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(-110vh) rotate(12deg) scale(1.25); opacity: 0; }
     }
 
-    /* Karnataka Emblem / Map Ring Animation */
     .ka-emblem-wrap {
       position: relative;
       z-index: 3;
@@ -113,7 +102,6 @@
       100% { transform: scale(0.6) rotate(15deg); opacity: 0; }
     }
 
-    /* Zoom-In to Zoom-Out Stylish Text */
     .ka-zoom-box {
       position: relative;
       z-index: 3;
@@ -223,28 +211,11 @@
       50% { transform: scale(1.5); opacity: 0.5; }
     }
 
-    .showcase-center {
-      position: relative;
-      z-index: 2;
-      max-width: 480px;
-    }
-    .showcase-center h1 {
-      font-size: clamp(2rem, 3vw, 2.75rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 1rem;
-    }
-    .showcase-center p {
-      font-size: 0.98rem;
-      color: rgba(255, 255, 255, 0.82);
-      margin-bottom: 2rem;
-    }
+    .showcase-center { position: relative; z-index: 2; max-width: 480px; }
+    .showcase-center h1 { font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+    .showcase-center p { font-size: 0.98rem; color: rgba(255, 255, 255, 0.82); margin-bottom: 2rem; }
 
-    .preview-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
+    .preview-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .glass-stat {
       background: rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(14px);
@@ -271,25 +242,10 @@
       font-weight: 700;
     }
 
-    .showcase-foot {
-      position: relative;
-      z-index: 2;
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.65);
-    }
+    .showcase-foot { position: relative; z-index: 2; font-size: 0.8rem; color: rgba(255, 255, 255, 0.65); }
 
-    .gate-right {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2.5rem 8%;
-      background: var(--white);
-    }
-    .gate-card {
-      width: 100%;
-      max-width: 390px;
-      animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+    .gate-right { display: flex; align-items: center; justify-content: center; padding: 2.5rem 8%; background: var(--white); }
+    .gate-card { width: 100%; max-width: 390px; animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
     @keyframes slideInRight {
       from { opacity: 0; transform: translateX(30px); }
       to { opacity: 1; transform: translateX(0); }
@@ -333,15 +289,7 @@
       border-color: var(--blue);
       box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
     }
-    .eye-btn {
-      position: absolute;
-      right: 0.85rem;
-      background: none;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 1rem;
-    }
+    .eye-btn { position: absolute; right: 0.85rem; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; }
 
     .login-submit {
       width: 100%;
@@ -377,39 +325,243 @@
     }
 
     /* =========================================================
-       MAIN PROTECTED PORTAL STYLES
+       STYLISH HOME PAGE & PROTECTED PORTAL
        ========================================================= */
     #protectedApp { display: none; }
+
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1rem 6%;
-      background: #fff;
+      padding: 0.95rem 6%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--bdr);
       position: sticky;
       top: 0;
       z-index: 99;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
     }
-    .brand { font-size: 1.08rem; font-weight: 800; color: var(--dark); cursor: pointer; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--dark);
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #facc15 0%, #dc2626 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+    }
     .brand span { color: var(--blue); }
-    nav { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+    nav { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 
-    .btn { background: var(--blue); color: #fff; padding: 0.78rem 1.4rem; border-radius: 8px; border: none; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+    .btn { background: var(--blue); color: #fff; padding: 0.78rem 1.4rem; border-radius: 10px; border: none; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: 0.2s; }
+    .btn:hover { background: var(--blue-dark); transform: translateY(-1px); }
     .btn:disabled { opacity: 0.6; }
-    .btn-out { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
-    .btn-red { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.5rem 0.95rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .btn-out { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.55rem 1.05rem; border-radius: 9px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
+    .btn-out:hover { background: #dbeafe; }
+    .btn-red { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.55rem 0.95rem; border-radius: 9px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .btn-del { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
-    .btn-sec { background: #fff; color: var(--dark); border: 1px solid var(--bdr); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+    .btn-sec { background: #fff; color: var(--dark); border: 1px solid var(--bdr); padding: 0.55rem 1.1rem; border-radius: 9px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
 
-    .hero { padding: 4.8rem 6% 4rem 6%; text-align: center; background: linear-gradient(180deg, #fff 0%, #eff6ff 100%); border-bottom: 1px solid var(--bdr); }
-    .hero h1 { font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 800; margin-bottom: 0.8rem; }
-    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto; }
+    /* Stylish Split Hero Section with High-Res Images */
+    .stylish-hero {
+      position: relative;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1e3a8a 100%);
+      color: #fff;
+      padding: 4.5rem 6%;
+      overflow: hidden;
+    }
+    .stylish-hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #facc15 0%, #facc15 50%, #dc2626 50%, #dc2626 100%);
+    }
+    .hero-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+      padding: 0.38rem 0.95rem;
+      border-radius: 30px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      margin-bottom: 1.1rem;
+    }
+    .hero-left h1 {
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+    .hero-left h1 span {
+      background: linear-gradient(90deg, #fde047, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-left p {
+      color: #cbd5e1;
+      font-size: 1.04rem;
+      margin-bottom: 1.8rem;
+      max-width: 560px;
+    }
+    .hero-tags {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .h-tag {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
 
-    section, #adminPortalView { padding: 3rem 6%; max-width: 1180px; margin: 0 auto; }
+    /* Hero Image Collage */
+    .hero-visual {
+      position: relative;
+    }
+    .hero-main-img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 22px;
+      border: 3px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+    }
+    .hero-float-card {
+      position: absolute;
+      bottom: -18px;
+      left: -18px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--dark);
+      padding: 0.9rem 1.2rem;
+      border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .hero-float-card img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-main-img { height: 260px; }
+      .hero-float-card { left: 10px; bottom: -14px; }
+    }
+
+    /* Corporate Metrics Strip */
+    .metrics-strip {
+      max-width: 1180px;
+      margin: -1.8rem auto 0 auto;
+      padding: 0 6%;
+      position: relative;
+      z-index: 5;
+    }
+    .metrics-box {
+      background: #fff;
+      border: 1px solid var(--bdr);
+      border-radius: 18px;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2rem;
+      text-align: center;
+    }
+    .m-item h4 { font-size: 1.55rem; font-weight: 800; color: var(--blue); }
+    .m-item span { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+
+    section, #adminPortalView { padding: 3.5rem 6%; max-width: 1180px; margin: 0 auto; }
     #adminPortalView { display: none; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.3rem; margin-top: 1.5rem; }
-    .card, .box { background: #fff; border: 1px solid var(--bdr); border-radius: 14px; padding: 1.8rem; box-shadow: 0 6px 20px rgba(15,23,42,0.05); }
+    .sec-head { text-align: center; margin-bottom: 2.2rem; }
+    .sec-head h2 { font-size: 1.9rem; font-weight: 800; color: var(--dark); }
+    .sec-head p { color: var(--muted); font-size: 0.98rem; max-width: 580px; margin: 0.3rem auto 0 auto; }
+
+    /* Stylish Photo Service Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.6rem; }
+    .srv-card {
+      background: #fff;
+      border: 1px solid var(--bdr);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .srv-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.12);
+    }
+    .srv-card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+    }
+    .srv-body { padding: 1.5rem; }
+    .srv-tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--blue);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      margin-bottom: 0.6rem;
+    }
+    .srv-body h3 { font-size: 1.18rem; font-weight: 800; margin-bottom: 0.45rem; color: var(--dark); }
+    .srv-body p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Company Info Banner */
+    .info-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 20px;
+      padding: 2.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    .info-col h4 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--blue); font-weight: 800; margin-bottom: 0.4rem; }
+    .info-col p { font-size: 0.95rem; font-weight: 600; color: var(--dark); }
+
+    /* Admin Portal Box */
+    .box { background: #fff; border: 1px solid var(--bdr); border-radius: 16px; padding: 1.8rem; box-shadow: 0 6px 20px rgba(15,23,42,0.05); }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.9rem; align-items: end; }
     .form-grid label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; font-weight: 700; }
     .form-grid input, .form-grid select { width: 100%; padding: 0.72rem 0.9rem; background: var(--inp); border: 1px solid var(--bdr); border-radius: 8px; color: var(--dark); font-family: inherit; font-size: 0.94rem; }
@@ -433,7 +585,8 @@
     video { width: 100%; max-width: 240px; border-radius: 8px; background: #000; display: none; margin: 0 auto 0.5rem auto; }
     img.face-thumb { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blue); }
 
-    footer { background: #fff; border-top: 1px solid var(--bdr); padding: 1.8rem 6%; text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 2rem; }
+    footer { background: #0f172a; color: #94a3b8; padding: 2.2rem 6%; text-align: center; font-size: 0.86rem; margin-top: 3rem; }
+    footer strong { color: #fff; }
   </style>
 </head>
 <body>
@@ -442,7 +595,6 @@
   <div id="karnatakaSplash">
     <div id="kannadaFloatLayer"></div>
 
-    <!-- Karnataka Map / Cultural Emblem -->
     <div class="ka-emblem-wrap">
       <svg width="64" height="64" viewBox="0 0 100 100" fill="none">
         <path d="M46 10 L62 18 L68 35 L76 48 L66 68 L58 88 L44 92 L34 78 L28 58 L36 38 L38 22 Z" fill="#facc15" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
@@ -521,41 +673,115 @@
     </div>
   </div>
 
-  <!-- 2. PROTECTED APP -->
+  <!-- 2. STYLISH PROTECTED HOME & ADMIN PORTAL -->
   <div id="protectedApp">
     <header>
-      <div class="brand" onclick="showHome()">KANNADIGA BEVERAGES <span>&amp; FACILITY SERVICES</span></div>
+      <div class="brand" onclick="showHome()">
+        <div class="brand-icon">KB</div>
+        <div>KANNADIGA BEVERAGES <span>&amp; FACILITY SERVICES</span></div>
+      </div>
       <nav>
         <button class="btn-out" onclick="window.location.href='operator.html'">Operator Portal</button>
-        <button class="btn" style="padding:0.5rem 1rem; font-size:0.85rem;" onclick="openAdmin()">Admin Portal</button>
+        <button class="btn" style="padding:0.55rem 1.05rem; font-size:0.85rem;" onclick="openAdmin()">Admin Portal</button>
         <button class="btn-red" onclick="lockPortal()">Logout</button>
       </nav>
     </header>
 
+    <!-- STYLISH HOME VIEW -->
     <div id="homeView">
-      <div class="hero">
-        <div class="badge" style="background:#dbeafe; color:var(--blue); padding:0.35rem 0.9rem; border-radius:20px; font-size:0.75rem; font-weight:800; display:inline-block; margin-bottom:1rem;">BENGALURU • CORPORATE BEVERAGES &amp; FACILITY MANAGEMENT</div>
-        <h1>Kannadiga Beverages &amp; Facility Services</h1>
-        <p>Delivering reliable corporate tea &amp; coffee vending solutions, seamless consumables supply, and dedicated facility workforce across Bengaluru.</p>
+      <div class="stylish-hero">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-pill">✨ BENGALURU'S TRUSTED CORPORATE BEVERAGE PARTNER</div>
+            <h1>Refreshing Workplaces with <span>Kannadiga Excellence</span></h1>
+            <p>End-to-end automated tea &amp; coffee vending operations, fresh consumables supply chain, and trained facility operators across premier IT &amp; biotech parks in Bengaluru.</p>
+            <div class="hero-tags">
+              <div class="h-tag">☕ Fresh Bean-to-Cup Coffee</div>
+              <div class="h-tag">🍃 Authentic Assam &amp; Masala Tea</div>
+              <div class="h-tag">🛡️ 100% Hygiene &amp; Compliance</div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img class="hero-main-img" src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Corporate Coffee Vending Service" />
+            <div class="hero-float-card">
+              <img src="https://images.pexels.com/photos/1749303/pexels-photo-1749303.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Fresh Brew" />
+              <div>
+                <div style="font-size:0.86rem; font-weight:800; color:#0f172a;">Live Cloud Operations</div>
+                <div style="font-size:0.75rem; font-weight:700; color:#059669;">● Real-Time Stock &amp; Meter Sync</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <!-- Corporate Metrics Strip -->
+      <div class="metrics-strip">
+        <div class="metrics-box">
+          <div class="m-item"><h4>8+</h4><span>Beverage Varieties</span></div>
+          <div class="m-item"><h4>100%</h4><span>On-Time Milk &amp; Stock Supply</span></div>
+          <div class="m-item"><h4>24/7</h4><span>Preventive Machine Support</span></div>
+          <div class="m-item"><h4>Bengaluru</h4><span>Electronic City &amp; IT Hubs</span></div>
+        </div>
+      </div>
+
+      <!-- Stylish Photo Service Cards -->
       <section>
-        <h2 style="font-size:1.6rem; font-weight:800;">Our Core Services</h2>
+        <div class="sec-head">
+          <h2>Our Core Corporate Services</h2>
+          <p>Precision-managed beverage stations and trained workforce tailored for high-volume corporate campuses.</p>
+        </div>
+
         <div class="grid-3">
-          <div class="card"><h3>Vending &amp; Beverage Operations</h3><p>Automated tea and coffee machine deployment, calibration, and preventive maintenance.</p></div>
-          <div class="card"><h3>Consumables &amp; Supply Chain</h3><p>Timely supply of fresh milk, coffee beans, tea powder, sugar, and eco-friendly cups.</p></div>
-          <div class="card"><h3>Facility &amp; Workforce Support</h3><p>Trained machine operators and site supervisors ensuring hygiene and quality daily service.</p></div>
+          <div class="srv-card">
+            <img src="https://images.pexels.com/photos/4348401/pexels-photo-4348401.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Vending Machine Operations" />
+            <div class="srv-body">
+              <span class="srv-tag">AUTOMATED VENDING</span>
+              <h3>Vending &amp; Beverage Operations</h3>
+              <p>Commercial coffee &amp; tea machine installation, precision calibration, daily sanitization, and preventive maintenance.</p>
+            </div>
+          </div>
+
+          <div class="srv-card">
+            <img src="https://images.pexels.com/photos/894695/pexels-photo-894695.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Fresh Coffee Beans & Milk Supply" />
+            <div class="srv-body">
+              <span class="srv-tag">SUPPLY CHAIN</span>
+              <h3>Consumables &amp; Dairy Supply</h3>
+              <p>Uninterrupted daily delivery of fresh milk, roasted coffee beans, premium tea powder, sugar, and eco-friendly cups.</p>
+            </div>
+          </div>
+
+          <div class="srv-card">
+            <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Facility Workforce Support" />
+            <div class="srv-body">
+              <span class="srv-tag">WORKFORCE MANAGEMENT</span>
+              <h3>Facility &amp; Operator Support</h3>
+              <p>Uniformed, AI-attendance verified machine operators and site supervisors ensuring seamless pantry hospitality.</p>
+            </div>
+          </div>
         </div>
       </section>
-      <section>
-        <h2 style="font-size:1.6rem; font-weight:800;">Company Profile</h2>
-        <div class="grid-3">
-          <div class="card"><h3>Registered Office</h3><p>Electronic City Phase I, Bengaluru, Karnataka – 560100, India.</p></div>
-          <div class="card"><h3>Client Coverage</h3><p>Serving IT parks, biotech hubs, and corporate campuses across Bengaluru.</p></div>
-          <div class="card"><h3>Official Contact</h3><p>Email: <strong>thekannadiga01@gmail.com</strong></p></div>
+
+      <!-- Company Info Banner -->
+      <section style="padding-top:1rem;">
+        <div class="info-banner">
+          <div class="info-col">
+            <h4>Registered Headquarters</h4>
+            <p>Electronic City Phase I, Bengaluru, Karnataka – 560100, India</p>
+          </div>
+          <div class="info-col">
+            <h4>Enterprise Coverage</h4>
+            <p>IT Parks, Biotech Campuses, Corporate Offices &amp; Hospitality Hubs</p>
+          </div>
+          <div class="info-col">
+            <h4>Operations Desk</h4>
+            <p>thekannadiga01@gmail.com</p>
+          </div>
         </div>
       </section>
     </div>
 
+    <!-- ADMIN PORTAL VIEW -->
     <div id="adminPortalView">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; margin-bottom:1.2rem;">
         <div>
@@ -659,7 +885,7 @@
       </div>
     </div>
 
-    <footer>© 2026 <strong>KANNADIGA BEVERAGES &amp; FACILITY SERVICES</strong> | thekannadiga01@gmail.com</footer>
+    <footer>© 2026 <strong>KANNADIGA BEVERAGES &amp; FACILITY SERVICES</strong> • Electronic City, Bengaluru • thekannadiga01@gmail.com</footer>
   </div>
 
   <script>
@@ -688,7 +914,6 @@
         "ಜೈ ಕರ್ನಾಟಕ", "ಕನ್ನಡ ನಾಡು", "ಕನ್ನಡಿಗ", "ಬೆಂಗಳೂರು", "ಕ", "ನ್ನ", "ಡ"
       ];
 
-      // Spawn 28 floating Kannada words across the screen
       for (let i = 0; i < 28; i++) {
         const span = document.createElement('span');
         span.className = 'kn-float';
