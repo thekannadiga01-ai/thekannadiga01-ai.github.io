@@ -26,12 +26,14 @@
     label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; font-weight: 700; }
     input, select { width: 100%; padding: 0.72rem 0.9rem; background: var(--inp); border: 1px solid var(--bdr); border-radius: 8px; color: var(--dark); font-family: inherit; font-size: 0.94rem; }
     input:focus, select:focus { outline: none; border-color: var(--blue); background: #fff; }
+    input[readonly] { background: #e0f2fe; color: #0369a1; font-weight: 700; border-style: dashed; }
 
     .btn { background: var(--blue); color: #fff; padding: 0.78rem 1.4rem; border-radius: 8px; border: none; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
     .btn:disabled { opacity: 0.6; }
     .btn-out { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .btn-red { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.5rem 0.95rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
-    .btn-del { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .btn-del { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.35rem 0.7rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .btn-edit { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.35rem 0.7rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; margin-right: 0.35rem; }
     .btn-sec { background: #fff; color: var(--dark); border: 1px solid var(--bdr); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
 
     @media (max-width: 800px) {
@@ -54,7 +56,7 @@
     #adminPortalView { display: none; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.3rem; margin-top: 1.5rem; }
     .card, .box { background: #fff; border: 1px solid var(--bdr); border-radius: 14px; padding: 1.8rem; box-shadow: 0 6px 20px rgba(15,23,42,0.05); }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.9rem; align-items: end; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.9rem; align-items: end; }
 
     .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.3rem; border-bottom: 1px solid var(--bdr); padding-bottom: 0.8rem; }
     .tab-btn { background: var(--inp); color: var(--muted); border: 1px solid var(--bdr); padding: 0.55rem 1rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
@@ -139,18 +141,59 @@
           <button class="btn-sec" onclick="showHome()" style="margin-bottom:0.5rem;">← Back to Home</button>
           <h2 style="font-size:1.65rem; font-weight:800;">Admin Operations Dashboard</h2>
         </div>
-        <span id="syncInd" style="font-size:0.84rem; color:var(--ok); font-weight:700;">● Sheet Connected</span>
+        <div style="display:flex; gap:0.6rem; align-items:center;">
+          <button class="btn-sec" onclick="syncSheet()">🔄 Refresh</button>
+          <span id="syncInd" style="font-size:0.84rem; color:var(--ok); font-weight:700;">● Sheet Connected</span>
+        </div>
       </div>
 
       <div class="box">
         <div class="tabs">
-          <button class="tab-btn active" onclick="openTab('tOps', this)">👤 Operator Logins & Face</button>
+          <button class="tab-btn active" onclick="openTab('tStock', this)">📦 Received Stock & Closing</button>
+          <button class="tab-btn" onclick="openTab('tOps', this)">👤 Operator Logins & Face</button>
           <button class="tab-btn" onclick="openTab('tClients', this)">🏢 Clients & Machines</button>
-          <button class="tab-btn" onclick="openTab('tStock', this)">📦 Update Client Stock</button>
+          <button class="tab-btn" onclick="openTab('tItems', this)">☕ Consumable Items</button>
         </div>
 
-        <!-- 1. OPERATORS & FACE REGISTER -->
-        <div id="tOps" class="mod active">
+        <!-- 1. ADD RECEIVED STOCK & VIEW AUTOMATIC CLOSING STOCK -->
+        <div id="tStock" class="mod active">
+          <h3 style="margin-bottom:0.3rem;">Add Received Stock to Client</h3>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.9rem;">Admin adds Received Stock here; Operator consumption automatically deducts and updates Closing Stock below.</p>
+          <form class="form-grid" onsubmit="addReceivedStock(event)">
+            <div><label>Date</label><input type="date" id="recDate" required /></div>
+            <div>
+              <label>Client Site</label>
+              <select id="recClient" class="client-dd" onchange="previewCurrentClosing()" required><option value="">-- Select Client --</option></select>
+            </div>
+            <div>
+              <label>Consumable Item</label>
+              <select id="recItem" class="item-dd" onchange="previewCurrentClosing()" required></select>
+            </div>
+            <div>
+              <label>Current Closing (Auto)</label>
+              <input type="number" id="curClosePreview" value="0" readonly />
+            </div>
+            <div>
+              <label>+ Received Stock Qty</label>
+              <input type="number" step="0.1" min="0.1" id="recQty" placeholder="e.g. 50" required />
+            </div>
+            <div>
+              <button type="submit" id="btnRec" class="btn" style="width:100%;">+ Add Received Stock</button>
+            </div>
+          </form>
+          <div id="msgRec" class="msg"></div>
+
+          <h4 style="margin-top:1.5rem; margin-bottom:0.4rem;">Live Client Closing Stock (Auto-Updated after Operator Consumption)</h4>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Client Site</th><th>Consumable Item</th><th>Live Closing Stock</th></tr></thead>
+              <tbody id="tblCs"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. OPERATORS & FACE REGISTER -->
+        <div id="tOps" class="mod">
           <h3 style="margin-bottom:0.8rem;">Create Operator ID, Password & Face ID</h3>
           <form onsubmit="createOperator(event)">
             <div class="form-grid">
@@ -186,9 +229,9 @@
           </div>
         </div>
 
-        <!-- 2. CLIENTS & MACHINES -->
+        <!-- 3. CLIENTS & MACHINES (WITH EDIT CLIENT NAME) -->
         <div id="tClients" class="mod">
-          <h3 style="margin-bottom:0.8rem;">Add New Client Site & Machine Number</h3>
+          <h3 style="margin-bottom:0.8rem;">Add / Edit Client Site & Machine Number</h3>
           <form class="form-grid" onsubmit="addClientMachine(event)">
             <div><label>Client Site Name</label><input type="text" id="newClient" placeholder="e.g. Syngene Park" required /></div>
             <div><label>Machine Number / ID</label><input type="text" id="newMachine" placeholder="e.g. VM-01" required /></div>
@@ -198,45 +241,25 @@
 
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>Client Site Name</th><th>Machine Number / ID</th><th>Action</th></tr></thead>
+              <thead><tr><th>Client Site Name</th><th>Machine Number / ID</th><th>Actions</th></tr></thead>
               <tbody id="tblCm"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- 3. SET CLIENT CLOSING STOCK -->
-        <div id="tStock" class="mod">
-          <h3 style="margin-bottom:0.8rem;">Set / Update Client Available Closing Stock</h3>
-          <form class="form-grid" onsubmit="updateClientStock(event)">
-            <div>
-              <label>Client Site</label>
-              <select id="csClient" class="client-dd" required><option value="">-- Select Client --</option></select>
-            </div>
-            <div>
-              <label>Item Name</label>
-              <select id="csItem">
-                <option value="Milk (Ltr)">Milk (Ltr)</option>
-                <option value="Coffee Beans (Kg)">Coffee Beans (Kg)</option>
-                <option value="Tea Powder (Kg)">Tea Powder (Kg)</option>
-                <option value="Sugar (Kg)">Sugar (Kg)</option>
-                <option value="Paper Cups (Pkt)">Paper Cups (Pkt)</option>
-                <option value="Lemon Tea Premix">Lemon Tea Premix</option>
-              </select>
-            </div>
-            <div>
-              <label>Available Closing Stock</label>
-              <input type="number" step="0.1" id="csVal" placeholder="e.g. 50" required />
-            </div>
-            <div>
-              <button type="submit" id="btnCs" class="btn" style="width:100%;">Update Stock</button>
-            </div>
+        <!-- 4. CONSUMABLE ITEMS MASTER -->
+        <div id="tItems" class="mod">
+          <h3 style="margin-bottom:0.8rem;">Add / Manage Consumable Items</h3>
+          <form class="form-grid" onsubmit="addConsumableItem(event)">
+            <div><label>New Consumable Item Name</label><input type="text" id="newItemName" placeholder="e.g. Bru Coffee Powder (Kg)" required /></div>
+            <div><button type="submit" id="btnAddItem" class="btn" style="width:100%;">+ Add Consumable Item</button></div>
           </form>
-          <div id="msgCs" class="msg"></div>
+          <div id="msgItem" class="msg"></div>
 
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>Client Site</th><th>Item Name</th><th>Current Closing Stock</th></tr></thead>
-              <tbody id="tblCs"></tbody>
+              <thead><tr><th>Consumable Item Name</th><th>Action</th></tr></thead>
+              <tbody id="tblItems"></tbody>
             </table>
           </div>
         </div>
@@ -252,9 +275,12 @@
     const ADMIN_PASS = "Kannadiga@098";
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbziI6vXBXlUnjYBtiPme9_nCBHVWRhmokMhlIO-XUWlz-zIQeBUmPCbIZZGo-WAuqQ-/exec";
 
-    let serverData = { operators: [], clientMachines: [], closingStock: {} };
+    const DEFAULT_ITEMS = ["Milk (Ltr)", "Coffee Beans (Kg)", "Tea Powder (Kg)", "Sugar (Kg)", "Paper Cups (Pkt)", "Lemon Tea Premix"];
+    let serverData = { operators: [], clientMachines: [], closingStock: {}, customItems: [] };
     let capturedFaceBase64 = "";
     let adminStream = null;
+
+    document.getElementById('recDate').value = new Date().toISOString().split('T')[0];
 
     if (sessionStorage.getItem('kbfs_admin_unlocked') === 'true') showApp();
 
@@ -310,23 +336,50 @@
       }
     }
 
+    function getAllItems() {
+      return [...new Set([...DEFAULT_ITEMS, ...(serverData.customItems || [])])];
+    }
+
     function renderAll() {
       const cms = serverData.clientMachines || [];
       const uniqueClients = [...new Set(["Syngene Park", "Wipro Campus", "HCLTech", "Bosch", ...cms.map(x => x.client)])];
       document.querySelectorAll('.client-dd').forEach(sel => {
         const cur = sel.value;
         sel.innerHTML = '<option value="">-- Select Client --</option>' + uniqueClients.map(c => `<option value="${c}">${c}</option>`).join('');
-        if (cur) sel.value = cur;
+        if (cur && uniqueClients.includes(cur)) sel.value = cur;
       });
 
+      const allItems = getAllItems();
+      document.querySelectorAll('.item-dd').forEach(sel => {
+        const cur = sel.value;
+        sel.innerHTML = allItems.map(it => `<option value="${it}">${it}</option>`).join('');
+        if (cur && allItems.includes(cur)) sel.value = cur;
+      });
+
+      previewCurrentClosing();
+
+      // Clients & Machines Table with Edit & Delete
       document.getElementById('tblCm').innerHTML = cms.length
         ? cms.map(x => `<tr>
             <td><strong>${x.client}</strong></td>
             <td>${x.machine}</td>
-            <td><button type="button" class="btn-del" onclick="deleteClientMachine('${x.client.replace(/'/g, "\\'")}', '${x.machine.replace(/'/g, "\\'")}')">🗑️ Delete</button></td>
+            <td>
+              <button type="button" class="btn-edit" onclick="editClientName('${x.client.replace(/'/g, "\\'")}')">✏️ Edit Client</button>
+              <button type="button" class="btn-del" onclick="deleteClientMachine('${x.client.replace(/'/g, "\\'")}', '${x.machine.replace(/'/g, "\\'")}')">🗑️ Delete</button>
+            </td>
           </tr>`).join('')
         : '<tr><td colspan="3" style="color:var(--muted);">No custom machines added yet.</td></tr>';
 
+      // Consumable Items Table
+      document.getElementById('tblItems').innerHTML = allItems.map(it => {
+        const isDefault = DEFAULT_ITEMS.includes(it);
+        return `<tr>
+          <td><strong>${it}</strong></td>
+          <td>${isDefault ? '<span style="color:var(--muted); font-size:0.78rem;">Default Item</span>' : `<button type="button" class="btn-del" onclick="deleteConsumableItem('${it.replace(/'/g, "\\'")}')">🗑️ Delete</button>`}</td>
+        </tr>`;
+      }).join('');
+
+      // Operators Table
       const ops = serverData.operators || [];
       document.getElementById('tblOps').innerHTML = ops.length
         ? ops.map(o => `<tr>
@@ -339,14 +392,22 @@
           </tr>`).join('')
         : '<tr><td colspan="6" style="color:var(--muted);">No operators created yet.</td></tr>';
 
+      // Live Closing Stock Table
       const cs = serverData.closingStock || {};
       const csKeys = Object.keys(cs);
       document.getElementById('tblCs').innerHTML = csKeys.length
         ? csKeys.map(k => {
             const parts = k.split('|');
-            return `<tr><td><strong>${parts[0]}</strong></td><td>${parts[1]}</td><td><strong>${cs[k]}</strong></td></tr>`;
+            return `<tr><td><strong>${parts[0]}</strong></td><td>${parts[1]}</td><td><strong style="color:var(--ok);">${cs[k]}</strong></td></tr>`;
           }).join('')
-        : '<tr><td colspan="3" style="color:var(--muted);">No closing stock updated yet.</td></tr>';
+        : '<tr><td colspan="3" style="color:var(--muted);">No stock received yet. Add Received Stock above.</td></tr>';
+    }
+
+    function previewCurrentClosing() {
+      const cl = document.getElementById('recClient').value;
+      const it = document.getElementById('recItem').value;
+      const cs = serverData.closingStock || {};
+      document.getElementById('curClosePreview').value = (cl && it && cs[cl + "|" + it] !== undefined) ? cs[cl + "|" + it] : 0;
     }
 
     async function startAdminCam() {
@@ -364,8 +425,7 @@
     function snapAdminFace() {
       const vid = document.getElementById('adminVid');
       const can = document.getElementById('adminCan');
-      const ctx = can.getContext('2d');
-      ctx.drawImage(vid, 0, 0, 160, 160);
+      can.getContext('2d').drawImage(vid, 0, 0, 160, 160);
       capturedFaceBase64 = can.toDataURL('image/jpeg', 0.65);
       const prev = document.getElementById('facePreview');
       prev.src = capturedFaceBase64;
@@ -397,6 +457,22 @@
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = old; }
       }
+    }
+
+    function addReceivedStock(e) {
+      e.preventDefault();
+      const date = document.getElementById('recDate').value;
+      const client = document.getElementById('recClient').value;
+      const item = document.getElementById('recItem').value;
+      const receivedQty = parseFloat(document.getElementById('recQty').value) || 0;
+      const curClose = parseFloat(document.getElementById('curClosePreview').value) || 0;
+
+      postSheet({ type: "AddReceivedStock", date, client, item, receivedQty }, 'btnRec', 'msgRec', () => {
+        if (!serverData.closingStock) serverData.closingStock = {};
+        serverData.closingStock[client + "|" + item] = +(curClose + receivedQty).toFixed(2);
+        document.getElementById('recQty').value = '';
+        renderAll();
+      });
     }
 
     function createOperator(e) {
@@ -435,6 +511,23 @@
       });
     }
 
+    function editClientName(oldClient) {
+      const newClient = prompt(`Edit Client Name for "${oldClient}":`, oldClient);
+      if (!newClient || newClient.trim() === "" || newClient.trim() === oldClient) return;
+      const cleanNew = newClient.trim();
+      postSheet({ type: "EditClientName", oldClient: oldClient, newClient: cleanNew }, null, 'msgCm', () => {
+        (serverData.clientMachines || []).forEach(x => { if (x.client === oldClient) x.client = cleanNew; });
+        (serverData.operators || []).forEach(o => { if (o.site === oldClient) o.site = cleanNew; });
+        const newCs = {};
+        Object.keys(serverData.closingStock || {}).forEach(k => {
+          const parts = k.split('|');
+          newCs[(parts[0] === oldClient ? cleanNew : parts[0]) + "|" + parts[1]] = serverData.closingStock[k];
+        });
+        serverData.closingStock = newCs;
+        renderAll();
+      });
+    }
+
     function deleteClientMachine(client, machine) {
       if (!confirm(`Delete machine "${machine}" at "${client}"?`)) return;
       postSheet({ type: "DeleteClientMachine", client: client, machine: machine }, null, 'msgCm', () => {
@@ -443,15 +536,22 @@
       });
     }
 
-    function updateClientStock(e) {
+    function addConsumableItem(e) {
       e.preventDefault();
-      const client = document.getElementById('csClient').value;
-      const item = document.getElementById('csItem').value;
-      const closingStock = parseFloat(document.getElementById('csVal').value) || 0;
-      postSheet({ type: "SetClosingStock", client, item, closingStock }, 'btnCs', 'msgCs', () => {
-        if (!serverData.closingStock) serverData.closingStock = {};
-        serverData.closingStock[client + "|" + item] = closingStock;
-        document.getElementById('csVal').value = '';
+      const item = document.getElementById('newItemName').value.trim();
+      if (!item) return;
+      postSheet({ type: "AddItem", item }, 'btnAddItem', 'msgItem', () => {
+        if (!serverData.customItems) serverData.customItems = [];
+        serverData.customItems.push(item);
+        e.target.reset();
+        renderAll();
+      });
+    }
+
+    function deleteConsumableItem(item) {
+      if (!confirm(`Delete consumable item "${item}"?`)) return;
+      postSheet({ type: "DeleteItem", item }, null, 'msgItem', () => {
+        serverData.customItems = (serverData.customItems || []).filter(x => x !== item);
         renderAll();
       });
     }
