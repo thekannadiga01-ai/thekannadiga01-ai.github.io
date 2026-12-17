@@ -6,7 +6,7 @@
   "scripts": {
     "sync": "npx cap sync",
     "android": "npx cap open android",
-    "build:android": "npm run sync && cd android && JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ./gradlew assembleDebug"
+    "build:android": "npm run sync && cd android && ./gradlew assembleDebug"
   },
   "repository": {
     "type": "git",
