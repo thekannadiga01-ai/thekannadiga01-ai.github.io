@@ -10,8 +10,8 @@
   <style>
     :root { --card-bg: rgba(255,255,255,0.96); --accent: #2563eb; --dark: #0f172a; --muted: #475569; --bdr: #e2e8f0; --ok: #059669; --err: #dc2626; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--dark); min-height: 100vh; background: #dc2626; padding-bottom: 2.5rem; overflow-x: hidden; }
-    .ka-flag-bg { position: fixed; inset: -12%; z-index: -1; pointer-events: none; background: linear-gradient(180deg, #facc15 0%, #eab308 49.5%, #dc2626 50.5%, #b91c1c 100%); animation: flagSway 7s ease-in-out infinite alternate; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--dark); min-height: 100vh; background: #0f172a; padding-bottom: 2.5rem; overflow-x: hidden; }
+    .ka-flag-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(135deg, rgba(15,23,42,0.82), rgba(30,58,138,0.55)), url('https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1600') center / cover no-repeat; }
     @keyframes flagSway { 0% { transform: skewY(-1.5deg) scale(1.04); } 100% { transform: skewY(1.5deg) scale(1.07); } }
     .wrap { max-width: 450px; margin: 0 auto; padding: 1rem; position: relative; z-index: 1; }
     #welcomeSplash { position: fixed; inset: 0; pointer-events: none; background: linear-gradient(180deg, #facc15 0%, #dc2626 100%); color: #fff; display: none; align-items: center; justify-content: center; text-align: center; z-index: 9999; font-size: 1.65rem; font-weight: 800; }
@@ -21,7 +21,9 @@
     .drawer-item { width: 100%; padding: 0.85rem 1rem; border-radius: 10px; border: none; background: #f8fafc; font-weight: 700; cursor: pointer; margin-bottom: 0.6rem; text-align: left; }
     .drawer-logout { background: #fef2f2; color: var(--err); }
     .login-box, .profile-card, .sum-card, .form-card, .page-header { background: var(--card-bg); border-radius: 20px; padding: 1.3rem; box-shadow: 0 10px 28px rgba(15,23,42,0.16); margin-bottom: 0.9rem; }
-    .login-box { margin-top: 2rem; text-align: center; }
+    .login-box { margin-top: 2rem; text-align: center; border: 1px solid rgba(255,255,255,0.6); }
+    .operator-brand { display: inline-flex; align-items: center; gap: 0.65rem; margin-bottom: 0.45rem; }
+    .operator-brand-mark { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #0f172a; font-weight: 900; background: linear-gradient(135deg,#facc15 50%,#dc2626 50%); box-shadow: 0 8px 18px rgba(15,23,42,0.18); }
     .scan-frame { width: 210px; height: 210px; border-radius: 50%; margin: 0 auto 1rem auto; background: #0f172a; border: 5px solid var(--accent); overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .scan-frame video { width: 100%; height: 100%; object-fit: cover; display: none; transform: scaleX(-1); }
     .avatar { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 0.6rem auto; overflow: hidden; border: 3px solid #cbd5e1; }
@@ -70,7 +72,10 @@
   <div class="wrap">
     <div id="loginView" class="login-box">
       <div class="scan-frame"><video id="loginVid" autoplay playsinline></video></div>
-      <h1 style="font-size:1.3rem;">Kannadiga Beverages</h1>
+      <div class="operator-brand">
+        <span class="operator-brand-mark">KB</span>
+        <h1 style="font-size:1.25rem;">Kannadiga Beverages</h1>
+      </div>
       <p style="font-size:0.85rem; color:var(--muted); margin:0.4rem 0 1rem 0;">Look at camera to open portal &amp; mark Present</p>
       <button type="button" id="btnFaceStart" class="btn" style="background:#0f172a;" onclick="startFaceLogin()">📷 Start Face Scan Login</button>
       <div id="scanStatus" style="font-size:0.84rem; font-weight:700; color:var(--accent); margin-top:0.8rem;"></div>
