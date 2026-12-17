@@ -147,9 +147,36 @@
 
     let serverData = { clientStock: {}, meter: {}, operators: [], clientMachines: [], attendanceDates: {}, items: [] };
     let user = null, todayCounts = { st: 0, mt: 0 }, loginStream = null, scanInterval = null, modelsLoaded = false;
-    const today = new Date().toISOString().split('T')[0];
+    function getLocalDate() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    let today = getLocalDate();
     document.getElementById('stDate').value = today;
     document.getElementById('mtDate').value = today;
+
+    function refreshLocalDate() {
+      const currentDate = getLocalDate();
+      if (currentDate === today) return;
+      today = currentDate;
+      document.getElementById('stDate').value = today;
+      document.getElementById('mtDate').value = today;
+    }
+
+    function scheduleMidnightRefresh() {
+      const now = new Date();
+      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      setTimeout(() => {
+        refreshLocalDate();
+        scheduleMidnightRefresh();
+      }, Math.max(1000, nextMidnight.getTime() - now.getTime() + 100));
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshLocalDate();
+    });
+    scheduleMidnightRefresh();
 
     document.getElementById('meterChannels').innerHTML = BEVERAGES.map((b, idx) => `
       <div class="meter-row">
