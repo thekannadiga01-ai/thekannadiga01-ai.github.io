@@ -241,6 +241,7 @@
           <button class="tab-btn active" onclick="openTab('tOps', this)">👤 Operator Logins &amp; Face</button>
           <button class="tab-btn" onclick="openTab('tClients', this)">🏢 Clients &amp; Machines</button>
           <button class="tab-btn" onclick="openTab('tStock', this)">📦 Stock, Clients &amp; Consumables</button>
+          <button class="tab-btn" onclick="openTab('tSiteSummary', this)">📊 Site Stock Summary</button>
         </div>
 
         <!-- TAB 1: OPERATORS & FACE -->
@@ -351,6 +352,58 @@
                 <tr><th>Date</th><th>Operator</th><th>Client</th><th>Item</th><th>Rec.</th><th>Cons.</th><th>Closing</th><th>Action</th></tr>
               </thead>
               <tbody id="tblStockLogs"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 4: SITE-WISE RECEIVED / CONSUMPTION / CLOSING SUMMARY -->
+        <div id="tSiteSummary" class="mod">
+          <div class="smart-panel">
+            <h3 style="font-size:1.05rem; margin-bottom:0.7rem;">📊 Site-Wise Stock Summary (Received / Consumed / Closing)</h3>
+            <div class="form-grid">
+              <div>
+                <label>Select Client Site</label>
+                <select id="sumSiteSel" class="client-dd" onchange="renderSiteSummary()"></select>
+              </div>
+              <div>
+                <label>Filter by Date (Optional)</label>
+                <input type="date" id="sumDateSel" onchange="renderSiteSummary()" />
+              </div>
+              <div>
+                <button type="button" class="btn-sec" style="width:100%;" onclick="document.getElementById('sumDateSel').value=''; renderSiteSummary();">Show All Dates</button>
+              </div>
+            </div>
+          </div>
+
+          <h4 style="margin-top:1rem; margin-bottom:0.35rem;">Item-Wise Summary (Total Received | Total Consumed | Closing)</h4>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Consumable Item</th>
+                  <th style="color:var(--ok);">Total Received</th>
+                  <th style="color:var(--err);">Total Consumed</th>
+                  <th style="color:var(--blue);">Current Closing</th>
+                </tr>
+              </thead>
+              <tbody id="tblSiteSummary"></tbody>
+            </table>
+          </div>
+
+          <h4 style="margin-top:1.5rem; margin-bottom:0.35rem;">Selected Site Entries (Detailed Log)</h4>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Operator</th>
+                  <th>Item</th>
+                  <th>Received</th>
+                  <th>Consumed</th>
+                  <th>Closing</th>
+                </tr>
+              </thead>
+              <tbody id="tblSiteDetail"></tbody>
             </table>
           </div>
         </div>
@@ -486,6 +539,58 @@
               <td><button type="button" class="btn-del" onclick="deleteStockRow(${l.rowIndex}, '${l.item.replace(/'/g,"\\'")}', '${l.operator.replace(/'/g,"\\'")}')">🗑️ Delete</button></td>
             </tr>`).join('')
         : '<tr><td colspan="8">No consumption entries yet.</td></tr>';
+
+      renderSiteSummary();
+    }
+
+    function renderSiteSummary() {
+      const site = (document.getElementById('sumSiteSel').value || "").trim().toLowerCase();
+      const dateFilter = (document.getElementById('sumDateSel').value || "").trim();
+      const logs = serverData.stockLogs || [];
+
+      if (!site) {
+        document.getElementById('tblSiteSummary').innerHTML = '<tr><td colspan="4">Please select a Client Site above.</td></tr>';
+        document.getElementById('tblSiteDetail').innerHTML = '<tr><td colspan="6">Please select a Client Site above.</td></tr>';
+        return;
+      }
+
+      const filtered = logs.filter(l =>
+        String(l.client).trim().toLowerCase() === site &&
+        (!dateFilter || l.date === dateFilter)
+      );
+
+      const summary = {};
+      filtered.forEach(l => {
+        const key = l.item;
+        if (!summary[key]) {
+          summary[key] = { item: l.item, rec: 0, cons: 0, closing: l.closing };
+        }
+        summary[key].rec += (parseFloat(l.received) || 0);
+        summary[key].cons += (parseFloat(l.consumed) || 0);
+      });
+
+      const items = Object.values(summary);
+      document.getElementById('tblSiteSummary').innerHTML = items.length
+        ? items.map(x => `
+            <tr>
+              <td><strong>${x.item}</strong></td>
+              <td style="color:var(--ok); font-weight:800;">${+x.rec.toFixed(2)}</td>
+              <td style="color:var(--err); font-weight:800;">${+x.cons.toFixed(2)}</td>
+              <td style="color:var(--blue); font-weight:800;">${+parseFloat(x.closing).toFixed(2)}</td>
+            </tr>`).join('')
+        : '<tr><td colspan="4">No stock records found for this site.</td></tr>';
+
+      document.getElementById('tblSiteDetail').innerHTML = filtered.length
+        ? filtered.map(l => `
+            <tr>
+              <td>${l.date}</td>
+              <td>${l.operator}</td>
+              <td><strong>${l.item}</strong></td>
+              <td style="color:var(--ok); font-weight:700;">${l.received}</td>
+              <td style="color:var(--err); font-weight:700;">${l.consumed}</td>
+              <td style="color:var(--blue); font-weight:700;">${l.closing}</td>
+            </tr>`).join('')
+        : '<tr><td colspan="6">No entries for selected filter.</td></tr>';
     }
 
     function pickExistingClient() {
