@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#facc15" />
-  <title>Kannadiga Beverages | Operator Face Portal</title>
+  <meta name="description" content="Kannadiga.tech operator portal." />
+  <title>Kannadiga.tech | Operator Face Portal</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
   <style>
@@ -62,7 +63,7 @@
   <div id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <div id="sideDrawer">
     <div>
-      <strong style="color:var(--accent); display:block; margin-bottom:1rem;">KBFS Operator Menu</strong>
+      <strong style="color:var(--accent); display:block; margin-bottom:1rem;">Kannadiga.tech Operator Menu</strong>
       <button class="drawer-item" onclick="openDashHome()">🏠 Dashboard</button>
       <button class="drawer-item" onclick="syncSheet(); toggleDrawer(false);">🔄 Refresh Cloud Data</button>
     </div>
@@ -73,8 +74,8 @@
     <div id="loginView" class="login-box">
       <div class="scan-frame"><video id="loginVid" autoplay playsinline></video></div>
       <div class="operator-brand">
-        <span class="operator-brand-mark">KB</span>
-        <h1 style="font-size:1.25rem;">Kannadiga Beverages</h1>
+        <span class="operator-brand-mark">KT</span>
+        <h1 style="font-size:1.25rem;">Kannadiga.tech</h1>
       </div>
       <p style="font-size:0.85rem; color:var(--muted); margin:0.4rem 0 1rem 0;">Look at camera to open portal &amp; mark Present</p>
       <button type="button" id="btnFaceStart" class="btn" style="background:#0f172a;" onclick="startFaceLogin()">📷 Start Face Scan Login</button>
@@ -86,7 +87,7 @@
       <div class="profile-card">
         <button class="icon-l" onclick="toggleDrawer(true)">☰</button>
         <div class="avatar" id="profAvatar"></div>
-        <h2>Kannadiga Beverages</h2>
+        <h2>Kannadiga.tech</h2>
         <div id="dispName" style="font-weight:800; margin-top:0.2rem;">Hi OPERATOR</div>
         <div id="dispSite" style="font-weight:800; color:var(--accent);">Site</div>
         <div style="font-size:0.74rem; color:var(--ok); font-weight:800; margin-top:0.25rem;">✅ Attendance: Present Marked</div>
