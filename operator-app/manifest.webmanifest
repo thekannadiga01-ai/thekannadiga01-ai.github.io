@@ -1,6 +1,6 @@
 {
   "name": "Kannadiga.tech Operator",
-  "short_name": "KBFS Operator",
+  "short_name": "Kannadiga.tech",
   "description": "Kannadiga.tech operator portal",
   "start_url": "./index.html",
   "scope": "./",
