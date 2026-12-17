@@ -1,0 +1,28 @@
+{
+  "name": "kannadiga-tech-operator-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "sync": "npx cap sync",
+    "android": "npx cap open android",
+    "build:android": "npm run sync && cd android && JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ./gradlew assembleDebug"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thekannadiga01-ai/thekannadiga01-ai.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/thekannadiga01-ai/thekannadiga01-ai.github.io/issues"
+  },
+  "homepage": "https://github.com/thekannadiga01-ai/thekannadiga01-ai.github.io#readme",
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  }
+}

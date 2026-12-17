@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0f172a"/>
+  <path d="M256 74a182 182 0 1 1 0 364 182 182 0 0 1 0-364Z" fill="#2563eb"/>
+  <path d="M256 74c48 54 73 99 73 138 0 66-33 106-73 126-40-20-73-60-73-126 0-39 25-84 73-138Z" fill="#facc15"/>
+  <path d="M256 155c38 34 58 67 58 99 0 47-26 84-58 98-32-14-58-51-58-98 0-32 20-65 58-99Z" fill="#dc2626"/>
+  <text x="256" y="285" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="82" font-weight="800">KT</text>
+</svg>

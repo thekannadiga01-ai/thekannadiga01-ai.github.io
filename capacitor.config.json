@@ -1,0 +1,10 @@
+{
+  "appId": "tech.kannadiga.operator",
+  "appName": "Kannadiga.tech Operator",
+  "webDir": "operator-app",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

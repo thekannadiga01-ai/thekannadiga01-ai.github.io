@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#facc15" />
+  <meta name="description" content="Kannadiga.tech operator portal." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>Kannadiga.tech | Operator Face Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <style>
+    :root { --card-bg: rgba(255,255,255,0.96); --accent: #2563eb; --dark: #0f172a; --muted: #475569; --bdr: #e2e8f0; --ok: #059669; --err: #dc2626; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--dark); min-height: 100vh; background: #0f172a; padding-bottom: 2.5rem; overflow-x: hidden; }
+    .ka-flag-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(135deg, rgba(15,23,42,0.82), rgba(30,58,138,0.55)), url('https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1600') center / cover no-repeat; }
+    @keyframes flagSway { 0% { transform: skewY(-1.5deg) scale(1.04); } 100% { transform: skewY(1.5deg) scale(1.07); } }
+    .wrap { max-width: 450px; margin: 0 auto; padding: 1rem; position: relative; z-index: 1; }
+    #welcomeSplash { position: fixed; inset: 0; pointer-events: none; background: linear-gradient(180deg, #facc15 0%, #dc2626 100%); color: #fff; display: none; align-items: center; justify-content: center; text-align: center; z-index: 9999; font-size: 1.65rem; font-weight: 800; }
+    #drawerBackdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); display: none; z-index: 900; }
+    #sideDrawer { position: fixed; top: 0; left: -270px; width: 255px; height: 100%; background: #fff; z-index: 950; transition: left 0.25s; padding: 1.5rem 1.1rem; display: flex; flex-direction: column; justify-content: space-between; }
+    #sideDrawer.open { left: 0; }
+    .drawer-item { width: 100%; padding: 0.85rem 1rem; border-radius: 10px; border: none; background: #f8fafc; font-weight: 700; cursor: pointer; margin-bottom: 0.6rem; text-align: left; }
+    .drawer-logout { background: #fef2f2; color: var(--err); }
+    .login-box, .profile-card, .sum-card, .form-card, .page-header { background: var(--card-bg); border-radius: 20px; padding: 1.3rem; box-shadow: 0 10px 28px rgba(15,23,42,0.16); margin-bottom: 0.9rem; }
+    .login-box { margin-top: 2rem; text-align: center; border: 1px solid rgba(255,255,255,0.6); }
+    .operator-brand { display: inline-flex; align-items: center; gap: 0.65rem; margin-bottom: 0.45rem; }
+    .operator-brand-mark { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #0f172a; font-weight: 900; background: linear-gradient(135deg,#facc15 50%,#dc2626 50%); box-shadow: 0 8px 18px rgba(15,23,42,0.18); }
+    .scan-frame { width: 210px; height: 210px; border-radius: 50%; margin: 0 auto 1rem auto; background: #0f172a; border: 5px solid var(--accent); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .scan-frame video { width: 100%; height: 100%; object-fit: cover; display: none; transform: scaleX(-1); }
+    .avatar { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 0.6rem auto; overflow: hidden; border: 3px solid #cbd5e1; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-card { text-align: center; position: relative; }
+    .icon-l { position: absolute; top: 1rem; left: 1rem; width: 38px; height: 38px; border-radius: 10px; background: #e2e8f0; border: none; font-size: 1.15rem; font-weight: 800; cursor: pointer; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; }
+    .tile { background: #fff; border: 1px solid var(--bdr); border-radius: 16px; padding: 0.95rem 0.4rem; text-align: center; cursor: pointer; }
+    .t-num { font-size: 1.3rem; font-weight: 800; }
+    .t-lbl { font-size: 0.72rem; font-weight: 800; color: #334155; }
+    .sub-page { display: none; }
+    .page-header { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; }
+    .btn-back { background: #eff6ff; color: var(--accent); border: 1px solid #bfdbfe; padding: 0.5rem 0.9rem; border-radius: 10px; font-weight: 800; cursor: pointer; }
+    .field { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.25rem; font-weight: 700; }
+    input, select { width: 100%; padding: 0.72rem 0.85rem; background: #f1f5f9; border: 1px solid var(--bdr); border-radius: 10px; font-family: inherit; font-weight: 600; }
+    input[readonly] { background: #e0f2fe; color: #0369a1; border-style: dashed; }
+    .stock-header, .stock-row { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 0.5rem; align-items: center; }
+    .stock-header { font-size: 0.72rem; font-weight: 800; color: var(--accent); padding: 0.45rem; background: #eff6ff; border-radius: 8px; margin-bottom: 0.4rem; }
+    .stock-row { padding: 0.4rem 0; border-bottom: 1px solid var(--bdr); font-size: 0.84rem; font-weight: 700; }
+    .stock-row input { text-align: center; padding: 0.5rem; }
+    .meter-row { background: #f8fafc; border: 1px solid var(--bdr); border-radius: 10px; padding: 0.65rem; margin-bottom: 0.6rem; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .btn { width: 100%; background: var(--accent); color: #fff; border: none; padding: 0.9rem; border-radius: 12px; font-weight: 700; cursor: pointer; margin-top: 0.5rem; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; text-align: center; margin-top: 0.7rem; }
+    .cal-day { padding: 0.55rem 0; border-radius: 8px; font-size: 0.82rem; font-weight: 700; background: #f1f5f9; }
+    .cal-present { background: #10b981; color: #fff; }
+    .msg { margin-top: 0.8rem; padding: 0.7rem; border-radius: 10px; font-weight: 700; text-align: center; display: none; }
+    .ok { background: #ecfdf5; color: var(--ok); }
+    .err { background: #fef2f2; color: var(--err); }
+  </style>
+</head>
+<body>
+  <div class="ka-flag-bg"></div>
+  <div id="welcomeSplash"></div>
+  <div id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <div id="sideDrawer">
+    <div>
+      <strong style="color:var(--accent); display:block; margin-bottom:1rem;">Kannadiga.tech Operator Menu</strong>
+      <button class="drawer-item" onclick="openDashHome()">🏠 Dashboard</button>
+      <button class="drawer-item" onclick="syncSheet(); toggleDrawer(false);">🔄 Refresh Cloud Data</button>
+    </div>
+    <button class="drawer-item drawer-logout" onclick="doLogout()">↪ Logout</button>
+  </div>
+
+  <div class="wrap">
+    <div id="loginView" class="login-box">
+      <div class="scan-frame"><video id="loginVid" autoplay playsinline></video></div>
+      <div class="operator-brand">
+        <span class="operator-brand-mark">KT</span>
+        <h1 style="font-size:1.25rem;">Kannadiga.tech</h1>
+      </div>
+      <p style="font-size:0.85rem; color:var(--muted); margin:0.4rem 0 1rem 0;">Look at camera to open portal &amp; mark Present</p>
+      <button type="button" id="btnFaceStart" class="btn" style="background:#0f172a;" onclick="startFaceLogin()">📷 Start Face Scan Login</button>
+      <div id="scanStatus" style="font-size:0.84rem; font-weight:700; color:var(--accent); margin-top:0.8rem;"></div>
+      <div id="loginErr" class="msg err"></div>
+    </div>
+
+    <div id="dashHomeView" style="display:none;">
+      <div class="profile-card">
+        <button class="icon-l" onclick="toggleDrawer(true)">☰</button>
+        <div class="avatar" id="profAvatar"></div>
+        <h2>Kannadiga.tech</h2>
+        <div id="dispName" style="font-weight:800; margin-top:0.2rem;">Hi OPERATOR</div>
+        <div id="dispSite" style="font-weight:800; color:var(--accent);">Site</div>
+        <div style="font-size:0.74rem; color:var(--ok); font-weight:800; margin-top:0.25rem;">✅ Attendance: Present Marked</div>
+      </div>
+      <div class="sum-card">
+        <h3 style="text-align:center; margin-bottom:0.9rem;">Select Operation</h3>
+        <div class="grid-3">
+          <div class="tile" onclick="openPage('pageStock')"><div class="t-num" id="cSt">0</div><div>📦</div><div class="t-lbl">Daily<br>Consumption</div></div>
+          <div class="tile" onclick="openPage('pageMeter')"><div class="t-num" id="cMt">0</div><div>📟</div><div class="t-lbl">Meter<br>Reading</div></div>
+          <div class="tile" onclick="openPage('pageCal')"><div class="t-num" id="cMonth" style="color:var(--ok);">0</div><div>📅</div><div class="t-lbl">Present<br>Calendar</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pageStock" class="sub-page">
+      <div class="page-header"><button class="btn-back" onclick="openDashHome()">← Back</button><strong>📦 Daily Consumption</strong></div>
+      <div class="form-card">
+        <form onsubmit="submitStock(event)">
+          <div class="row-2">
+            <div class="field"><label>Date</label><input type="date" id="stDate" readonly /></div>
+            <div class="field"><label>Client</label><input type="text" id="stClient" readonly /></div>
+          </div>
+          <div class="stock-header"><div>Item Name</div><div style="text-align:center;">Consumed</div><div style="text-align:center;">Closing</div></div>
+          <div id="stockRows"></div>
+          <button type="submit" id="btnSt" class="btn">Submit Daily Consumption</button>
+          <div id="msgSt" class="msg"></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="pageMeter" class="sub-page">
+      <div class="page-header"><button class="btn-back" onclick="openDashHome()">← Back</button><strong>📟 Meter Reading</strong></div>
+      <div class="form-card">
+        <form onsubmit="submitMeter(event)">
+          <div class="row-2">
+            <div class="field"><label>Date</label><input type="date" id="mtDate" readonly /></div>
+            <div class="field"><label>Client</label><input type="text" id="mtClient" readonly /></div>
+          </div>
+          <div class="field"><label>Select Machine</label><select id="mtId" onchange="autoFillMeter8()" required></select></div>
+          <div id="meterChannels"></div>
+          <button type="submit" id="btnMt" class="btn">Submit All 8 Readings</button>
+          <div id="msgMt" class="msg"></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="pageCal" class="sub-page">
+      <div class="page-header"><button class="btn-back" onclick="openDashHome()">← Back</button><strong id="calMonthTitle">📅 Attendance</strong></div>
+      <div class="form-card"><div class="cal-grid" id="calGrid"></div></div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbziI6vXBXlUnjYBtiPme9_nCBHVWRhmokMhlIO-XUWlz-zIQeBUmPCbIZZGo-WAuqQ-/exec";
+    const MODEL_URL = "https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights";
+    const BEVERAGES = ["1. Light Coffee / Latte", "2. Strong Coffee / Cappuccino", "3. Black Coffee / Espresso", "4. Light Tea", "5. Strong Tea", "6. Black Tea", "7. Milk", "8. Hot Water"];
+
+    let serverData = { clientStock: {}, meter: {}, operators: [], clientMachines: [], attendanceDates: {}, items: [] };
+    let user = null, todayCounts = { st: 0, mt: 0 }, loginStream = null, scanInterval = null, modelsLoaded = false;
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('stDate').value = today;
+    document.getElementById('mtDate').value = today;
+
+    document.getElementById('meterChannels').innerHTML = BEVERAGES.map((b, idx) => `
+      <div class="meter-row">
+        <div style="font-size:0.84rem; font-weight:800; margin-bottom:0.3rem;">${b}</div>
+        <div class="row-2">
+          <div><label>Opening</label><input type="number" id="mOpen_${idx}" value="0" readonly /></div>
+          <div><label>Closing</label><input type="number" id="mClose_${idx}" required /></div>
+        </div>
+      </div>`).join('');
+
+    const saved = localStorage.getItem('kbfs_op_user');
+    if (saved) { user = JSON.parse(saved); enterDash(user, false); syncSheet(); }
+
+    function toggleDrawer(open) {
+      document.getElementById('sideDrawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').style.display = open ? 'block' : 'none';
+    }
+    function openDashHome() {
+      toggleDrawer(false);
+      document.querySelectorAll('.sub-page').forEach(p => p.style.display = 'none');
+      document.getElementById('dashHomeView').style.display = 'block';
+    }
+    function openPage(id) {
+      document.getElementById('dashHomeView').style.display = 'none';
+      document.querySelectorAll('.sub-page').forEach(p => p.style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+      if (id === 'pageStock') syncSheet();
+    }
+
+    async function loadFaceModels() {
+      if (modelsLoaded || typeof faceapi === 'undefined') return;
+      await Promise.all([
+        faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+        faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+        faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+      ]);
+      modelsLoaded = true;
+    }
+
+    async function startFaceLogin() {
+      const btn = document.getElementById('btnFaceStart'), status = document.getElementById('scanStatus'), err = document.getElementById('loginErr');
+      btn.disabled = true; err.style.display = 'none'; status.textContent = "Loading AI & Operators...";
+      try {
+        await loadFaceModels();
+        serverData = await (await fetch(SCRIPT_URL + "?t=" + Date.now())).json();
+        const regOps = (serverData.operators || []).filter(o => o.faceData && o.faceData.startsWith('data:image'));
+        const opt = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.4 });
+        const labeled = [];
+        for (const op of regOps) {
+          const img = new Image(); img.src = op.faceData;
+          await new Promise(r => { img.onload = r; img.onerror = r; });
+          const det = await faceapi.detectSingleFace(img, opt).withFaceLandmarks().withFaceDescriptor();
+          if (det) labeled.push({ op, descriptor: det.descriptor });
+        }
+        loginStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+        const vid = document.getElementById('loginVid'); vid.srcObject = loginStream; vid.style.display = 'block';
+        btn.style.display = 'none'; status.textContent = "👀 Scanning face...";
+        let busy = false;
+        scanInterval = setInterval(async () => {
+          if (busy || vid.readyState < 2) return; busy = true;
+          const liveDet = await faceapi.detectSingleFace(vid, opt).withFaceLandmarks().withFaceDescriptor();
+          if (liveDet) {
+            let best = null, minD = 0.52;
+            for (const x of labeled) {
+              const d = faceapi.euclideanDistance(x.descriptor, liveDet.descriptor);
+              if (d < minD) { minD = d; best = x.op; }
+            }
+            if (best) {
+              clearInterval(scanInterval); loginStream.getTracks().forEach(t => t.stop());
+              user = best; localStorage.setItem('kbfs_op_user', JSON.stringify(best));
+              fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ type: "Attendance", date: today, operator: best.name, site: best.site, status: "Present", faceVerified: "Auto Face Login" }) });
+              enterDash(best, true);
+            }
+          }
+          busy = false;
+        }, 1100);
+      } catch (e) { err.textContent = "Camera or network error."; err.style.display = 'block'; btn.disabled = false; }
+    }
+
+    function enterDash(u, splash) {
+      if (splash) {
+        const sp = document.getElementById('welcomeSplash');
+        sp.innerHTML = `Welcome ${u.name}<br>Attendance: PRESENT ✅`;
+        sp.style.display = 'flex';
+        setTimeout(() => sp.style.display = 'none', 2500);
+      }
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('dashHomeView').style.display = 'block';
+      document.getElementById('dispName').textContent = "Hi " + u.name;
+      document.getElementById('dispSite').textContent = u.site || "";
+      document.getElementById('stClient').value = u.site || "";
+      document.getElementById('mtClient').value = u.site || "";
+      if (u.faceData) document.getElementById('profAvatar').innerHTML = `<img src="${u.faceData}"/>`;
+      refreshClientData();
+    }
+
+    function doLogout() { localStorage.removeItem('kbfs_op_user'); location.reload(); }
+
+    async function syncSheet() {
+      try {
+        serverData = await (await fetch(SCRIPT_URL + "?t=" + Date.now())).json();
+        refreshClientData();
+      } catch (e) {}
+    }
+
+    function refreshClientData() {
+      if (!user) return;
+      const site = user.site || "";
+      const itemsList = (serverData.items && serverData.items.length) ? serverData.items : [];
+      document.getElementById('stockRows').innerHTML = itemsList.length
+        ? itemsList.map(it => `<div class="stock-row" data-item="${it}"><span>${it}</span><input type="number" step="0.1" min="0" class="inp-cons" oninput="recalcClosing()" placeholder="0" /><input type="number" step="0.1" class="inp-close" readonly /></div>`).join('')
+        : '<p style="text-align:center; padding:1rem; color:var(--muted);">No consumables added in Admin Portal yet.</p>';
+      recalcClosing();
+
+      const cms = (serverData.clientMachines || []).filter(x => String(x.client).trim().toLowerCase() === String(site).trim().toLowerCase() && String(x.machine).trim() !== "");
+      document.getElementById('mtId').innerHTML = '<option value="">-- Select Machine --</option>' + cms.map(x => `<option value="${x.machine}">${x.machine}</option>`).join('');
+      autoFillMeter8();
+      renderCalendar();
+    }
+
+    function recalcClosing() {
+      const site = user.site || "";
+      document.querySelectorAll('#stockRows .stock-row').forEach(r => {
+        const it = r.getAttribute('data-item');
+        const avail = (serverData.clientStock && serverData.clientStock[site + "|" + it] !== undefined) ? parseFloat(serverData.clientStock[site + "|" + it]) : 0;
+        const cons = parseFloat(r.querySelector('.inp-cons').value) || 0;
+        r.querySelector('.inp-close').value = +(avail - cons).toFixed(2);
+      });
+    }
+
+    function autoFillMeter8() {
+      const key = (user.site || "") + "|" + document.getElementById('mtId').value.trim().toUpperCase();
+      const arr = (serverData.meter && serverData.meter[key]) ? serverData.meter[key] : [0,0,0,0,0,0,0,0];
+      for (let i = 0; i < 8; i++) document.getElementById(`mOpen_${i}`).value = arr[i] || 0;
+    }
+
+    function renderCalendar() {
+      const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+      const pList = (user && serverData.attendanceDates && serverData.attendanceDates[user.name.toUpperCase()]) ? serverData.attendanceDates[user.name.toUpperCase()] : [];
+      document.getElementById('cMonth').textContent = pList.length;
+      const daysInM = new Date(y, m + 1, 0).getDate();
+      let html = '';
+      for (let d = 1; d <= daysInM; d++) {
+        const iso = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        html += `<div class="cal-day ${pList.includes(iso) ? 'cal-present' : ''}">${d}</div>`;
+      }
+      document.getElementById('calGrid').innerHTML = html;
+    }
+
+    function showMsg(id, txt, ok) {
+      const el = document.getElementById(id); el.textContent = txt; el.className = 'msg ' + (ok ? 'ok' : 'err');
+      el.style.display = 'block'; setTimeout(() => el.style.display = 'none', 4000);
+    }
+
+    function submitStock(e) {
+      e.preventDefault();
+      const items = [];
+      document.querySelectorAll('#stockRows .stock-row').forEach(r => {
+        const c = parseFloat(r.querySelector('.inp-cons').value) || 0;
+        if (c > 0) items.push({ name: r.getAttribute('data-item'), received: 0, consumed: c, closing: parseFloat(r.querySelector('.inp-close').value) || 0, status: "ACTIVE" });
+      });
+      if (!items.length) { showMsg('msgSt', "Enter consumption qty", false); return; }
+      fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ type: "StockBulk", date: today, operator: user.name, client: user.site, items }) });
+      todayCounts.st += items.length; document.getElementById('cSt').textContent = todayCounts.st;
+      showMsg('msgSt', "✓ Submitted!", true);
+      setTimeout(syncSheet, 1000);
+    }
+
+    function submitMeter(e) {
+      e.preventDefault();
+      const closings = []; for (let i = 0; i < 8; i++) closings.push(parseFloat(document.getElementById(`mClose_${i}`).value) || 0);
+      fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ type: "Meter8", date: today, operator: user.name, client: user.site, machineId: document.getElementById('mtId').value, closings }) });
+      todayCounts.mt++; document.getElementById('cMt').textContent = todayCounts.mt;
+      showMsg('msgMt', "✓ Readings Saved!", true);
+      setTimeout(syncSheet, 1000);
+    }
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+    }
+  </script>
+</body>
+</html>
