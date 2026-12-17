@@ -15,6 +15,7 @@
     * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
     body { font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.65; overflow-x: hidden; }
 
+    /* KARNATAKA 3-SECOND WELCOME SPLASH */
     #karnatakaSplash {
       position: fixed; inset: 0; pointer-events: none;
       background: linear-gradient(180deg, #facc15 0%, #eab308 46%, #dc2626 54%, #991b1b 100%);
@@ -24,24 +25,54 @@
     }
     @keyframes splashFadeOut { 0% { opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
     #kannadaFloatLayer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-    .kn-float { position: absolute; bottom: -60px; font-family: 'Noto Sans Kannada', sans-serif; font-weight: 900; color: rgba(255,255,255,0.34); animation: floatUpKannada 3s linear forwards; }
+    .kn-float {
+      position: absolute; bottom: -60px; font-family: 'Noto Sans Kannada', sans-serif;
+      font-weight: 900; color: rgba(255,255,255,0.34);
+      text-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      animation: floatUpKannada 3s linear forwards; user-select: none;
+    }
     @keyframes floatUpKannada { 0% { transform: translateY(0) scale(0.7); opacity: 0; } 20%, 85% { opacity: 0.9; } 100% { transform: translateY(-110vh) scale(1.25); opacity: 0; } }
+    .ka-emblem-wrap {
+      position: relative; z-index: 3; width: 110px; height: 110px; border-radius: 50%;
+      background: rgba(15,23,42,0.22); backdrop-filter: blur(8px);
+      border: 3px solid #fef08a; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem; box-shadow: 0 0 35px rgba(250,204,21,0.65);
+      animation: emblemSpinPulse 3s ease-in-out forwards;
+    }
+    @keyframes emblemSpinPulse { 0% { transform: scale(0.3) rotate(-25deg); opacity: 0; } 35%, 75% { transform: scale(1) rotate(0); opacity: 1; } 100% { transform: scale(0.6); opacity: 0; } }
     .ka-welcome-title { font-size: clamp(1.9rem, 5vw, 3.4rem); font-weight: 900; color: #fff; text-shadow: 0 4px 18px rgba(127,29,29,0.75); }
-    .ka-world-sub { display: inline-block; font-size: clamp(1.25rem, 3.5vw, 2.2rem); font-weight: 900; padding: 0.35rem 1.4rem; border-radius: 40px; background: linear-gradient(90deg, #dc2626, #facc15); color: #0f172a; border: 2px solid #fff; margin-top: 0.35rem; }
+    .ka-world-sub {
+      display: inline-block; font-size: clamp(1.25rem, 3.5vw, 2.2rem); font-weight: 900;
+      padding: 0.35rem 1.4rem; border-radius: 40px;
+      background: linear-gradient(90deg, #dc2626, #facc15);
+      color: #0f172a; border: 2px solid #fff; margin-top: 0.35rem;
+    }
+    .ka-tagline { margin-top: 0.75rem; font-family: 'Noto Sans Kannada', sans-serif; font-size: 1.15rem; font-weight: 800; color: #fef08a; }
 
+    /* SPLIT-SCREEN LOGIN */
     #siteGate { min-height: 100vh; display: grid; grid-template-columns: 1.15fr 0.85fr; background: var(--white); }
-    .gate-left { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #2563eb 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 3rem 3.5rem; color: #fff; }
+    .gate-left {
+      position: relative; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #2563eb 100%);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 3rem 3.5rem; color: #fff; overflow: hidden;
+    }
+    .orb { position: absolute; border-radius: 50%; filter: blur(55px); opacity: 0.5; animation: floatOrb 9s ease-in-out infinite alternate; pointer-events: none; }
+    .orb-1 { width: 320px; height: 320px; background: #38bdf8; top: -60px; left: -60px; }
+    .orb-2 { width: 280px; height: 280px; background: #818cf8; bottom: -50px; right: -40px; animation-delay: 2.5s; }
+    @keyframes floatOrb { 0% { transform: translate(0,0); } 100% { transform: translate(25px,-25px); } }
     .gate-right { display: flex; align-items: center; justify-content: center; padding: 2.5rem 8%; background: var(--white); }
     .gate-card { width: 100%; max-width: 390px; }
-    .logo-mark { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--blue), var(--indigo)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 1.2rem; }
+    .logo-mark { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--blue), var(--indigo)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; margin-bottom: 1.2rem; }
     .input-group { margin-bottom: 1.15rem; }
     .input-group label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.35rem; }
     .input-wrap { position: relative; display: flex; align-items: center; }
     .input-wrap input { width: 100%; padding: 0.85rem 2.8rem 0.85rem 1rem; background: var(--inp); border: 1.5px solid transparent; border-radius: 12px; font-family: inherit; font-size: 0.95rem; font-weight: 600; }
-    .eye-btn { position: absolute; right: 0.85rem; background: none; border: none; cursor: pointer; }
+    .input-wrap input:focus { outline: none; background: #fff; border-color: var(--blue); }
+    .eye-btn { position: absolute; right: 0.85rem; background: none; border: none; cursor: pointer; font-size: 1rem; }
     .login-submit { width: 100%; padding: 0.92rem; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--blue), var(--indigo)); color: #fff; font-size: 0.98rem; font-weight: 700; cursor: pointer; }
     @media (max-width: 880px) { #siteGate { grid-template-columns: 1fr; } .gate-left { padding: 2rem 1.5rem; } }
 
+    /* MAIN PORTAL */
     #protectedApp { display: none; }
     header { display: flex; justify-content: space-between; align-items: center; padding: 0.95rem 6%; background: #fff; border-bottom: 1px solid var(--bdr); position: sticky; top: 0; z-index: 99; }
     .brand { display: flex; align-items: center; gap: 0.65rem; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
@@ -53,13 +84,27 @@
     .btn:disabled { opacity: 0.6; }
     .btn-out { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.55rem 1rem; border-radius: 9px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .btn-red { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.55rem 0.95rem; border-radius: 9px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
-    .btn-edit { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.35rem 0.7rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
-    .btn-del { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.45rem 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .btn-edit { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.35rem 0.7rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; margin-right: 0.25rem; }
+    .btn-del { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
     .btn-sec { background: #fff; color: var(--dark); border: 1px solid var(--bdr); padding: 0.55rem 1.1rem; border-radius: 9px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
 
+    /* STYLISH HOME */
+    .stylish-hero { position: relative; background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1e3a8a 100%); color: #fff; padding: 4.5rem 6%; }
+    .stylish-hero::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #facc15 50%, #dc2626 50%); }
+    .hero-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+    .hero-left h1 { font-size: clamp(2rem, 3.8vw, 3.1rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+    .hero-left h1 span { background: linear-gradient(90deg, #fde047, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-main-img { width: 100%; height: 340px; object-fit: cover; border-radius: 20px; border: 3px solid rgba(255,255,255,0.2); }
+    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } .hero-main-img { height: 240px; } }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .srv-card { background: #fff; border: 1px solid var(--bdr); border-radius: 16px; overflow: hidden; box-shadow: 0 8px 20px rgba(15,23,42,0.05); }
+    .srv-card img { width: 100%; height: 185px; object-fit: cover; }
+    .srv-body { padding: 1.4rem; }
+
+    /* ADMIN DASHBOARD */
     section, #adminPortalView { padding: 3rem 6%; max-width: 1180px; margin: 0 auto; }
     #adminPortalView { display: none; }
-    .stylish-hero { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 4rem 6%; text-align: center; }
     .box { background: #fff; border: 1px solid var(--bdr); border-radius: 16px; padding: 1.8rem; box-shadow: 0 6px 20px rgba(15,23,42,0.05); }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.9rem; align-items: end; }
     .form-grid label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; font-weight: 700; }
@@ -77,7 +122,7 @@
     .ok { background: #ecfdf5; color: var(--ok); border: 1px solid #a7f3d0; }
     .err { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; }
 
-    .tbl-wrap { overflow-x: auto; border: 1px solid var(--bdr); border-radius: 8px; margin-top: 1.1rem; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--bdr); border-radius: 8px; margin-top: 0.8rem; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { text-align: left; padding: 0.72rem; border-bottom: 1px solid var(--bdr); }
     th { background: #eff6ff; color: var(--blue); }
@@ -89,20 +134,31 @@
 </head>
 <body>
 
+  <!-- KARNATAKA 3-SECOND WELCOME SPLASH -->
   <div id="karnatakaSplash">
     <div id="kannadaFloatLayer"></div>
+    <div class="ka-emblem-wrap">
+      <svg width="64" height="64" viewBox="0 0 100 100" fill="none">
+        <path d="M46 10 L62 18 L68 35 L76 48 L66 68 L58 88 L44 92 L34 78 L28 58 L36 38 L38 22 Z" fill="#facc15" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="51" cy="52" r="9" fill="#dc2626"/>
+      </svg>
+    </div>
     <div class="ka-welcome-title">Welcome Bharath K R</div>
     <div class="ka-world-sub">Kannadiga World</div>
+    <div class="ka-tagline">ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ • ಜೈ ಕರ್ನಾಟಕ</div>
   </div>
 
+  <!-- 1. SPLIT-SCREEN LOGIN -->
   <div id="siteGate">
     <div class="gate-left">
-      <div style="font-weight:800;">KBFS CLOUD OPERATIONS • BENGALURU</div>
-      <div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div style="font-weight:800; position:relative; z-index:2;">KBFS CLOUD OPERATIONS • BENGALURU</div>
+      <div style="position:relative; z-index:2;">
         <h1 style="font-size:2.4rem; font-weight:800; margin-bottom:0.6rem;">Kannadiga Beverages &amp; Facility Services</h1>
-        <p>Smart corporate beverage operations, real-time stock tracking, 8-channel vending telemetry, and AI biometric attendance.</p>
+        <p style="opacity:0.88;">Smart corporate beverage operations, real-time stock tracking, 8-channel vending telemetry, and AI biometric attendance.</p>
       </div>
-      <div style="font-size:0.82rem; opacity:0.8;">© 2026 Kannadiga Beverages &amp; Facility Services</div>
+      <div style="font-size:0.82rem; opacity:0.8; position:relative; z-index:2;">© 2026 Kannadiga Beverages &amp; Facility Services</div>
     </div>
     <div class="gate-right">
       <div class="gate-card">
@@ -125,6 +181,7 @@
     </div>
   </div>
 
+  <!-- 2. PROTECTED APP -->
   <div id="protectedApp">
     <header>
       <div class="brand" onclick="showHome()">
@@ -138,13 +195,38 @@
       </nav>
     </header>
 
+    <!-- HOME VIEW -->
     <div id="homeView">
       <div class="stylish-hero">
-        <h1 style="font-size:2.5rem; margin-bottom:0.8rem;">Refreshing Workplaces with Kannadiga Excellence</h1>
-        <p style="max-width:650px; margin:0 auto; color:#cbd5e1;">Automated tea &amp; coffee vending operations, fresh consumables supply chain, and AI-verified facility operators across Bengaluru.</p>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <h1>Refreshing Workplaces with <span>Kannadiga Excellence</span></h1>
+            <p style="color:#cbd5e1;">Automated tea &amp; coffee vending operations, fresh consumables supply chain, and AI-verified facility operators across Bengaluru.</p>
+          </div>
+          <img class="hero-main-img" src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Coffee Vending" />
+        </div>
       </div>
+
+      <section>
+        <h2 style="text-align:center; font-size:1.8rem; font-weight:800;">Our Core Corporate Services</h2>
+        <div class="grid-3">
+          <div class="srv-card">
+            <img src="https://images.pexels.com/photos/4348401/pexels-photo-4348401.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Vending" />
+            <div class="srv-body"><h3>Vending &amp; Beverage Operations</h3><p>Commercial machine installation, calibration, and preventive maintenance.</p></div>
+          </div>
+          <div class="srv-card">
+            <img src="https://images.pexels.com/photos/894695/pexels-photo-894695.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Supply" />
+            <div class="srv-body"><h3>Consumables &amp; Dairy Supply</h3><p>Daily delivery of fresh milk, coffee beans, tea powder, sugar, and cups.</p></div>
+          </div>
+          <div class="srv-card">
+            <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Workforce" />
+            <div class="srv-body"><h3>Facility &amp; Operator Support</h3><p>AI-attendance verified machine operators ensuring pantry hospitality.</p></div>
+          </div>
+        </div>
+      </section>
     </div>
 
+    <!-- ADMIN PORTAL VIEW -->
     <div id="adminPortalView">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; margin-bottom:1.2rem;">
         <div>
@@ -161,7 +243,7 @@
           <button class="tab-btn" onclick="openTab('tStock', this)">📦 Stock, Clients &amp; Consumables</button>
         </div>
 
-        <!-- 1. OPERATORS -->
+        <!-- TAB 1: OPERATORS & FACE -->
         <div id="tOps" class="mod active">
           <form onsubmit="createOperator(event)">
             <div class="form-grid">
@@ -191,7 +273,7 @@
           </div>
         </div>
 
-        <!-- 2. CLIENTS & MACHINES -->
+        <!-- TAB 2: CLIENTS & MACHINES -->
         <div id="tClients" class="mod">
           <div class="excel-box">
             <h3 style="font-size:1rem; color:#065f46; margin-bottom:0.4rem;">📊 Excel CSV / Google Sheet Sync</h3>
@@ -219,7 +301,7 @@
           </div>
         </div>
 
-        <!-- 3. STOCK, CLIENTS & CONSUMABLES -->
+        <!-- TAB 3: STOCK, CLIENTS, CONSUMABLES & OPERATOR LOG DELETE -->
         <div id="tStock" class="mod">
           <div class="smart-panel">
             <h3 style="font-size:1rem; margin-bottom:0.8rem;">➕ / 🗑️ Manage Client Names &amp; Consumable Items</h3>
@@ -254,16 +336,27 @@
           </form>
           <div id="msgAdmSt" class="msg"></div>
 
-          <h4 style="margin-top:1.5rem; margin-bottom:0.4rem;">Live Client Closing Stock Registry</h4>
+          <h4 style="margin-top:1.6rem; margin-bottom:0.3rem;">Live Client Closing Stock Registry</h4>
           <div class="tbl-wrap">
             <table>
               <thead><tr><th>Client Site</th><th>Consumable Item</th><th>Current Closing Stock</th><th>Action</th></tr></thead>
               <tbody id="tblLiveStock"></tbody>
             </table>
           </div>
+
+          <h4 style="margin-top:1.8rem; margin-bottom:0.3rem; color:var(--err);">🗑️ Operator Consumption Log (Delete Wrong Entry &amp; Auto-Recalculate)</h4>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Operator</th><th>Client</th><th>Item</th><th>Rec.</th><th>Cons.</th><th>Closing</th><th>Action</th></tr>
+              </thead>
+              <tbody id="tblStockLogs"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
+
     <footer>© 2026 <strong>KANNADIGA BEVERAGES &amp; FACILITY SERVICES</strong></footer>
   </div>
 
@@ -272,7 +365,7 @@
     const ADMIN_PASS = "Kannadiga@098";
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbziI6vXBXlUnjYBtiPme9_nCBHVWRhmokMhlIO-XUWlz-zIQeBUmPCbIZZGo-WAuqQ-/exec";
 
-    let serverData = { operators: [], clientMachines: [], clientStock: {}, items: [] };
+    let serverData = { operators: [], clientMachines: [], clientStock: {}, stockLogs: [], items: [] };
     let capturedFaceBase64 = "";
     let adminStream = null;
 
@@ -288,7 +381,7 @@
       const layer = document.getElementById('kannadaFloatLayer');
       layer.innerHTML = '';
       const words = ["ಕನ್ನಡ", "ಕರ್ನಾಟಕ", "ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ", "ಜೈ ಕರ್ನಾಟಕ", "ಬೆಂಗಳೂರು"];
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 24; i++) {
         const span = document.createElement('span');
         span.className = 'kn-float';
         span.textContent = words[i % words.length];
@@ -375,9 +468,24 @@
         ? keys.map(k => {
             const [cl, it] = k.split('|');
             const val = stockObj[k];
-            return `<tr><td><strong>${cl}</strong></td><td>${it}</td><td><strong style="color:var(--blue);">${val}</strong></td><td><button type="button" class="btn-edit" onclick="editClientStock('${cl.replace(/'/g,"\\'")}', '${it.replace(/'/g,"\\'")}', ${val})">✏️ Edit</button> <button type="button" class="btn-del" onclick="deleteClientStock('${cl.replace(/'/g,"\\'")}', '${it.replace(/'/g,"\\'")}')">🗑️ Delete</button></td></tr>`;
+            return `<tr><td><strong>${cl}</strong></td><td>${it}</td><td><strong style="color:var(--blue);">${val}</strong></td><td><button type="button" class="btn-edit" onclick="editClientStock('${cl.replace(/'/g,"\\'")}', '${it.replace(/'/g,"\\'")}', ${val})">✏️ Edit</button><button type="button" class="btn-del" onclick="deleteClientStock('${cl.replace(/'/g,"\\'")}', '${it.replace(/'/g,"\\'")}')">🗑️ Delete</button></td></tr>`;
           }).join('')
         : '<tr><td colspan="4">No client stock added yet.</td></tr>';
+
+      const logs = serverData.stockLogs || [];
+      document.getElementById('tblStockLogs').innerHTML = logs.length
+        ? logs.map(l => `
+            <tr>
+              <td>${l.date}</td>
+              <td>${l.operator}</td>
+              <td><strong>${l.client}</strong></td>
+              <td>${l.item}</td>
+              <td>${l.received}</td>
+              <td style="color:var(--err); font-weight:700;">${l.consumed}</td>
+              <td style="color:var(--blue); font-weight:700;">${l.closing}</td>
+              <td><button type="button" class="btn-del" onclick="deleteStockRow(${l.rowIndex}, '${l.item.replace(/'/g,"\\'")}', '${l.operator.replace(/'/g,"\\'")}')">🗑️ Delete</button></td>
+            </tr>`).join('')
+        : '<tr><td colspan="8">No consumption entries yet.</td></tr>';
     }
 
     function pickExistingClient() {
@@ -473,6 +581,11 @@
       if (!confirm(`Delete stock entry for "${it}" at "${cl}"?`)) return;
       const today = new Date().toISOString().split('T')[0];
       postSheet({ type: "DeleteStockRecord", date: today, client: cl, item: it }, null, 'msgAdmSt', () => setTimeout(syncSheet, 900));
+    }
+
+    function deleteStockRow(rowIndex, item, op) {
+      if (!confirm(`Delete "${item}" entry by "${op}"? Closing stock will automatically recalculate in Google Sheet.`)) return;
+      postSheet({ type: "DeleteStockRow", rowIndex: rowIndex }, null, 'msgAdmSt', () => setTimeout(syncSheet, 1000));
     }
 
     async function startAdminCam() {
