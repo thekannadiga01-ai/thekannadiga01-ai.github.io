@@ -15,7 +15,6 @@
     * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
     body { font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.65; overflow-x: hidden; }
 
-    /* KARNATAKA 3-SECOND WELCOME SPLASH */
     #karnatakaSplash {
       position: fixed; inset: 0; pointer-events: none;
       background: linear-gradient(180deg, #facc15 0%, #eab308 46%, #dc2626 54%, #991b1b 100%);
@@ -25,119 +24,28 @@
     }
     @keyframes splashFadeOut { 0% { opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
     #kannadaFloatLayer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-    .kn-float {
-      position: absolute; bottom: -60px; font-family: 'Noto Sans Kannada', sans-serif;
-      font-weight: 900; color: rgba(255, 255, 255, 0.34);
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      animation: floatUpKannada 3s linear forwards; user-select: none;
-    }
-    @keyframes floatUpKannada {
-      0% { transform: translateY(0) rotate(-8deg) scale(0.7); opacity: 0; }
-      20% { opacity: 0.9; } 85% { opacity: 0.85; }
-      100% { transform: translateY(-110vh) rotate(12deg) scale(1.25); opacity: 0; }
-    }
-    .ka-emblem-wrap {
-      position: relative; z-index: 3; width: 110px; height: 110px; border-radius: 50%;
-      background: rgba(15, 23, 42, 0.22); backdrop-filter: blur(8px);
-      border: 3px solid #fef08a; display: flex; align-items: center; justify-content: center;
-      margin-bottom: 1rem; box-shadow: 0 0 35px rgba(250, 204, 21, 0.65);
-      animation: emblemSpinPulse 3s ease-in-out forwards;
-    }
-    @keyframes emblemSpinPulse {
-      0% { transform: scale(0.3) rotate(-25deg); opacity: 0; }
-      35% { transform: scale(1.15) rotate(0deg); opacity: 1; }
-      75% { transform: scale(1.0) rotate(0deg); opacity: 1; }
-      100% { transform: scale(0.6) rotate(15deg); opacity: 0; }
-    }
-    .ka-zoom-box { position: relative; z-index: 3; animation: bharathZoomInOut 3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes bharathZoomInOut {
-      0% { transform: scale(0.35); opacity: 0; letter-spacing: -2px; }
-      35% { transform: scale(1.18); opacity: 1; letter-spacing: 1.5px; }
-      68% { transform: scale(1.0); opacity: 1; letter-spacing: 0.5px; }
-      100% { transform: scale(0.45); opacity: 0; }
-    }
-    .ka-welcome-title { font-size: clamp(1.9rem, 5vw, 3.4rem); font-weight: 900; color: #ffffff; text-shadow: 0 4px 18px rgba(127, 29, 29, 0.75); margin-bottom: 0.4rem; }
-    .ka-world-sub {
-      display: inline-block; font-size: clamp(1.25rem, 3.5vw, 2.2rem); font-weight: 900;
-      padding: 0.35rem 1.4rem; border-radius: 40px;
-      background: linear-gradient(90deg, #dc2626 0%, #facc15 100%);
-      color: #0f172a; border: 2px solid #ffffff; margin-top: 0.35rem;
-    }
-    .ka-tagline { margin-top: 0.75rem; font-family: 'Noto Sans Kannada', sans-serif; font-size: 1.15rem; font-weight: 800; color: #fef08a; }
+    .kn-float { position: absolute; bottom: -60px; font-family: 'Noto Sans Kannada', sans-serif; font-weight: 900; color: rgba(255,255,255,0.34); animation: floatUpKannada 3s linear forwards; }
+    @keyframes floatUpKannada { 0% { transform: translateY(0) scale(0.7); opacity: 0; } 20%, 85% { opacity: 0.9; } 100% { transform: translateY(-110vh) scale(1.25); opacity: 0; } }
+    .ka-welcome-title { font-size: clamp(1.9rem, 5vw, 3.4rem); font-weight: 900; color: #fff; text-shadow: 0 4px 18px rgba(127,29,29,0.75); }
+    .ka-world-sub { display: inline-block; font-size: clamp(1.25rem, 3.5vw, 2.2rem); font-weight: 900; padding: 0.35rem 1.4rem; border-radius: 40px; background: linear-gradient(90deg, #dc2626, #facc15); color: #0f172a; border: 2px solid #fff; margin-top: 0.35rem; }
 
-    /* SPLIT-SCREEN LOGIN */
-    #siteGate { min-height: 100vh; display: grid; grid-template-columns: 1.15fr 0.85fr; background: var(--white); overflow: hidden; }
-    .gate-left {
-      position: relative; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #2563eb 100%);
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 3rem 3.5rem; color: #fff; overflow: hidden;
-    }
-    .orb { position: absolute; border-radius: 50%; filter: blur(55px); opacity: 0.55; animation: floatOrb 9s ease-in-out infinite alternate; pointer-events: none; }
-    .orb-1 { width: 340px; height: 340px; background: #38bdf8; top: -60px; left: -60px; }
-    .orb-2 { width: 300px; height: 300px; background: #818cf8; bottom: -50px; right: -40px; animation-delay: 2.5s; }
-    .orb-3 { width: 220px; height: 220px; background: #34d399; top: 45%; left: 50%; animation-delay: 4s; }
-    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(25px, -30px) scale(1.08); } 100% { transform: translate(-20px, 20px) scale(0.95); } }
-    .brand-pill {
-      position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 0.6rem;
-      background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.2); padding: 0.5rem 1rem;
-      border-radius: 30px; font-size: 0.78rem; font-weight: 700; width: fit-content;
-    }
-    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; animation: pulse 1.8s infinite; }
-    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.5; } }
-    .showcase-center { position: relative; z-index: 2; max-width: 480px; }
-    .showcase-center h1 { font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
-    .showcase-center p { font-size: 0.98rem; color: rgba(255, 255, 255, 0.82); margin-bottom: 2rem; }
-    .preview-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .glass-stat { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 16px; padding: 1.1rem; }
-    .glass-stat .gs-top { font-size: 0.75rem; color: rgba(255,255,255,0.75); font-weight: 600; }
-    .glass-stat .gs-val { font-size: 1.35rem; font-weight: 800; margin-top: 0.2rem; }
-    .glass-stat .gs-tag { display: inline-block; margin-top: 0.4rem; font-size: 0.7rem; background: rgba(52, 211, 153, 0.22); color: #6ee7b7; padding: 0.15rem 0.55rem; border-radius: 12px; font-weight: 700; }
-    .showcase-foot { position: relative; z-index: 2; font-size: 0.8rem; color: rgba(255, 255, 255, 0.65); }
-
+    #siteGate { min-height: 100vh; display: grid; grid-template-columns: 1.15fr 0.85fr; background: var(--white); }
+    .gate-left { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #2563eb 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 3rem 3.5rem; color: #fff; }
     .gate-right { display: flex; align-items: center; justify-content: center; padding: 2.5rem 8%; background: var(--white); }
     .gate-card { width: 100%; max-width: 390px; }
-    .logo-mark {
-      width: 48px; height: 48px; border-radius: 14px;
-      background: linear-gradient(135deg, var(--blue), var(--indigo)); color: #fff;
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; margin-bottom: 1.2rem;
-    }
-    .gate-card h2 { font-size: 1.65rem; font-weight: 800; color: var(--dark); margin-bottom: 0.25rem; }
-    .gate-card p.sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.8rem; }
-    .input-group { position: relative; margin-bottom: 1.15rem; text-align: left; }
-    .input-group label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--dark); margin-bottom: 0.35rem; }
+    .logo-mark { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--blue), var(--indigo)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 1.2rem; }
+    .input-group { margin-bottom: 1.15rem; }
+    .input-group label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.35rem; }
     .input-wrap { position: relative; display: flex; align-items: center; }
-    .input-wrap input {
-      width: 100%; padding: 0.85rem 2.8rem 0.85rem 1rem; background: var(--inp);
-      border: 1.5px solid transparent; border-radius: 12px; color: var(--dark);
-      font-family: inherit; font-size: 0.95rem; font-weight: 600;
-    }
-    .input-wrap input:focus { outline: none; background: #fff; border-color: var(--blue); }
-    .eye-btn { position: absolute; right: 0.85rem; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; }
-    .login-submit {
-      width: 100%; padding: 0.92rem; border-radius: 12px; border: none;
-      background: linear-gradient(135deg, var(--blue) 0%, var(--indigo) 100%);
-      color: #fff; font-family: inherit; font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-top: 0.4rem;
-    }
-    @media (max-width: 880px) {
-      #siteGate { grid-template-columns: 1fr; }
-      .gate-left { padding: 2rem 1.5rem; min-height: auto; }
-      .preview-cards, .showcase-foot { display: none; }
-    }
+    .input-wrap input { width: 100%; padding: 0.85rem 2.8rem 0.85rem 1rem; background: var(--inp); border: 1.5px solid transparent; border-radius: 12px; font-family: inherit; font-size: 0.95rem; font-weight: 600; }
+    .eye-btn { position: absolute; right: 0.85rem; background: none; border: none; cursor: pointer; }
+    .login-submit { width: 100%; padding: 0.92rem; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--blue), var(--indigo)); color: #fff; font-size: 0.98rem; font-weight: 700; cursor: pointer; }
+    @media (max-width: 880px) { #siteGate { grid-template-columns: 1fr; } .gate-left { padding: 2rem 1.5rem; } }
 
-    /* MAIN PORTAL */
     #protectedApp { display: none; }
-    header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 0.95rem 6%; background: #ffffff;
-      border-bottom: 1px solid var(--bdr); position: sticky; top: 0; z-index: 99;
-    }
-    .brand { display: flex; align-items: center; gap: 0.65rem; font-size: 1.05rem; font-weight: 800; color: var(--dark); cursor: pointer; }
-    .brand-icon {
-      width: 34px; height: 34px; border-radius: 9px;
-      background: linear-gradient(135deg, #facc15 0%, #dc2626 100%);
-      color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.95rem;
-    }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 0.95rem 6%; background: #fff; border-bottom: 1px solid var(--bdr); position: sticky; top: 0; z-index: 99; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #facc15, #dc2626); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; }
     .brand span { color: var(--blue); }
     nav { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 
@@ -145,74 +53,17 @@
     .btn:disabled { opacity: 0.6; }
     .btn-out { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.55rem 1rem; border-radius: 9px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .btn-red { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.55rem 0.95rem; border-radius: 9px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
-    .btn-edit { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.35rem 0.7rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; margin-right: 0.35rem; }
+    .btn-edit { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 0.35rem 0.7rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
     .btn-del { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; padding: 0.45rem 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
     .btn-sec { background: #fff; color: var(--dark); border: 1px solid var(--bdr); padding: 0.55rem 1.1rem; border-radius: 9px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
 
-    .stylish-hero {
-      position: relative; background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1e3a8a 100%);
-      color: #fff; padding: 4.5rem 6%; overflow: hidden;
-    }
-    .stylish-hero::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-      background: linear-gradient(90deg, #facc15 0%, #facc15 50%, #dc2626 50%, #dc2626 100%);
-    }
-    .hero-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
-    .hero-pill {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.45);
-      color: #fde047; padding: 0.38rem 0.95rem; border-radius: 30px; font-size: 0.76rem; font-weight: 800; margin-bottom: 1.1rem;
-    }
-    .hero-left h1 { font-size: clamp(2rem, 3.8vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
-    .hero-left h1 span { background: linear-gradient(90deg, #fde047, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero-left p { color: #cbd5e1; font-size: 1.04rem; margin-bottom: 1.8rem; max-width: 560px; }
-    .hero-tags { display: flex; gap: 0.7rem; flex-wrap: wrap; }
-    .h-tag { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); padding: 0.45rem 0.9rem; border-radius: 10px; font-size: 0.82rem; font-weight: 600; color: #f8fafc; }
-    .hero-visual { position: relative; }
-    .hero-main-img { width: 100%; height: 360px; object-fit: cover; border-radius: 22px; border: 3px solid rgba(255, 255, 255, 0.18); }
-    .hero-float-card {
-      position: absolute; bottom: -18px; left: -18px; background: rgba(255, 255, 255, 0.96);
-      color: var(--dark); padding: 0.9rem 1.2rem; border-radius: 16px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25); display: flex; align-items: center; gap: 0.8rem;
-    }
-    .hero-float-card img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; }
-    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } .hero-main-img { height: 250px; } }
-
-    .metrics-strip { max-width: 1180px; margin: -1.8rem auto 0 auto; padding: 0 6%; position: relative; z-index: 5; }
-    .metrics-box {
-      background: #fff; border: 1px solid var(--bdr); border-radius: 18px; padding: 1.5rem 2rem;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.2rem; text-align: center;
-    }
-    .m-item h4 { font-size: 1.55rem; font-weight: 800; color: var(--blue); }
-    .m-item span { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
-
-    section, #adminPortalView { padding: 3.5rem 6%; max-width: 1180px; margin: 0 auto; }
+    section, #adminPortalView { padding: 3rem 6%; max-width: 1180px; margin: 0 auto; }
     #adminPortalView { display: none; }
-    .sec-head { text-align: center; margin-bottom: 2.2rem; }
-    .sec-head h2 { font-size: 1.9rem; font-weight: 800; color: var(--dark); }
-    .sec-head p { color: var(--muted); font-size: 0.98rem; max-width: 580px; margin: 0.3rem auto 0 auto; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.6rem; }
-    .srv-card { background: #fff; border: 1px solid var(--bdr); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
-    .srv-card img { width: 100%; height: 195px; object-fit: cover; display: block; }
-    .srv-body { padding: 1.5rem; }
-    .srv-tag { display: inline-block; background: #eff6ff; color: var(--blue); font-size: 0.72rem; font-weight: 800; padding: 0.25rem 0.7rem; border-radius: 20px; margin-bottom: 0.6rem; }
-    .srv-body h3 { font-size: 1.18rem; font-weight: 800; margin-bottom: 0.45rem; color: var(--dark); }
-    .srv-body p { color: var(--muted); font-size: 0.92rem; }
-
-    .info-banner {
-      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
-      border: 1px solid #bfdbfe; border-radius: 20px; padding: 2.2rem;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;
-    }
-    .info-col h4 { font-size: 0.82rem; text-transform: uppercase; color: var(--blue); font-weight: 800; margin-bottom: 0.4rem; }
-    .info-col p { font-size: 0.95rem; font-weight: 600; color: var(--dark); }
-
+    .stylish-hero { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 4rem 6%; text-align: center; }
     .box { background: #fff; border: 1px solid var(--bdr); border-radius: 16px; padding: 1.8rem; box-shadow: 0 6px 20px rgba(15,23,42,0.05); }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.9rem; align-items: end; }
     .form-grid label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; font-weight: 700; }
-    .form-grid input, .form-grid select { width: 100%; padding: 0.72rem 0.9rem; background: var(--inp); border: 1px solid var(--bdr); border-radius: 8px; color: var(--dark); font-family: inherit; font-size: 0.94rem; }
+    .form-grid input, .form-grid select { width: 100%; padding: 0.72rem 0.9rem; background: var(--inp); border: 1px solid var(--bdr); border-radius: 8px; font-family: inherit; font-size: 0.94rem; }
 
     .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.3rem; border-bottom: 1px solid var(--bdr); padding-bottom: 0.8rem; }
     .tab-btn { background: var(--inp); color: var(--muted); border: 1px solid var(--bdr); padding: 0.55rem 1rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
@@ -220,15 +71,8 @@
     .mod { display: none; }
     .mod.active { display: block; }
 
-    .smart-panel {
-      background: #f8fafc; border: 1px solid var(--bdr); border-radius: 12px;
-      padding: 1.2rem; margin-bottom: 1.2rem;
-    }
-    .excel-box {
-      background: #ecfdf5; border: 1px dashed #10b981; border-radius: 12px;
-      padding: 1.1rem; margin-bottom: 1.2rem;
-    }
-
+    .smart-panel { background: #f8fafc; border: 1px solid var(--bdr); border-radius: 12px; padding: 1.2rem; margin-bottom: 1.2rem; }
+    .excel-box { background: #ecfdf5; border: 1px dashed #10b981; border-radius: 12px; padding: 1.1rem; margin-bottom: 1.2rem; }
     .msg { margin-top: 0.8rem; font-size: 0.85rem; font-weight: 700; padding: 0.6rem 0.9rem; border-radius: 8px; display: none; }
     .ok { background: #ecfdf5; color: var(--ok); border: 1px solid #a7f3d0; }
     .err { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; }
@@ -237,65 +81,40 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { text-align: left; padding: 0.72rem; border-bottom: 1px solid var(--bdr); }
     th { background: #eff6ff; color: var(--blue); }
-
     .cam-box { margin-top: 0.8rem; padding: 0.9rem; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; text-align: center; }
-    video { width: 100%; max-width: 240px; border-radius: 8px; background: #000; display: none; margin: 0 auto 0.5rem auto; }
+    video { width: 100%; max-width: 240px; border-radius: 8px; display: none; margin: 0 auto 0.5rem auto; }
     img.face-thumb { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blue); }
-
-    footer { background: #0f172a; color: #94a3b8; padding: 2.2rem 6%; text-align: center; font-size: 0.86rem; margin-top: 3rem; }
-    footer strong { color: #fff; }
+    footer { background: #0f172a; color: #94a3b8; padding: 2rem 6%; text-align: center; margin-top: 3rem; }
   </style>
 </head>
 <body>
 
-  <!-- KARNATAKA 3-SECOND WELCOME SPLASH SCREEN -->
   <div id="karnatakaSplash">
     <div id="kannadaFloatLayer"></div>
-    <div class="ka-emblem-wrap">
-      <svg width="64" height="64" viewBox="0 0 100 100" fill="none">
-        <path d="M46 10 L62 18 L68 35 L76 48 L66 68 L58 88 L44 92 L34 78 L28 58 L36 38 L38 22 Z" fill="#facc15" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
-        <circle cx="51" cy="52" r="9" fill="#dc2626"/>
-      </svg>
-    </div>
-    <div class="ka-zoom-box">
-      <div class="ka-welcome-title">Welcome Bharath K R</div>
-      <div class="ka-world-sub">Kannadiga World</div>
-      <div class="ka-tagline">ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ • ಜೈ ಕರ್ನಾಟಕ</div>
-    </div>
+    <div class="ka-welcome-title">Welcome Bharath K R</div>
+    <div class="ka-world-sub">Kannadiga World</div>
   </div>
 
-  <!-- 1. MODERN ANIMATED SPLIT-SCREEN LOGIN -->
   <div id="siteGate">
     <div class="gate-left">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
-      <div class="brand-pill"><span class="pulse-dot"></span>KBFS CLOUD OPERATIONS • BENGALURU</div>
-      <div class="showcase-center">
-        <h1>Kannadiga Beverages &amp; Facility Services</h1>
+      <div style="font-weight:800;">KBFS CLOUD OPERATIONS • BENGALURU</div>
+      <div>
+        <h1 style="font-size:2.4rem; font-weight:800; margin-bottom:0.6rem;">Kannadiga Beverages &amp; Facility Services</h1>
         <p>Smart corporate beverage operations, real-time stock tracking, 8-channel vending telemetry, and AI biometric attendance.</p>
-        <div class="preview-cards">
-          <div class="glass-stat"><div class="gs-top">AI Biometric Attendance</div><div class="gs-val">100% Verified</div><span class="gs-tag">● Live Face Match</span></div>
-          <div class="glass-stat"><div class="gs-top">Google Sheet Sync</div><div class="gs-val">Real-Time</div><span class="gs-tag">● Auto Closing Stock</span></div>
-        </div>
       </div>
-      <div class="showcase-foot">© 2026 Kannadiga Beverages &amp; Facility Services • Electronic City, Bengaluru</div>
+      <div style="font-size:0.82rem; opacity:0.8;">© 2026 Kannadiga Beverages &amp; Facility Services</div>
     </div>
-
     <div class="gate-right">
-      <div class="gate-card" id="gateCard">
+      <div class="gate-card">
         <div class="logo-mark">KB</div>
         <h2>Welcome Back</h2>
-        <p class="sub">Sign in to Kannadiga Beverages Admin Portal</p>
+        <p style="color:var(--muted); margin-bottom:1.5rem;">Sign in to Admin Portal</p>
         <form onsubmit="unlockPortal(event)">
-          <div class="input-group">
-            <label>Admin User ID</label>
-            <div class="input-wrap"><input type="text" id="adminUser" placeholder="Enter your admin ID" autocomplete="username" required /></div>
-          </div>
+          <div class="input-group"><label>Admin User ID</label><div class="input-wrap"><input type="text" id="adminUser" required /></div></div>
           <div class="input-group">
             <label>Password</label>
             <div class="input-wrap">
-              <input type="password" id="adminPass" placeholder="••••••••••••" autocomplete="current-password" required />
+              <input type="password" id="adminPass" required />
               <button type="button" class="eye-btn" onclick="togglePass()">👁️</button>
             </div>
           </div>
@@ -306,7 +125,6 @@
     </div>
   </div>
 
-  <!-- 2. PROTECTED HOME & ADMIN PORTAL -->
   <div id="protectedApp">
     <header>
       <div class="brand" onclick="showHome()">
@@ -320,85 +138,13 @@
       </nav>
     </header>
 
-    <!-- STYLISH HOME VIEW -->
     <div id="homeView">
       <div class="stylish-hero">
-        <div class="hero-grid">
-          <div class="hero-left">
-            <div class="hero-pill">✨ BENGALURU'S TRUSTED CORPORATE BEVERAGE PARTNER</div>
-            <h1>Refreshing Workplaces with <span>Kannadiga Excellence</span></h1>
-            <p>End-to-end automated tea &amp; coffee vending operations, fresh consumables supply chain, and trained facility operators across premier IT &amp; biotech parks in Bengaluru.</p>
-            <div class="hero-tags">
-              <div class="h-tag">☕ Fresh Bean-to-Cup Coffee</div>
-              <div class="h-tag">🍃 Authentic Assam &amp; Masala Tea</div>
-              <div class="h-tag">🛡️ 100% Hygiene &amp; Compliance</div>
-            </div>
-          </div>
-          <div class="hero-visual">
-            <img class="hero-main-img" src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Corporate Coffee Vending Service" />
-            <div class="hero-float-card">
-              <img src="https://images.pexels.com/photos/1749303/pexels-photo-1749303.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Fresh Brew" />
-              <div>
-                <div style="font-size:0.86rem; font-weight:800; color:#0f172a;">Live Cloud Operations</div>
-                <div style="font-size:0.75rem; font-weight:700; color:#059669;">● Real-Time Stock &amp; Meter Sync</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <h1 style="font-size:2.5rem; margin-bottom:0.8rem;">Refreshing Workplaces with Kannadiga Excellence</h1>
+        <p style="max-width:650px; margin:0 auto; color:#cbd5e1;">Automated tea &amp; coffee vending operations, fresh consumables supply chain, and AI-verified facility operators across Bengaluru.</p>
       </div>
-
-      <div class="metrics-strip">
-        <div class="metrics-box">
-          <div class="m-item"><h4>8+</h4><span>Beverage Varieties</span></div>
-          <div class="m-item"><h4>100%</h4><span>On-Time Milk &amp; Stock Supply</span></div>
-          <div class="m-item"><h4>24/7</h4><span>Preventive Machine Support</span></div>
-          <div class="m-item"><h4>Bengaluru</h4><span>Electronic City &amp; IT Hubs</span></div>
-        </div>
-      </div>
-
-      <section>
-        <div class="sec-head">
-          <h2>Our Core Corporate Services</h2>
-          <p>Precision-managed beverage stations and trained workforce tailored for high-volume corporate campuses.</p>
-        </div>
-        <div class="grid-3">
-          <div class="srv-card">
-            <img src="https://images.pexels.com/photos/4348401/pexels-photo-4348401.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Vending Machine Operations" />
-            <div class="srv-body">
-              <span class="srv-tag">AUTOMATED VENDING</span>
-              <h3>Vending &amp; Beverage Operations</h3>
-              <p>Commercial coffee &amp; tea machine installation, precision calibration, daily sanitization, and preventive maintenance.</p>
-            </div>
-          </div>
-          <div class="srv-card">
-            <img src="https://images.pexels.com/photos/894695/pexels-photo-894695.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Fresh Coffee Beans & Milk Supply" />
-            <div class="srv-body">
-              <span class="srv-tag">SUPPLY CHAIN</span>
-              <h3>Consumables &amp; Dairy Supply</h3>
-              <p>Uninterrupted daily delivery of fresh milk, roasted coffee beans, premium tea powder, sugar, and eco-friendly cups.</p>
-            </div>
-          </div>
-          <div class="srv-card">
-            <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Facility Workforce Support" />
-            <div class="srv-body">
-              <span class="srv-tag">WORKFORCE MANAGEMENT</span>
-              <h3>Facility &amp; Operator Support</h3>
-              <p>Uniformed, AI-attendance verified machine operators and site supervisors ensuring seamless pantry hospitality.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section style="padding-top:1rem;">
-        <div class="info-banner">
-          <div class="info-col"><h4>Registered Headquarters</h4><p>Electronic City Phase I, Bengaluru, Karnataka – 560100, India</p></div>
-          <div class="info-col"><h4>Enterprise Coverage</h4><p>IT Parks, Biotech Campuses, Corporate Offices &amp; Hospitality Hubs</p></div>
-          <div class="info-col"><h4>Operations Desk</h4><p>thekannadiga01@gmail.com</p></div>
-        </div>
-      </section>
     </div>
 
-    <!-- ADMIN PORTAL VIEW -->
     <div id="adminPortalView">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; margin-bottom:1.2rem;">
         <div>
@@ -411,177 +157,114 @@
       <div class="box">
         <div class="tabs">
           <button class="tab-btn active" onclick="openTab('tOps', this)">👤 Operator Logins &amp; Face</button>
-          <button class="tab-btn" onclick="openTab('tClients', this)">🏢 Clients &amp; Machines (Excel Sync)</button>
+          <button class="tab-btn" onclick="openTab('tClients', this)">🏢 Clients &amp; Machines</button>
           <button class="tab-btn" onclick="openTab('tStock', this)">📦 Stock, Clients &amp; Consumables</button>
         </div>
 
-        <!-- 1. OPERATORS & FACE REGISTER -->
+        <!-- 1. OPERATORS -->
         <div id="tOps" class="mod active">
-          <h3 style="margin-bottom:0.8rem;">Create Operator ID, Password &amp; Face ID</h3>
           <form onsubmit="createOperator(event)">
             <div class="form-grid">
-              <div><label>Operator Name</label><input type="text" id="opName" placeholder="e.g. NARENDRA MURTHY" required /></div>
-              <div><label>User ID</label><input type="text" id="opId" placeholder="e.g. narendra01" required /></div>
-              <div><label>Password</label><input type="text" id="opPass" placeholder="e.g. Kbfs@101" required /></div>
-              <div>
-                <label>Assigned Site (Onboard Client)</label>
-                <select id="opSite" class="client-dd" required><option value="">-- Select Site --</option></select>
-              </div>
+              <div><label>Operator Name</label><input type="text" id="opName" required /></div>
+              <div><label>User ID</label><input type="text" id="opId" required /></div>
+              <div><label>Password</label><input type="text" id="opPass" required /></div>
+              <div><label>Assigned Site</label><select id="opSite" class="client-dd" required></select></div>
             </div>
-
             <div class="cam-box">
               <video id="adminVid" autoplay playsinline></video>
               <canvas id="adminCan" width="160" height="160" style="display:none;"></canvas>
-              <img id="facePreview" style="width:90px; height:90px; border-radius:50%; object-fit:cover; display:none; margin:0 auto 0.5rem auto; border:2px solid var(--ok);" />
-              <div style="display:flex; justify-content:center; gap:0.6rem; flex-wrap:wrap;">
+              <img id="facePreview" style="width:90px; height:90px; border-radius:50%; object-fit:cover; display:none; margin:0 auto 0.5rem auto;" />
+              <div style="display:flex; justify-content:center; gap:0.6rem;">
                 <button type="button" class="btn-sec" onclick="startAdminCam()">📷 Open Camera</button>
                 <button type="button" class="btn-out" id="btnSnap" style="display:none;" onclick="snapAdminFace()">✅ Capture Face</button>
               </div>
-              <p id="faceStatus" style="font-size:0.78rem; color:var(--muted); margin-top:0.4rem;">Capture operator face photo for attendance verification</p>
+              <p id="faceStatus" style="font-size:0.78rem; color:var(--muted); margin-top:0.4rem;">Capture operator face photo</p>
             </div>
-
             <button type="submit" id="btnAddOp" class="btn" style="width:100%; margin-top:1rem;">+ Save Operator &amp; Face ID</button>
           </form>
           <div id="msgOp" class="msg"></div>
-
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>Face</th><th>Operator Name</th><th>User ID</th><th>Password</th><th>Onboarded Site</th><th>Action</th></tr></thead>
+              <thead><tr><th>Face</th><th>Name</th><th>User ID</th><th>Password</th><th>Site</th><th>Action</th></tr></thead>
               <tbody id="tblOps"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- 2. EXCEL / GOOGLE SHEET AUTO-SYNC CLIENTS & MACHINES -->
+        <!-- 2. CLIENTS & MACHINES -->
         <div id="tClients" class="mod">
           <div class="excel-box">
-            <h3 style="font-size:1.05rem; color:#065f46; margin-bottom:0.3rem;">📊 Option 1: Direct Google Sheet / Excel Auto-Add</h3>
-            <p style="font-size:0.84rem; color:#047857; margin-bottom:0.8rem;">
-              1. Type Client Name &amp; Machine Numbers directly inside your Google Sheet (<strong>Clients</strong> tab) and click <strong>Sync Now</strong>.<br>
-              2. Or upload an Excel CSV file (columns: <code>Client Name, Machine ID</code>) below to add all machines in 1 click!
-            </p>
+            <h3 style="font-size:1rem; color:#065f46; margin-bottom:0.4rem;">📊 Excel CSV / Google Sheet Sync</h3>
             <div style="display:flex; gap:0.7rem; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="btn" style="background:#059669;" onclick="syncSheet()">🔄 Sync Now from Google Sheet</button>
-              <input type="file" id="csvFile" accept=".csv" onchange="uploadExcelCsv(event)" style="background:#fff; padding:0.45rem; border-radius:8px; border:1px solid #10b981; font-size:0.82rem;" />
+              <button type="button" class="btn" style="background:#059669;" onclick="syncSheet()">🔄 Sync from Sheet</button>
+              <input type="file" accept=".csv" onchange="uploadExcelCsv(event)" style="background:#fff; padding:0.4rem; border-radius:8px;" />
             </div>
           </div>
-
           <div class="smart-panel">
-            <h3 style="font-size:1rem; margin-bottom:0.6rem;">⚡ Option 2: Quick Add Client &amp; Machines</h3>
             <form onsubmit="addBulkMachines(event)">
               <div class="form-grid">
-                <div>
-                  <label>Pick Existing Client</label>
-                  <select id="existClientSel" class="client-dd" onchange="pickExistingClient()">
-                    <option value="">-- New Client --</option>
-                  </select>
-                </div>
-                <div>
-                  <label>Client Site Name</label>
-                  <input type="text" id="newClient" placeholder="e.g. Syngene Park" required />
-                </div>
-                <div>
-                  <label>Machine IDs (Comma separated)</label>
-                  <input type="text" id="newMachine" placeholder="e.g. VM-01, VM-02" required />
-                </div>
-                <div>
-                  <button type="submit" id="btnAddCm" class="btn" style="width:100%;">+ Save Machines</button>
-                </div>
+                <div><label>Pick Existing Client</label><select id="existClientSel" class="client-dd" onchange="pickExistingClient()"></select></div>
+                <div><label>Client Site Name</label><input type="text" id="newClient" required /></div>
+                <div><label>Machine IDs (Comma sep.)</label><input type="text" id="newMachine" placeholder="VM-01, VM-02" required /></div>
+                <div><button type="submit" id="btnAddCm" class="btn" style="width:100%;">+ Save Machines</button></div>
               </div>
             </form>
           </div>
-
           <div id="msgCm" class="msg"></div>
-
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>Client Site Name</th><th>Machine Number / ID</th><th>Action</th></tr></thead>
+              <thead><tr><th>Client Site</th><th>Machine ID</th><th>Action</th></tr></thead>
               <tbody id="tblCm"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- 3. CLIENT STOCK RECEIVED + ADD / DELETE CLIENT & CONSUMABLE + EDIT/DELETE STOCK -->
+        <!-- 3. STOCK, CLIENTS & CONSUMABLES -->
         <div id="tStock" class="mod">
-          
-          <!-- A. Add or Delete Client Name & Consumable Item -->
           <div class="smart-panel">
             <h3 style="font-size:1rem; margin-bottom:0.8rem;">➕ / 🗑️ Manage Client Names &amp; Consumable Items</h3>
-            
-            <!-- Row 1: Add New Client & Add New Consumable -->
             <div class="form-grid" style="margin-bottom:1rem;">
               <form onsubmit="quickAddClientOnly(event)" style="display:flex; gap:0.5rem; align-items:end;">
-                <div style="flex:1;">
-                  <label>Add New Client Name</label>
-                  <input type="text" id="quickClientInp" placeholder="e.g. Biocon Campus" required />
-                </div>
+                <div style="flex:1;"><label>Add New Client Name</label><input type="text" id="quickClientInp" placeholder="e.g. Syngene" required /></div>
                 <button type="submit" id="btnQuickCl" class="btn-out" style="padding:0.72rem 1rem;">+ Add Client</button>
               </form>
-
               <form onsubmit="quickAddConsumable(event)" style="display:flex; gap:0.5rem; align-items:end;">
-                <div style="flex:1;">
-                  <label>Add New Consumable Item</label>
-                  <input type="text" id="quickItemInp" placeholder="e.g. Green Tea (Box)" required />
-                </div>
+                <div style="flex:1;"><label>Add New Consumable Item</label><input type="text" id="quickItemInp" placeholder="e.g. Coffee Powder" required /></div>
                 <button type="submit" id="btnQuickIt" class="btn-out" style="padding:0.72rem 1rem;">+ Add Consumable</button>
               </form>
             </div>
-
-            <!-- Row 2: Delete Existing Client or Delete Consumable Item -->
             <div class="form-grid" style="padding-top:0.9rem; border-top:1px dashed #cbd5e1;">
               <div style="display:flex; gap:0.5rem; align-items:end;">
-                <div style="flex:1;">
-                  <label style="color:var(--err);">Delete Client Name</label>
-                  <select id="delClientSel" class="client-dd"></select>
-                </div>
+                <div style="flex:1;"><label style="color:var(--err);">Delete Client Name</label><select id="delClientSel" class="client-dd"></select></div>
                 <button type="button" class="btn-del" style="padding:0.72rem 0.95rem;" onclick="deleteSelectedClient()">🗑️ Delete Client</button>
               </div>
-
               <div style="display:flex; gap:0.5rem; align-items:end;">
-                <div style="flex:1;">
-                  <label style="color:var(--err);">Delete Consumable Item</label>
-                  <select id="delItemSel" class="item-dd"></select>
-                </div>
+                <div style="flex:1;"><label style="color:var(--err);">Delete Consumable Item</label><select id="delItemSel" class="item-dd"></select></div>
                 <button type="button" class="btn-del" style="padding:0.72rem 0.95rem;" onclick="deleteSelectedConsumable()">🗑️ Delete Item</button>
               </div>
             </div>
           </div>
 
-          <!-- B. Update Client Stock Received -->
-          <h3 style="margin-bottom:0.7rem; font-size:1.05rem;">📦 Update Client Stock Received (Updates Operator Closing Stock)</h3>
+          <h3 style="margin-bottom:0.7rem; font-size:1.05rem;">📦 Update Client Stock Received</h3>
           <form class="form-grid" onsubmit="addAdminStock(event)">
-            <div>
-              <label>Client Site</label>
-              <select id="admStClient" class="client-dd" required><option value="">-- Select Client --</option></select>
-            </div>
-            <div>
-              <label>Consumable Item</label>
-              <select id="admStItem" class="item-dd" required></select>
-            </div>
-            <div>
-              <label>Stock Added / Received Qty</label>
-              <input type="number" step="0.1" id="admStQty" placeholder="e.g. 50" required />
-            </div>
-            <div>
-              <button type="submit" id="btnAdmSt" class="btn" style="width:100%;">+ Add Stock</button>
-            </div>
+            <div><label>Client Site</label><select id="admStClient" class="client-dd" required></select></div>
+            <div><label>Consumable Item</label><select id="admStItem" class="item-dd" required></select></div>
+            <div><label>Stock Added / Received Qty</label><input type="number" step="0.1" id="admStQty" required /></div>
+            <div><button type="submit" id="btnAdmSt" class="btn" style="width:100%;">+ Add Stock</button></div>
           </form>
           <div id="msgAdmSt" class="msg"></div>
 
-          <!-- C. Live Client Closing Stock Table with Edit & Delete -->
-          <h4 style="margin-top:1.6rem; margin-bottom:0.4rem; font-size:0.98rem;">Live Client Closing Stock Registry (Edit / Delete)</h4>
+          <h4 style="margin-top:1.5rem; margin-bottom:0.4rem;">Live Client Closing Stock Registry</h4>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>Client Site</th><th>Consumable Item</th><th>Current Closing Stock</th><th>Action (Edit / Delete)</th></tr></thead>
+              <thead><tr><th>Client Site</th><th>Consumable Item</th><th>Current Closing Stock</th><th>Action</th></tr></thead>
               <tbody id="tblLiveStock"></tbody>
             </table>
           </div>
         </div>
-
       </div>
     </div>
-
-    <footer>© 2026 <strong>KANNADIGA BEVERAGES &amp; FACILITY SERVICES</strong> • Electronic City, Bengaluru • thekannadiga01@gmail.com</footer>
+    <footer>© 2026 <strong>KANNADIGA BEVERAGES &amp; FACILITY SERVICES</strong></footer>
   </div>
 
   <script>
@@ -590,7 +273,6 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbziI6vXBXlUnjYBtiPme9_nCBHVWRhmokMhlIO-XUWlz-zIQeBUmPCbIZZGo-WAuqQ-/exec";
 
     let serverData = { operators: [], clientMachines: [], clientStock: {}, items: [] };
-    let hiddenDefaults = JSON.parse(localStorage.getItem('kbfs_hidden_defaults') || '{"clients":[],"items":[]}');
     let capturedFaceBase64 = "";
     let adminStream = null;
 
@@ -605,15 +287,14 @@
       const splash = document.getElementById('karnatakaSplash');
       const layer = document.getElementById('kannadaFloatLayer');
       layer.innerHTML = '';
-      const words = ["ಕನ್ನಡ", "ಕ", "ನ್ನ", "ಡ", "ಕರ್ನಾಟಕ", "ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ", "ಜೈ ಕರ್ನಾಟಕ", "ಕನ್ನಡ ನಾಡು", "ಕನ್ನಡಿಗ", "ಬೆಂಗಳೂರು"];
-      for (let i = 0; i < 28; i++) {
+      const words = ["ಕನ್ನಡ", "ಕರ್ನಾಟಕ", "ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ", "ಜೈ ಕರ್ನಾಟಕ", "ಬೆಂಗಳೂರು"];
+      for (let i = 0; i < 20; i++) {
         const span = document.createElement('span');
         span.className = 'kn-float';
         span.textContent = words[i % words.length];
-        span.style.left = Math.floor(Math.random() * 92) + '%';
-        span.style.fontSize = (1.1 + Math.random() * 1.5) + 'rem';
-        span.style.animationDelay = (Math.random() * 0.9) + 's';
-        span.style.animationDuration = (2.1 + Math.random() * 0.9) + 's';
+        span.style.left = Math.floor(Math.random() * 90) + '%';
+        span.style.fontSize = (1.2 + Math.random() * 1.4) + 'rem';
+        span.style.animationDelay = (Math.random() * 0.8) + 's';
         layer.appendChild(span);
       }
       splash.style.display = 'flex';
@@ -637,22 +318,9 @@
       syncSheet();
     }
 
-    function lockPortal() {
-      sessionStorage.removeItem('kbfs_admin_unlocked');
-      location.reload();
-    }
-
-    function openAdmin() {
-      document.getElementById('homeView').style.display = 'none';
-      document.getElementById('adminPortalView').style.display = 'block';
-      syncSheet();
-    }
-
-    function showHome() {
-      document.getElementById('adminPortalView').style.display = 'none';
-      document.getElementById('homeView').style.display = 'block';
-    }
-
+    function lockPortal() { sessionStorage.removeItem('kbfs_admin_unlocked'); location.reload(); }
+    function openAdmin() { document.getElementById('homeView').style.display = 'none'; document.getElementById('adminPortalView').style.display = 'block'; syncSheet(); }
+    function showHome() { document.getElementById('adminPortalView').style.display = 'none'; document.getElementById('homeView').style.display = 'block'; }
     function openTab(id, btn) {
       document.querySelectorAll('.mod').forEach(m => m.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -664,7 +332,7 @@
       const ind = document.getElementById('syncInd');
       ind.textContent = "⏳ Syncing...";
       try {
-        const res = await fetch(SCRIPT_URL);
+        const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
         serverData = await res.json();
         ind.textContent = "✅ Sheet Synced (Refresh)";
         renderAll();
@@ -675,47 +343,31 @@
 
     function renderAll() {
       const cms = serverData.clientMachines || [];
-      const baseClients = ["Syngene Park", "Wipro Campus", "HCLTech", "Bosch"].filter(c => !hiddenDefaults.clients.includes(c));
-      const uniqueClients = [...new Set([...baseClients, ...cms.map(x => x.client)])].filter(Boolean);
-
+      const uniqueClients = [...new Set(cms.map(x => String(x.client).trim()).filter(Boolean))];
       document.querySelectorAll('.client-dd').forEach(sel => {
         const cur = sel.value;
-        const firstLabel = (sel.id === 'existClientSel') ? '-- Pick Existing Client --' : '-- Select Client --';
-        sel.innerHTML = `<option value="">${firstLabel}</option>` + uniqueClients.map(c => `<option value="${c}">${c}</option>`).join('');
+        sel.innerHTML = `<option value="">-- Select Client --</option>` + uniqueClients.map(c => `<option value="${c}">${c}</option>`).join('');
         if (cur && uniqueClients.includes(cur)) sel.value = cur;
       });
 
-      const rawItems = (serverData.items && serverData.items.length)
-        ? serverData.items
-        : ["Milk (Ltr)", "Coffee Beans (Kg)", "Tea Powder (Kg)", "Sugar (Kg)", "Paper Cups (Pkt)", "Lemon Tea Premix"];
-      const itemsList = rawItems.filter(it => !hiddenDefaults.items.includes(it));
-
+      const itemsList = (serverData.items && serverData.items.length) ? serverData.items : [];
       document.querySelectorAll('.item-dd').forEach(sel => {
         const cur = sel.value;
-        sel.innerHTML = itemsList.map(it => `<option value="${it}">${it}</option>`).join('');
+        sel.innerHTML = itemsList.length
+          ? itemsList.map(it => `<option value="${it}">${it}</option>`).join('')
+          : `<option value="">-- No Consumables Added --</option>`;
         if (cur && itemsList.includes(cur)) sel.value = cur;
       });
 
       const machineRows = cms.filter(x => x.machine);
       document.getElementById('tblCm').innerHTML = machineRows.length
-        ? machineRows.map(x => `<tr>
-            <td><strong>${x.client}</strong></td>
-            <td>${x.machine}</td>
-            <td><button type="button" class="btn-del" style="padding:0.35rem 0.7rem; font-size:0.78rem;" onclick="deleteClientMachine('${x.client.replace(/'/g, "\\'")}', '${x.machine.replace(/'/g, "\\'")}')">🗑️ Delete</button></td>
-          </tr>`).join('')
-        : '<tr><td colspan="3" style="color:var(--muted);">No machines added yet.</td></tr>';
+        ? machineRows.map(x => `<tr><td><strong>${x.client}</strong></td><td>${x.machine}</td><td><button type="button" class="btn-del" onclick="deleteClientMachine('${x.client.replace(/'/g,"\\'")}', '${x.machine.replace(/'/g,"\\'")}')">🗑️ Delete</button></td></tr>`).join('')
+        : '<tr><td colspan="3">No machines added yet.</td></tr>';
 
       const ops = serverData.operators || [];
       document.getElementById('tblOps').innerHTML = ops.length
-        ? ops.map(o => `<tr>
-            <td>${o.faceData ? `<img src="${o.faceData}" class="face-thumb"/>` : '👤'}</td>
-            <td><strong>${o.name}</strong></td>
-            <td><code>${o.userId}</code></td>
-            <td><code>${o.password}</code></td>
-            <td>${o.site}</td>
-            <td><button type="button" class="btn-del" style="padding:0.35rem 0.7rem; font-size:0.78rem;" onclick="deleteOperator('${o.userId.replace(/'/g, "\\'")}', '${o.name.replace(/'/g, "\\'")}')">🗑️ Delete</button></td>
-          </tr>`).join('')
-        : '<tr><td colspan="6" style="color:var(--muted);">No operators created yet.</td></tr>';
+        ? ops.map(o => `<tr><td>${o.faceData ? `<img src="${o.faceData}" class="face-thumb"/>` : '👤'}</td><td><strong>${o.name}</strong></td><td>${o.userId}</td><td>${o.password}</td><td>${o.site}</td><td><button type="button" class="btn-del" onclick="deleteOperator('${o.userId.replace(/'/g,"\\'")}', '${o.name.replace(/'/g,"\\'")}')">🗑️ Delete</button></td></tr>`).join('')
+        : '<tr><td colspan="6">No operators created yet.</td></tr>';
 
       const stockObj = serverData.clientStock || {};
       const keys = Object.keys(stockObj);
@@ -723,17 +375,9 @@
         ? keys.map(k => {
             const [cl, it] = k.split('|');
             const val = stockObj[k];
-            return `<tr>
-              <td><strong>${cl}</strong></td>
-              <td>${it}</td>
-              <td><strong style="color:var(--blue); font-size:0.95rem;">${val}</strong></td>
-              <td>
-                <button type="button" class="btn-edit" onclick="editClientStock('${cl.replace(/'/g, "\\'")}', '${it.replace(/'/g, "\\'")}', ${val})">✏️ Edit</button>
-                <button type="button" class="btn-del" style="padding:0.35rem 0.7rem; font-size:0.78rem;" onclick="deleteClientStock('${cl.replace(/'/g, "\\'")}', '${it.replace(/'/g, "\\'")}')">🗑️ Delete</button>
-              </td>
-            </tr>`;
+            return `<tr><td><strong>${cl}</strong></td><td>${it}</td><td><strong style="color:var(--blue);">${val}</strong></td><td><button type="button" class="btn-edit" onclick="editClientStock('${cl.replace(/'/g,"\\'")}', '${it.replace(/'/g,"\\'")}', ${val})">✏️ Edit</button> <button type="button" class="btn-del" onclick="deleteClientStock('${cl.replace(/'/g,"\\'")}', '${it.replace(/'/g,"\\'")}')">🗑️ Delete</button></td></tr>`;
           }).join('')
-        : '<tr><td colspan="4" style="color:var(--muted);">No client stock added yet. Add above.</td></tr>';
+        : '<tr><td colspan="4">No client stock added yet.</td></tr>';
     }
 
     function pickExistingClient() {
@@ -742,115 +386,65 @@
     }
 
     async function uploadExcelCsv(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const text = await file.text();
-      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const file = e.target.files[0]; if (!file) return;
+      const lines = (await file.text()).split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       let added = 0;
-
-      for (let i = 0; i < lines.length; i++) {
-        const parts = lines[i].split(',');
+      for (const line of lines) {
+        const parts = line.split(',');
         if (parts.length < 2) continue;
-        const cl = parts[0].trim();
-        const mc = parts[1].trim().toUpperCase();
+        const cl = parts[0].trim(), mc = parts[1].trim().toUpperCase();
         if (cl.toLowerCase() === 'client name' || cl.toLowerCase() === 'client') continue;
         if (cl && mc) {
-          await fetch(SCRIPT_URL, {
-            method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
-            body: JSON.stringify({ type: "AddClientMachine", client: cl, machine: mc })
-          });
-          if (!serverData.clientMachines) serverData.clientMachines = [];
-          serverData.clientMachines.push({ client: cl, machine: mc });
+          await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ type: "AddClientMachine", client: cl, machine: mc }) });
           added++;
         }
       }
       e.target.value = '';
-      renderAll();
-      showMsg('msgCm', `✓ Imported ${added} machines from Excel CSV!`, true);
+      showMsg('msgCm', `✓ Imported ${added} machines!`, true);
+      setTimeout(syncSheet, 1200);
     }
 
     async function addBulkMachines(e) {
       e.preventDefault();
       const client = document.getElementById('newClient').value.trim();
       const machines = document.getElementById('newMachine').value.split(',').map(m => m.trim().toUpperCase()).filter(Boolean);
-      if (!client || machines.length === 0) return;
-
-      const btn = document.getElementById('btnAddCm');
-      btn.disabled = true;
       for (const machine of machines) {
-        await fetch(SCRIPT_URL, {
-          method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
-          body: JSON.stringify({ type: "AddClientMachine", client, machine })
-        });
-        if (!serverData.clientMachines) serverData.clientMachines = [];
-        serverData.clientMachines.push({ client, machine });
+        await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ type: "AddClientMachine", client, machine }) });
       }
-      btn.disabled = false;
       document.getElementById('newMachine').value = '';
-      renderAll();
-      showMsg('msgCm', `✓ Added ${machines.length} machine(s) to ${client}!`, true);
+      showMsg('msgCm', `✓ Saved ${machines.length} machine(s)!`, true);
+      setTimeout(syncSheet, 1000);
     }
 
     function quickAddClientOnly(e) {
       e.preventDefault();
       const cl = document.getElementById('quickClientInp').value.trim();
-      if (!cl) return;
-      hiddenDefaults.clients = hiddenDefaults.clients.filter(x => x !== cl);
-      localStorage.setItem('kbfs_hidden_defaults', JSON.stringify(hiddenDefaults));
-
       postSheet({ type: "AddClientMachine", client: cl, machine: "" }, 'btnQuickCl', 'msgAdmSt', () => {
-        if (!serverData.clientMachines) serverData.clientMachines = [];
-        serverData.clientMachines.push({ client: cl, machine: "" });
         document.getElementById('quickClientInp').value = '';
-        renderAll();
+        setTimeout(syncSheet, 900);
       });
     }
 
     function deleteSelectedClient() {
       const cl = document.getElementById('delClientSel').value;
-      if (!cl) { alert("Please select a Client Name to delete."); return; }
-      if (!confirm(`Delete Client "${cl}" from list & Google Sheet?`)) return;
-
-      if (!hiddenDefaults.clients.includes(cl)) {
-        hiddenDefaults.clients.push(cl);
-        localStorage.setItem('kbfs_hidden_defaults', JSON.stringify(hiddenDefaults));
-      }
-
-      postSheet({ type: "DeleteClientAll", client: cl }, null, 'msgAdmSt', () => {
-        serverData.clientMachines = (serverData.clientMachines || []).filter(x => x.client.toLowerCase() !== cl.toLowerCase());
-        renderAll();
-      });
+      if (!cl || !confirm(`Delete Client "${cl}"?`)) return;
+      postSheet({ type: "DeleteClientAll", client: cl }, null, 'msgAdmSt', () => setTimeout(syncSheet, 900));
     }
 
     function quickAddConsumable(e) {
       e.preventDefault();
       const itemName = document.getElementById('quickItemInp').value.trim();
       if (!itemName) return;
-      hiddenDefaults.items = hiddenDefaults.items.filter(x => x !== itemName);
-      localStorage.setItem('kbfs_hidden_defaults', JSON.stringify(hiddenDefaults));
-
       postSheet({ type: "AddConsumable", itemName }, 'btnQuickIt', 'msgAdmSt', () => {
-        if (!serverData.items) serverData.items = ["Milk (Ltr)", "Coffee Beans (Kg)", "Tea Powder (Kg)", "Sugar (Kg)", "Paper Cups (Pkt)", "Lemon Tea Premix"];
-        if (!serverData.items.includes(itemName)) serverData.items.push(itemName);
         document.getElementById('quickItemInp').value = '';
-        renderAll();
+        setTimeout(syncSheet, 900);
       });
     }
 
     function deleteSelectedConsumable() {
       const it = document.getElementById('delItemSel').value;
-      if (!it) { alert("Please select a Consumable Item to delete."); return; }
-      if (!confirm(`Delete Consumable Item "${it}"?`)) return;
-
-      if (!hiddenDefaults.items.includes(it)) {
-        hiddenDefaults.items.push(it);
-        localStorage.setItem('kbfs_hidden_defaults', JSON.stringify(hiddenDefaults));
-      }
-
-      postSheet({ type: "DeleteConsumable", itemName: it }, null, 'msgAdmSt', () => {
-        serverData.items = (serverData.items || []).filter(x => x.toLowerCase() !== it.toLowerCase());
-        renderAll();
-      });
+      if (!it || !confirm(`Delete Consumable "${it}"?`)) return;
+      postSheet({ type: "DeleteConsumable", itemName: it }, null, 'msgAdmSt', () => setTimeout(syncSheet, 900));
     }
 
     function addAdminStock(e) {
@@ -858,76 +452,47 @@
       const cl = document.getElementById('admStClient').value;
       const it = document.getElementById('admStItem').value;
       const qty = parseFloat(document.getElementById('admStQty').value) || 0;
-      const curClose = (serverData.clientStock && serverData.clientStock[cl + "|" + it] !== undefined)
-        ? parseFloat(serverData.clientStock[cl + "|" + it]) : 0;
+      const curClose = (serverData.clientStock && serverData.clientStock[cl + "|" + it] !== undefined) ? parseFloat(serverData.clientStock[cl + "|" + it]) : 0;
       const newClose = +(curClose + qty).toFixed(2);
       const today = new Date().toISOString().split('T')[0];
-
-      postSheet({
-        type: "StockBulk", date: today, operator: "ADMIN", client: cl,
-        items: [{ name: it, received: qty, consumed: 0, closing: newClose, status: "ACTIVE" }]
-      }, 'btnAdmSt', 'msgAdmSt', () => {
-        if (!serverData.clientStock) serverData.clientStock = {};
-        serverData.clientStock[cl + "|" + it] = newClose;
+      postSheet({ type: "StockBulk", date: today, operator: "ADMIN", client: cl, items: [{ name: it, received: qty, consumed: 0, closing: newClose, status: "ACTIVE" }] }, 'btnAdmSt', 'msgAdmSt', () => {
         document.getElementById('admStQty').value = '';
-        renderAll();
+        setTimeout(syncSheet, 900);
       });
     }
 
     function editClientStock(cl, it, oldVal) {
       const inp = prompt(`Edit Closing Stock for "${it}" at "${cl}":`, oldVal);
       if (inp === null) return;
-      const newVal = parseFloat(inp);
-      if (isNaN(newVal) || newVal < 0) { alert("Please enter a valid number."); return; }
+      const newVal = parseFloat(inp); if (isNaN(newVal) || newVal < 0) return;
       const today = new Date().toISOString().split('T')[0];
-      postSheet({
-        type: "StockBulk", date: today, operator: "ADMIN_EDIT", client: cl,
-        items: [{ name: it, received: 0, consumed: 0, closing: newVal, status: "ACTIVE" }]
-      }, null, 'msgAdmSt', () => {
-        serverData.clientStock[cl + "|" + it] = newVal;
-        renderAll();
-      });
+      postSheet({ type: "StockBulk", date: today, operator: "ADMIN_EDIT", client: cl, items: [{ name: it, received: 0, consumed: 0, closing: newVal, status: "ACTIVE" }] }, null, 'msgAdmSt', () => setTimeout(syncSheet, 900));
     }
 
     function deleteClientStock(cl, it) {
       if (!confirm(`Delete stock entry for "${it}" at "${cl}"?`)) return;
       const today = new Date().toISOString().split('T')[0];
-      postSheet({ type: "DeleteStockRecord", date: today, client: cl, item: it }, null, 'msgAdmSt', () => {
-        delete serverData.clientStock[cl + "|" + it];
-        renderAll();
-      });
+      postSheet({ type: "DeleteStockRecord", date: today, client: cl, item: it }, null, 'msgAdmSt', () => setTimeout(syncSheet, 900));
     }
 
     async function startAdminCam() {
-      try {
-        adminStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
-        const vid = document.getElementById('adminVid');
-        vid.srcObject = adminStream;
-        vid.style.display = 'block';
-        document.getElementById('btnSnap').style.display = 'inline-block';
-      } catch (e) { alert("Camera permission denied."); }
+      adminStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+      const vid = document.getElementById('adminVid'); vid.srcObject = adminStream; vid.style.display = 'block';
+      document.getElementById('btnSnap').style.display = 'inline-block';
     }
-
     function snapAdminFace() {
-      const vid = document.getElementById('adminVid');
-      const can = document.getElementById('adminCan');
+      const vid = document.getElementById('adminVid'), can = document.getElementById('adminCan');
       can.getContext('2d').drawImage(vid, 0, 0, 160, 160);
       capturedFaceBase64 = can.toDataURL('image/jpeg', 0.6);
-      const prev = document.getElementById('facePreview');
-      prev.src = capturedFaceBase64;
-      prev.style.display = 'block';
-      vid.style.display = 'none';
-      document.getElementById('btnSnap').style.display = 'none';
+      const prev = document.getElementById('facePreview'); prev.src = capturedFaceBase64; prev.style.display = 'block';
+      vid.style.display = 'none'; document.getElementById('btnSnap').style.display = 'none';
       document.getElementById('faceStatus').textContent = "✓ Face Photo Captured!";
       if (adminStream) adminStream.getTracks().forEach(t => t.stop());
     }
 
     function showMsg(id, txt, ok) {
-      const el = document.getElementById(id);
-      el.textContent = txt;
-      el.className = 'msg ' + (ok ? 'ok' : 'err');
-      el.style.display = 'block';
-      setTimeout(() => el.style.display = 'none', 4000);
+      const el = document.getElementById(id); el.textContent = txt; el.className = 'msg ' + (ok ? 'ok' : 'err');
+      el.style.display = 'block'; setTimeout(() => el.style.display = 'none', 4000);
     }
 
     async function postSheet(payload, btnId, msgId, cb) {
@@ -936,45 +501,28 @@
       if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
       try {
         await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) });
-        cb();
-        if (msgId) showMsg(msgId, "✓ Updated Successfully!", true);
-      } catch (e) {
-        if (msgId) showMsg(msgId, "⚠ Network Error", false);
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = old; }
-      }
+        cb(); if (msgId) showMsg(msgId, "✓ Updated Successfully!", true);
+      } catch (e) { if (msgId) showMsg(msgId, "⚠ Network Error", false); }
+      finally { if (btn) { btn.disabled = false; btn.textContent = old; } }
     }
 
     function createOperator(e) {
       e.preventDefault();
-      const name = document.getElementById('opName').value.trim();
-      const userId = document.getElementById('opId').value.trim();
-      const password = document.getElementById('opPass').value.trim();
-      const site = document.getElementById('opSite').value;
-      postSheet({ type: "AddOperator", name, userId, password, site, faceData: capturedFaceBase64 }, 'btnAddOp', 'msgOp', () => {
-        if (!serverData.operators) serverData.operators = [];
-        serverData.operators.push({ name, userId, password, site, faceData: capturedFaceBase64 });
-        capturedFaceBase64 = "";
-        document.getElementById('facePreview').style.display = 'none';
-        e.target.reset();
-        renderAll();
+      postSheet({
+        type: "AddOperator", name: document.getElementById('opName').value.trim(),
+        userId: document.getElementById('opId').value.trim(), password: document.getElementById('opPass').value.trim(),
+        site: document.getElementById('opSite').value, faceData: capturedFaceBase64
+      }, 'btnAddOp', 'msgOp', () => {
+        capturedFaceBase64 = ""; document.getElementById('facePreview').style.display = 'none'; e.target.reset(); setTimeout(syncSheet, 900);
       });
     }
-
     function deleteOperator(userId, name) {
-      if (!confirm(`Delete operator "${name}" (${userId})?`)) return;
-      postSheet({ type: "DeleteOperator", userId: userId }, null, 'msgOp', () => {
-        serverData.operators = (serverData.operators || []).filter(o => o.userId.toLowerCase() !== userId.toLowerCase());
-        renderAll();
-      });
+      if (!confirm(`Delete operator "${name}"?`)) return;
+      postSheet({ type: "DeleteOperator", userId }, null, 'msgOp', () => setTimeout(syncSheet, 900));
     }
-
     function deleteClientMachine(client, machine) {
-      if (!confirm(`Delete machine "${machine}" at "${client}"?`)) return;
-      postSheet({ type: "DeleteClientMachine", client: client, machine: machine }, null, 'msgCm', () => {
-        serverData.clientMachines = (serverData.clientMachines || []).filter(x => !(x.client === client && x.machine === machine));
-        renderAll();
-      });
+      if (!confirm(`Delete machine "${machine}"?`)) return;
+      postSheet({ type: "DeleteClientMachine", client, machine }, null, 'msgCm', () => setTimeout(syncSheet, 900));
     }
   </script>
 </body>
