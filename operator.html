@@ -174,10 +174,17 @@
 
     <div id="pageReceipt" class="sub-page">
       <div class="page-header"><button class="btn-back" onclick="openDashHome()">← Back</button><strong>🧾 Received Receipt</strong></div>
-      <div class="form-card" style="text-align:center;">
-        <div style="font-size:2rem;">📥</div>
-        <p style="font-weight:700;">Received Receipt</p>
-        <p style="color:var(--muted);">Receipt recording will be available here soon.</p>
+      <div class="form-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+          <strong style="font-size:0.9rem;">Admin Stock Received</strong>
+          <button type="button" class="btn-back" style="padding:0.35rem 0.7rem; font-size:0.78rem;" onclick="syncSheet()">🔄 Refresh</button>
+        </div>
+        <div class="stock-header" style="grid-template-columns: 1fr 1.4fr 0.8fr;">
+          <div>Date</div>
+          <div>Item Name</div>
+          <div style="text-align:center;">Rec. Qty</div>
+        </div>
+        <div id="receiptRows"><p style="text-align:center; padding:1rem; color:var(--muted);">Loading receipts...</p></div>
       </div>
     </div>
 
@@ -224,8 +231,9 @@
     const MODEL_URL = "https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights";
     const BEVERAGES = ["1. Light Coffee / Latte", "2. Strong Coffee / Cappuccino", "3. Black Coffee / Espresso", "4. Light Tea", "5. Strong Tea", "6. Black Tea", "7. Milk", "8. Hot Water"];
 
-    let serverData = { clientStock: {}, meter: {}, operators: [], clientMachines: [], attendanceDates: {}, items: [] };
+    let serverData = { clientStock: {}, meter: {}, operators: [], clientMachines: [], attendanceDates: {}, items: [], stockLogs: [] };
     let user = null, todayCounts = { st: 0, mt: 0 }, loginStream = null, scanInterval = null, scanTimeout = null, modelsLoaded = false;
+
     function getLocalDate() {
       const now = new Date();
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -288,6 +296,7 @@
       document.querySelectorAll('.sub-page').forEach(p => p.style.display = 'none');
       document.getElementById(id).style.display = 'block';
       if (id === 'pageStock') syncSheet();
+      if (id === 'pageReceipt') syncSheet();
       if (id === 'pageEmpData') renderEmployeeData();
     }
 
@@ -470,6 +479,27 @@
       document.getElementById('mtId').innerHTML = '<option value="">-- Select Machine --</option>' + cms.map(x => `<option value="${x.machine}">${x.machine}</option>`).join('');
       autoFillMeter8();
       renderCalendar();
+      renderReceipts();
+    }
+
+    function renderReceipts() {
+      if (!user) return;
+      const site = String(user.site || "").trim().toLowerCase();
+      const logs = serverData.stockLogs || [];
+      const receipts = logs.filter(l =>
+        String(l.client || "").trim().toLowerCase() === site &&
+        (parseFloat(l.received) || 0) > 0
+      );
+      const box = document.getElementById('receiptRows');
+      if (!box) return;
+      box.innerHTML = receipts.length
+        ? receipts.map(r => `
+            <div class="stock-row" style="grid-template-columns: 1fr 1.4fr 0.8fr;">
+              <span style="font-size:0.78rem; color:var(--muted);">${r.date || '-'}</span>
+              <span>${r.item || '-'}</span>
+              <span style="text-align:center; color:var(--ok); font-weight:800;">+${r.received}</span>
+            </div>`).join('')
+        : '<p style="text-align:center; padding:1rem; color:var(--muted);">No received stock entries yet for your site.</p>';
     }
 
     function recalcClosing() {
