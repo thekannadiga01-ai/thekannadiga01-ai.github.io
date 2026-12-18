@@ -359,9 +359,11 @@
           <form onsubmit="createOperator(event)">
             <div class="form-grid">
               <div><label>Operator Name</label><input type="text" id="opName" required /></div>
-              <div><label>User ID</label><input type="text" id="opId" required /></div>
+              <div><label>Emp ID / User ID</label><input type="text" id="opId" required /></div>
               <div><label>Password</label><input type="text" id="opPass" required /></div>
               <div><label>Assigned Site</label><select id="opSite" class="client-dd" required></select></div>
+              <div><label>Mobile Number</label><input type="tel" id="opMobile" autocomplete="tel" required /></div>
+              <div><label>Gmail ID</label><input type="email" id="opGmail" autocomplete="email" required /></div>
             </div>
             <div class="cam-box">
               <video id="adminVid" autoplay playsinline></video>
@@ -378,7 +380,7 @@
           <div id="msgOp" class="msg"></div>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>Face</th><th>Name</th><th>User ID</th><th>Password</th><th>Site</th><th>Action</th></tr></thead>
+              <thead><tr><th>Face</th><th>Name</th><th>Emp ID / User ID</th><th>Password</th><th>Site</th><th>Mobile</th><th>Gmail</th><th>Action</th></tr></thead>
               <tbody id="tblOps"></tbody>
             </table>
           </div>
@@ -623,8 +625,8 @@
 
       const ops = serverData.operators || [];
       document.getElementById('tblOps').innerHTML = ops.length
-        ? ops.map(o => `<tr><td>${o.faceData ? `<img src="${o.faceData}" class="face-thumb"/>` : '👤'}</td><td><strong>${o.name}</strong></td><td>${o.userId}</td><td>${o.password}</td><td>${o.site}</td><td><button type="button" class="btn-del" onclick="deleteOperator('${o.userId.replace(/'/g,"\\'")}', '${o.name.replace(/'/g,"\\'")}')">🗑️ Delete</button></td></tr>`).join('')
-        : '<tr><td colspan="6">No operators created yet.</td></tr>';
+        ? ops.map(o => `<tr><td>${o.faceData ? `<img src="${o.faceData}" class="face-thumb"/>` : '👤'}</td><td><strong>${o.name}</strong></td><td>${o.userId}</td><td>${o.password}</td><td>${o.site}</td><td>${escapeHtml(o.mobileNumber || '—')}</td><td>${escapeHtml(o.gmailId || '—')}</td><td><button type="button" class="btn-edit" onclick="editOperatorDetails('${o.userId.replace(/'/g,"\\'")}')">✏️ Edit Details</button> <button type="button" class="btn-del" onclick="deleteOperator('${o.userId.replace(/'/g,"\\'")}', '${o.name.replace(/'/g,"\\'")}')">🗑️ Delete</button></td></tr>`).join('')
+        : '<tr><td colspan="8">No operators created yet.</td></tr>';
 
       const stockObj = serverData.clientStock || {};
       const keys = Object.keys(stockObj);
@@ -840,10 +842,31 @@
       postSheet({
         type: "AddOperator", name: document.getElementById('opName').value.trim(),
         userId: document.getElementById('opId').value.trim(), password: document.getElementById('opPass').value.trim(),
-        site: document.getElementById('opSite').value, faceData: capturedFaceBase64
+        site: document.getElementById('opSite').value, faceData: capturedFaceBase64,
+        mobileNumber: document.getElementById('opMobile').value.trim(),
+        gmailId: document.getElementById('opGmail').value.trim()
       }, 'btnAddOp', 'msgOp', () => {
         capturedFaceBase64 = ""; document.getElementById('facePreview').style.display = 'none'; e.target.reset(); setTimeout(syncSheet, 900);
       });
+    }
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    }
+    function editOperatorDetails(userId) {
+      const operator = (serverData.operators || []).find(item => String(item.userId) === String(userId));
+      if (!operator) {
+        showMsg('msgOp', "Could not find this operator. Sync the sheet and try again.", false);
+        return;
+      }
+      const mobile = prompt(`Mobile Number for ${operator.name}:`, operator.mobileNumber || "");
+      if (mobile === null) return;
+      const email = prompt(`Gmail ID for ${operator.name}:`, operator.gmailId || "");
+      if (email === null) return;
+      if (!mobile.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        showMsg('msgOp', "Enter a mobile number and valid Gmail ID.", false);
+        return;
+      }
+      postSheet({ type: "UpdateOperatorDetails", userId, mobileNumber: mobile.trim(), gmailId: email.trim() }, null, 'msgOp', () => setTimeout(syncSheet, 900));
     }
     function deleteOperator(userId, name) {
       if (!confirm(`Delete operator "${name}"?`)) return;
