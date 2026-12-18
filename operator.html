@@ -57,6 +57,10 @@
     .tile { background: #fff; border: 1px solid var(--bdr); border-radius: 16px; padding: 0.95rem 0.4rem; text-align: center; cursor: pointer; }
     .t-num { font-size: 1.3rem; font-weight: 800; }
     .t-lbl { font-size: 0.72rem; font-weight: 800; color: #334155; }
+    .employee-data-grid { display:grid; gap:0.75rem; }
+    .employee-data-item { padding:0.85rem 1rem; border:1px solid var(--bdr); border-radius:12px; background:#fff; }
+    .employee-data-item span { display:block; font-size:0.75rem; color:var(--muted); font-weight:700; margin-bottom:0.2rem; }
+    .employee-data-item strong { overflow-wrap:anywhere; }
     .sub-page { display: none; }
     .page-header { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; }
     .btn-back { background: #eff6ff; color: var(--accent); border: 1px solid #bfdbfe; padding: 0.5rem 0.9rem; border-radius: 10px; font-weight: 800; cursor: pointer; }
@@ -158,10 +162,13 @@
 
     <div id="pageEmpData" class="sub-page">
       <div class="page-header"><button class="btn-back" onclick="openDashHome()">← Back</button><strong>👥 Emp Data</strong></div>
-      <div class="form-card" style="text-align:center;">
-        <div style="font-size:2rem;">📋</div>
-        <p style="font-weight:700;">Emp Data</p>
-        <p style="color:var(--muted);">Employee data will be available here soon.</p>
+      <div class="form-card">
+        <div class="employee-data-grid">
+          <div class="employee-data-item"><span>Name</span><strong id="empDataName">Not added yet</strong></div>
+          <div class="employee-data-item"><span>Emp ID</span><strong id="empDataId">Not added yet</strong></div>
+          <div class="employee-data-item"><span>Mobile number</span><strong id="empDataMobile">Not added yet</strong></div>
+          <div class="employee-data-item"><span>Gmail ID</span><strong id="empDataGmail">Not added yet</strong></div>
+        </div>
       </div>
     </div>
 
@@ -281,6 +288,15 @@
       document.querySelectorAll('.sub-page').forEach(p => p.style.display = 'none');
       document.getElementById(id).style.display = 'block';
       if (id === 'pageStock') syncSheet();
+      if (id === 'pageEmpData') renderEmployeeData();
+    }
+
+    function renderEmployeeData() {
+      if (!user) return;
+      document.getElementById('empDataName').textContent = user.name || "Not added yet";
+      document.getElementById('empDataId').textContent = user.empId || user.employeeId || user.userId || "Not added yet";
+      document.getElementById('empDataMobile').textContent = user.mobileNumber || user.mobile || user.phone || "Not added yet";
+      document.getElementById('empDataGmail').textContent = user.gmailId || user.email || user.gmail || "Not added yet";
     }
 
     async function loadFaceModels() {
