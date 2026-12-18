@@ -65,41 +65,37 @@
     }
     .ka-tagline { margin-top: 0.75rem; font-family: 'Noto Sans Kannada', sans-serif; font-size: 1.15rem; font-weight: 800; color: #fef08a; }
 
-    /* FULL-PAGE LOGO BACKGROUND LOGIN */
+    /* PUBLIC COMPANY PAGE WITH ADMIN LOGIN */
     #siteGate {
-      min-height: 100vh;
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      background:
-        linear-gradient(135deg, rgba(15,23,42,0.82), rgba(30,58,138,0.58)),
-        url('https://images.pexels.com/photos/302902/pexels-photo-302902.jpeg?auto=compress&cs=tinysrgb&w=1600') center 58% / cover no-repeat;
+      min-height: 100vh;
+      padding-bottom: 2rem;
+      background: var(--bg);
       position: relative;
       overflow: hidden;
     }
-    #siteGate::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(250,204,21,0.18), transparent 28%),
-        radial-gradient(circle at 85% 85%, rgba(37,99,235,0.18), transparent 30%);
-      pointer-events: none;
-    }
+    .public-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.9rem 6%; background:#fff; border-bottom:1px solid var(--bdr); }
+    .public-brand { display:flex; align-items:center; gap:0.7rem; font-size:1.05rem; font-weight:800; color:var(--dark); }
+    .public-brand img { height:42px; width:auto; object-fit:contain; }
+    .public-brand span { color:var(--blue); }
+    .public-grid { max-width:1180px; margin:2.5rem auto; padding:0 1.5rem; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(320px,0.85fr); gap:2.5rem; align-items:center; }
+    .public-info { min-height:440px; display:flex; flex-direction:column; justify-content:center; padding:2.7rem; border-radius:24px; color:#fff; background:linear-gradient(90deg,rgba(15,23,42,0.9),rgba(30,58,138,0.42)),url('https://images.pexels.com/photos/302902/pexels-photo-302902.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat; box-shadow:0 18px 40px rgba(15,23,42,0.2); }
+    .public-info h1 { font-size:clamp(2rem,4vw,3.2rem); line-height:1.1; margin:0.8rem 0 1rem; }
+    .public-info h1 span { color:#fde047; }
+    .public-info p { max-width:600px; color:#e2e8f0; font-size:1.02rem; }
+    .public-services { max-width:1180px; margin:0 auto; padding:0 1.5rem; }
+    .public-services .grid-3 { margin-top:1rem; }
     .gate-card {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 420px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      max-width: 460px;
+      margin:0 auto;
+      background: #fff;
       padding: 2.2rem 2rem;
       border-radius: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.38);
+      border: 1px solid var(--bdr);
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
     }
     .logo-mark-img {
       height: 54px;
@@ -132,8 +128,16 @@
       border-radius: 999px;
       background: linear-gradient(90deg, #facc15 50%, #dc2626 50%);
     }
+    @media (max-width: 880px) {
+      .public-grid { grid-template-columns:1fr; gap:1.4rem; margin:1.5rem auto; }
+      .public-info { min-height:300px; padding:2rem; }
+      .gate-card { max-width:none; }
+    }
     @media (max-width: 640px) {
-      #siteGate { background-size: 100% auto; }
+      .public-header { padding:0.8rem 1rem; }
+      .public-grid { padding:0 1rem; }
+      .public-info { min-height:280px; padding:1.5rem; }
+      .public-services { padding:0 1rem; }
       .gate-card { padding: 1.6rem 1.3rem; }
     }
 
@@ -225,30 +229,60 @@
     <div class="ka-tagline">ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ • ಜೈ ಕರ್ನಾಟಕ</div>
   </div>
 
-  <!-- 1. FULL-PAGE LOGO LOGIN -->
+  <!-- PUBLIC COMPANY PAGE -->
   <div id="siteGate">
-    <div class="gate-card">
-      <img src="kbfs-logo.png" alt="Kannadiga.tech Logo" class="logo-mark-img" onerror="this.style.display='none'" />
-      <h2 style="text-align:center;">Welcome to Kannadiga.tech</h2>
-      <p style="text-align:center; color:var(--muted); margin-bottom:1.4rem; font-size:0.9rem;">
-        Kannadiga.tech
-      </p>
-      <form onsubmit="unlockPortal(event)">
-        <div class="input-group">
-          <label>Admin User ID</label>
-          <div class="input-wrap"><input type="text" id="adminUser" required /></div>
-        </div>
-        <div class="input-group">
-          <label>Password</label>
-          <div class="input-wrap">
-            <input type="password" id="adminPass" required />
-            <button type="button" class="eye-btn" onclick="togglePass()">👁️</button>
-          </div>
-        </div>
-        <button type="submit" class="login-submit">Sign In to Workspace →</button>
-        <div id="gateErr" class="msg err">Invalid Admin User ID or Password.</div>
-      </form>
+    <div class="public-header">
+      <div class="public-brand">
+        <img src="kbfs-logo.png" alt="Kannadiga.tech Logo" onerror="this.style.display='none'" />
+        <div>Kannadiga<span>.tech</span></div>
+      </div>
+      <button class="btn-out" onclick="window.location.href='operator.html'">Operator Portal →</button>
     </div>
+    <div class="public-grid">
+      <div class="public-info">
+        <span style="font-size:0.78rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#fde047;">Bengaluru • Beverage &amp; Facility Services</span>
+        <h1>Refreshing Workplaces with <span>Kannadiga Excellence</span></h1>
+        <p>Automated tea and coffee vending, fresh consumables supply, and reliable facility operator support for modern workplaces.</p>
+      </div>
+      <div class="gate-card">
+        <img src="kbfs-logo.png" alt="Kannadiga.tech Logo" class="logo-mark-img" onerror="this.style.display='none'" />
+        <h2 style="text-align:center;">Admin Login</h2>
+        <p style="text-align:center; color:var(--muted); margin-bottom:1.4rem; font-size:0.9rem;">Sign in to manage Kannadiga.tech operations</p>
+        <form onsubmit="unlockPortal(event)">
+          <div class="input-group">
+            <label for="adminUser">Admin User ID</label>
+            <div class="input-wrap"><input type="text" id="adminUser" required autocomplete="username" /></div>
+          </div>
+          <div class="input-group">
+            <label for="adminPass">Password</label>
+            <div class="input-wrap">
+              <input type="password" id="adminPass" required autocomplete="current-password" />
+              <button type="button" class="eye-btn" onclick="togglePass()" aria-label="Show or hide password">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="login-submit">Sign In to Admin Portal →</button>
+          <div id="gateErr" class="msg err">Invalid Admin User ID or Password.</div>
+        </form>
+      </div>
+    </div>
+    <section class="public-services">
+      <h2 style="text-align:center;font-size:1.8rem;font-weight:800;">Workplace Services</h2>
+      <div class="grid-3">
+        <div class="srv-card">
+          <img src="https://images.pexels.com/photos/4348401/pexels-photo-4348401.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Beverage vending service" onerror="this.style.display='none'" />
+          <div class="srv-body"><h3>Vending &amp; Beverage Operations</h3><p>Commercial machine installation, calibration, and preventive maintenance.</p></div>
+        </div>
+        <div class="srv-card">
+          <img src="https://images.pexels.com/photos/894695/pexels-photo-894695.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Fresh consumables supply" onerror="this.style.display='none'" />
+          <div class="srv-body"><h3>Consumables &amp; Dairy Supply</h3><p>Fresh milk, coffee, tea, sugar, and pantry essentials for your workplace.</p></div>
+        </div>
+        <div class="srv-card">
+          <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Facility and operator support" onerror="this.style.display='none'" />
+          <div class="srv-body"><h3>Facility &amp; Operator Support</h3><p>Reliable operator support and pantry hospitality for Bengaluru workplaces.</p></div>
+        </div>
+      </div>
+    </div>
+    <footer>© 2026 <strong>Kannadiga.tech</strong></footer>
   </div>
 
   <!-- 2. PROTECTED APP -->
@@ -498,8 +532,6 @@
     let capturedFaceBase64 = "";
     let adminStream = null;
 
-    if (sessionStorage.getItem('kbfs_admin_unlocked') === 'true') showApp(false);
-
     function togglePass() {
       const p = document.getElementById('adminPass');
       p.type = (p.type === 'password') ? 'text' : 'password';
@@ -529,7 +561,10 @@
         sessionStorage.setItem('kbfs_admin_unlocked', 'true');
         showApp(true);
       } else {
-        document.getElementById('gateErr').style.display = 'block';
+        const error = document.getElementById('gateErr');
+        error.style.display = 'block';
+        document.getElementById('adminPass').value = '';
+        document.getElementById('adminPass').focus();
       }
     }
 
