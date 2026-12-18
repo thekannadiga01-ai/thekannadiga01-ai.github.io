@@ -41,7 +41,7 @@
     .operator-brand-mark { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:#0f172a; font-weight:900; background:linear-gradient(135deg,#facc15 50%,#dc2626 50%); box-shadow:0 8px 18px rgba(15,23,42,0.18); }
     .scan-frame { width:210px; height:210px; border-radius:50%; margin:0 auto 1rem auto; background:#0f172a; border:5px solid var(--accent); overflow:hidden; display:flex; align-items:center; justify-content:center; }
     .scan-frame video { width:100%; height:100%; object-fit:cover; display:none; transform:scaleX(-1); }
-    .attendance-icon { position:absolute; top:1rem; right:1rem; width:42px; height:42px; border:0; border-radius:12px; background:#eff6ff; color:var(--accent); font-size:1.25rem; cursor:pointer; }
+    .attendance-icon { display:flex; width:100%; min-width:0; flex-direction:column; align-items:center; justify-content:center; color:var(--dark); font-family:inherit; }
     .attendance-icon:disabled { opacity:0.55; cursor:not-allowed; }
     .attendance-panel { display:none; margin:0.8rem 0; padding:1rem; background:#f8fafc; border:1px solid var(--bdr); border-radius:14px; }
     .attendance-panel .scan-frame { width:180px; height:180px; }
@@ -53,7 +53,7 @@
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .profile-card { text-align: center; position: relative; }
     .icon-l { position: absolute; top: 1rem; left: 1rem; width: 38px; height: 38px; border-radius: 10px; background: #e2e8f0; border: none; font-size: 1.15rem; font-weight: 800; cursor: pointer; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; }
+    .grid-ops { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.65rem; }
     .tile { background: #fff; border: 1px solid var(--bdr); border-radius: 16px; padding: 0.95rem 0.4rem; text-align: center; cursor: pointer; }
     .t-num { font-size: 1.3rem; font-weight: 800; }
     .t-lbl { font-size: 0.72rem; font-weight: 800; color: #334155; }
@@ -132,7 +132,6 @@
     <div id="dashHomeView" style="display:none;">
       <div class="profile-card">
         <button class="icon-l" onclick="toggleDrawer(true)">☰</button>
-        <button class="attendance-icon" type="button" onclick="startFaceAttendance()" title="Mark attendance with face" aria-label="Mark attendance with face">📷</button>
         <div class="avatar" id="profAvatar"></div>
         <h2>Kannadiga.tech</h2>
         <div id="dispName" style="font-weight:800; margin-top:0.2rem;">Hi OPERATOR</div>
@@ -146,8 +145,9 @@
       </div>
       <div class="sum-card">
         <h3 style="text-align:center; margin-bottom:0.9rem;">Select Operation</h3>
-        <div class="grid-3">
+        <div class="grid-ops">
           <div class="tile" onclick="openPage('pageStock')"><div class="t-num" id="cSt">0</div><div>📦</div><div class="t-lbl">Daily<br>Consumption</div></div>
+          <button class="tile attendance-icon" type="button" onclick="startFaceAttendance()" title="Mark attendance with face" aria-label="Mark attendance with face"><div class="t-num" id="attendanceTileIcon">📷</div><div>✅</div><div class="t-lbl">Face<br>Attendance</div></button>
           <div class="tile" onclick="openPage('pageMeter')"><div class="t-num" id="cMt">0</div><div>📟</div><div class="t-lbl">Meter<br>Reading</div></div>
           <div class="tile" onclick="openPage('pageCal')"><div class="t-num" id="cMonth" style="color:var(--ok);">0</div><div>📅</div><div class="t-lbl">Present<br>Calendar</div></div>
         </div>
@@ -219,6 +219,7 @@
         const alreadyMarked = attendanceDates.includes(today);
         document.getElementById('attendanceState').textContent = alreadyMarked ? `✅ Present: ${today}` : "Attendance: Not marked";
         document.querySelector('.attendance-icon').disabled = alreadyMarked;
+        document.getElementById('attendanceTileIcon').textContent = alreadyMarked ? '✅' : '📷';
         if (document.getElementById('pageCal').style.display === 'block') renderCalendar();
       }
     }
@@ -317,6 +318,7 @@
       const alreadyMarked = attendanceDates.includes(today);
       document.getElementById('attendanceState').textContent = alreadyMarked ? `✅ Present: ${today}` : "Attendance: Not marked";
       document.querySelector('.attendance-icon').disabled = alreadyMarked;
+      document.getElementById('attendanceTileIcon').textContent = alreadyMarked ? '✅' : '📷';
       if (u.faceData) document.getElementById('profAvatar').innerHTML = `<img src="${u.faceData}"/>`;
       refreshClientData();
     }
@@ -385,6 +387,7 @@
               });
               document.getElementById('attendanceState').textContent = `✅ Present: ${today}`;
               document.querySelector('.attendance-icon').disabled = true;
+              document.getElementById('attendanceTileIcon').textContent = '✅';
               status.textContent = "✅ Attendance marked for today.";
               return;
             }
