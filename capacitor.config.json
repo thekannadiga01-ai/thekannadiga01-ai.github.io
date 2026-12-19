@@ -2,6 +2,10 @@
   "appId": "tech.kannadiga.operator",
   "appName": "Kannadiga.tech Operator",
   "webDir": "operator-app",
+  "server": {
+    "url": "https://thekannadiga01-ai.github.io/operator.html",
+    "cleartext": false
+  },
   "android": {
     "allowMixedContent": false,
     "captureInput": true,
