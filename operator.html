@@ -13,7 +13,6 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--dark); min-height: 100vh; background: #f8fafc; padding-bottom: 2.5rem; overflow-x: hidden; }
     .ka-flag-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #f8fafc; }
-    @keyframes flagSway { 0% { transform: skewY(-1.5deg) scale(1.04); } 100% { transform: skewY(1.5deg) scale(1.07); } }
     .public-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.9rem 6%; background:#fff; border-bottom:1px solid var(--bdr); }
     .public-brand { display:flex; align-items:center; gap:0.7rem; font-size:1.05rem; font-weight:800; color:var(--dark); }
     .public-brand-mark { width:42px; height:42px; border-radius:12px; display:grid; place-items:center; color:#0f172a; font-weight:900; background:linear-gradient(135deg,#facc15 50%,#dc2626 50%); }
@@ -66,7 +65,8 @@
     .btn-back { background: #eff6ff; color: var(--accent); border: 1px solid #bfdbfe; padding: 0.5rem 0.9rem; border-radius: 10px; font-weight: 800; cursor: pointer; }
     .field { margin-bottom: 0.85rem; }
     label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.25rem; font-weight: 700; }
-    input, select { width: 100%; padding: 0.72rem 0.85rem; background: #f1f5f9; border: 1px solid var(--bdr); border-radius: 10px; font-family: inherit; font-weight: 600; }
+    input, select, textarea { width: 100%; padding: 0.72rem 0.85rem; background: #f1f5f9; border: 1px solid var(--bdr); border-radius: 10px; font-family: inherit; font-weight: 600; }
+    textarea { min-height: 90px; resize: vertical; }
     input[readonly] { background: #e0f2fe; color: #0369a1; border-style: dashed; }
     .stock-header, .stock-row { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 0.5rem; align-items: center; }
     .stock-header { font-size: 0.72rem; font-weight: 800; color: var(--accent); padding: 0.45rem; background: #eff6ff; border-radius: 8px; margin-bottom: 0.4rem; }
@@ -74,6 +74,8 @@
     .stock-row input { text-align: center; padding: 0.5rem; }
     .meter-row { background: #f8fafc; border: 1px solid var(--bdr); border-radius: 10px; padding: 0.65rem; margin-bottom: 0.6rem; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .check-item { display:flex; align-items:center; gap:0.65rem; padding:0.75rem; background:#f8fafc; border:1px solid var(--bdr); border-radius:10px; margin-bottom:0.55rem; font-weight:700; font-size:0.86rem; cursor:pointer; }
+    .check-item input[type="checkbox"] { width:18px; height:18px; accent-color: var(--ok); }
     .btn { width: 100%; background: var(--accent); color: #fff; border: none; padding: 0.9rem; border-radius: 12px; font-weight: 700; cursor: pointer; margin-top: 0.5rem; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; text-align: center; margin-top: 0.7rem; }
     .cal-day { padding: 0.55rem 0; border-radius: 8px; font-size: 0.82rem; font-weight: 700; background: #f1f5f9; }
@@ -156,6 +158,10 @@
           <div class="tile" onclick="openPage('pageEmpData')"><div class="t-num">👥</div><div>📋</div><div class="t-lbl">Emp<br>Data</div></div>
           <div class="tile" onclick="openPage('pageMeter')"><div class="t-num" id="cMt">0</div><div>📟</div><div class="t-lbl">Meter<br>Reading</div></div>
           <div class="tile" onclick="openPage('pageCal')"><div class="t-num" id="cMonth" style="color:var(--ok);">0</div><div>📅</div><div class="t-lbl">Present<br>Calendar</div></div>
+          <div class="tile" onclick="openPage('pageRequest')"><div class="t-num">🛒</div><div>📨</div><div class="t-lbl">Stock Request<br>/ Indent</div></div>
+          <div class="tile" onclick="openPage('pageIssue')"><div class="t-num">🛠️</div><div>⚠️</div><div class="t-lbl">Machine Issue<br>/ Complaint</div></div>
+          <div class="tile" onclick="openPage('pageHistory')"><div class="t-num">📊</div><div>🕒</div><div class="t-lbl">Daily History<br>/ Reports</div></div>
+          <div class="tile" onclick="openPage('pageClean')"><div class="t-num">🧹</div><div>✨</div><div class="t-lbl">Cleaning<br>/ Checklist</div></div>
         </div>
       </div>
     </div>
@@ -224,6 +230,96 @@
       <div class="page-header"><button class="btn-back" onclick="openDashHome()">← Back</button><strong id="calMonthTitle">📅 Attendance</strong></div>
       <div class="form-card"><div class="cal-grid" id="calGrid"></div></div>
     </div>
+
+    <!-- NEW 1: STOCK REQUEST / INDENT -->
+    <div id="pageRequest" class="sub-page">
+      <div class="page-header"><button class="btn-back" onclick="openDashHome()">← Back</button><strong>🛒 Stock Request / Indent</strong></div>
+      <div class="form-card">
+        <form onsubmit="submitStockRequest(event)">
+          <div class="row-2">
+            <div class="field"><label>Date</label><input type="date" id="reqDate" readonly /></div>
+            <div class="field"><label>Client</label><input type="text" id="reqClient" readonly /></div>
+          </div>
+          <div class="field"><label>Item Name</label><select id="reqItem" required></select></div>
+          <div class="field"><label>Required Qty (e.g. 5, 10)</label><input type="number" step="0.1" min="0.1" id="reqQty" required /></div>
+          <div class="field"><label>Urgency</label>
+            <select id="reqUrgency">
+              <option value="Normal">Normal</option>
+              <option value="Urgent">Urgent (Low Stock)</option>
+            </select>
+          </div>
+          <div class="field"><label>Notes (Optional)</label><input type="text" id="reqNote" placeholder="e.g. Need by morning" /></div>
+          <button type="submit" class="btn">Send Stock Request</button>
+          <div id="msgReq" class="msg"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- NEW 2: MACHINE ISSUE / COMPLAINT -->
+    <div id="pageIssue" class="sub-page">
+      <div class="page-header"><button class="btn-back" onclick="openDashHome()">← Back</button><strong>🛠️ Machine Issue / Complaint</strong></div>
+      <div class="form-card">
+        <form onsubmit="submitMachineIssue(event)">
+          <div class="row-2">
+            <div class="field"><label>Date</label><input type="date" id="issDate" readonly /></div>
+            <div class="field"><label>Client</label><input type="text" id="issClient" readonly /></div>
+          </div>
+          <div class="field"><label>Select Machine</label><select id="issMachine" required></select></div>
+          <div class="field"><label>Issue Type</label>
+            <select id="issType" required>
+              <option value="Heating / Temp Issue">Heating / Temp Issue</option>
+              <option value="Water / Leakage">Water / Leakage</option>
+              <option value="Milk Frother / Flow">Milk Frother / Flow</option>
+              <option value="Power / Display Error">Power / Display Error</option>
+              <option value="Grinder / Powder Jam">Grinder / Powder Jam</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field"><label>Problem Description</label><textarea id="issDesc" placeholder="Describe the machine fault..." required></textarea></div>
+          <button type="submit" class="btn" style="background:var(--err);">Report Machine Issue</button>
+          <div id="msgIss" class="msg"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- NEW 3: DAILY HISTORY / REPORTS -->
+    <div id="pageHistory" class="sub-page">
+      <div class="page-header"><button class="btn-back" onclick="openDashHome()">← Back</button><strong>📊 Daily History / Reports</strong></div>
+      <div class="form-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+          <strong style="font-size:0.9rem;">Your Submitted Entries</strong>
+          <button type="button" class="btn-back" style="padding:0.35rem 0.7rem; font-size:0.78rem;" onclick="syncSheet()">🔄 Refresh</button>
+        </div>
+        <div class="stock-header" style="grid-template-columns: 1fr 1.3fr 0.7fr 0.7fr;">
+          <div>Date</div>
+          <div>Item</div>
+          <div style="text-align:center;">Cons.</div>
+          <div style="text-align:center;">Close</div>
+        </div>
+        <div id="historyRows"><p style="text-align:center; padding:1rem; color:var(--muted);">Loading history...</p></div>
+      </div>
+    </div>
+
+    <!-- NEW 4: CLEANING / CHECKLIST -->
+    <div id="pageClean" class="sub-page">
+      <div class="page-header"><button class="btn-back" onclick="openDashHome()">← Back</button><strong>🧹 Cleaning / Checklist</strong></div>
+      <div class="form-card">
+        <form onsubmit="submitChecklist(event)">
+          <div class="row-2">
+            <div class="field"><label>Date</label><input type="date" id="clnDate" readonly /></div>
+            <div class="field"><label>Client</label><input type="text" id="clnClient" readonly /></div>
+          </div>
+          <div class="field"><label>Select Machine</label><select id="clnMachine" required></select></div>
+          <label class="check-item"><input type="checkbox" class="cln-chk" value="Milk pipe &amp; unit rinsed" /> Milk pipe &amp; unit rinsed</label>
+          <label class="check-item"><input type="checkbox" class="cln-chk" value="Drip tray &amp; waste bin cleaned" /> Drip tray &amp; waste bin cleaned</label>
+          <label class="check-item"><input type="checkbox" class="cln-chk" value="Canisters &amp; nozzles wiped" /> Canisters &amp; nozzles wiped</label>
+          <label class="check-item"><input type="checkbox" class="cln-chk" value="Pantry counter sanitized" /> Pantry counter sanitized</label>
+          <div class="field" style="margin-top:0.6rem;"><label>Notes (Optional)</label><input type="text" id="clnNote" placeholder="Any remarks..." /></div>
+          <button type="submit" class="btn" style="background:var(--ok);">Submit Cleaning Checklist</button>
+          <div id="msgCln" class="msg"></div>
+        </form>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -240,15 +336,19 @@
     }
 
     let today = getLocalDate();
-    document.getElementById('stDate').value = today;
-    document.getElementById('mtDate').value = today;
+    function setAllDates() {
+      ['stDate', 'mtDate', 'reqDate', 'issDate', 'clnDate'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = today;
+      });
+    }
+    setAllDates();
 
     function refreshLocalDate() {
       const currentDate = getLocalDate();
       if (currentDate === today) return;
       today = currentDate;
-      document.getElementById('stDate').value = today;
-      document.getElementById('mtDate').value = today;
+      setAllDates();
       if (user) {
         const attendanceDates = serverData.attendanceDates && serverData.attendanceDates[String(user.name).toUpperCase()] || [];
         const alreadyMarked = attendanceDates.includes(today);
@@ -295,8 +395,7 @@
       document.getElementById('dashHomeView').style.display = 'none';
       document.querySelectorAll('.sub-page').forEach(p => p.style.display = 'none');
       document.getElementById(id).style.display = 'block';
-      if (id === 'pageStock') syncSheet();
-      if (id === 'pageReceipt') syncSheet();
+      if (id === 'pageStock' || id === 'pageReceipt' || id === 'pageHistory') syncSheet();
       if (id === 'pageEmpData') renderEmployeeData();
     }
 
@@ -357,8 +456,10 @@
       document.getElementById('dashHomeView').style.display = 'block';
       document.getElementById('dispName').textContent = "Hi " + u.name;
       document.getElementById('dispSite').textContent = u.site || "";
-      document.getElementById('stClient').value = u.site || "";
-      document.getElementById('mtClient').value = u.site || "";
+      ['stClient', 'mtClient', 'reqClient', 'issClient', 'clnClient'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = u.site || "";
+      });
       const attendanceDates = serverData.attendanceDates && serverData.attendanceDates[String(u.name).toUpperCase()] || [];
       const alreadyMarked = attendanceDates.includes(today);
       document.getElementById('attendanceState').textContent = alreadyMarked ? `✅ Present: ${today}` : "Attendance: Not marked";
@@ -475,11 +576,23 @@
         : '<p style="text-align:center; padding:1rem; color:var(--muted);">No consumables added in Admin Portal yet.</p>';
       recalcClosing();
 
+      const reqSel = document.getElementById('reqItem');
+      if (reqSel) {
+        reqSel.innerHTML = itemsList.length
+          ? itemsList.map(it => `<option value="${it}">${it}</option>`).join('')
+          : '<option value="">-- No items available --</option>';
+      }
+
       const cms = (serverData.clientMachines || []).filter(x => String(x.client).trim().toLowerCase() === String(site).trim().toLowerCase() && String(x.machine).trim() !== "");
-      document.getElementById('mtId').innerHTML = '<option value="">-- Select Machine --</option>' + cms.map(x => `<option value="${x.machine}">${x.machine}</option>`).join('');
+      const mOpts = '<option value="">-- Select Machine --</option>' + cms.map(x => `<option value="${x.machine}">${x.machine}</option>`).join('');
+      ['mtId', 'issMachine', 'clnMachine'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = mOpts;
+      });
       autoFillMeter8();
       renderCalendar();
       renderReceipts();
+      renderHistory();
     }
 
     function renderReceipts() {
@@ -500,6 +613,27 @@
               <span style="text-align:center; color:var(--ok); font-weight:800;">+${r.received}</span>
             </div>`).join('')
         : '<p style="text-align:center; padding:1rem; color:var(--muted);">No received stock entries yet for your site.</p>';
+    }
+
+    function renderHistory() {
+      if (!user) return;
+      const site = String(user.site || "").trim().toLowerCase();
+      const logs = serverData.stockLogs || [];
+      const hist = logs.filter(l =>
+        String(l.client || "").trim().toLowerCase() === site &&
+        (parseFloat(l.consumed) || 0) > 0
+      );
+      const box = document.getElementById('historyRows');
+      if (!box) return;
+      box.innerHTML = hist.length
+        ? hist.map(h => `
+            <div class="stock-row" style="grid-template-columns: 1fr 1.3fr 0.7fr 0.7fr;">
+              <span style="font-size:0.76rem; color:var(--muted);">${h.date || '-'}</span>
+              <span style="font-size:0.8rem;">${h.item || '-'}</span>
+              <span style="text-align:center; color:var(--err); font-weight:800;">${h.consumed}</span>
+              <span style="text-align:center; color:var(--accent); font-weight:800;">${h.closing}</span>
+            </div>`).join('')
+        : '<p style="text-align:center; padding:1rem; color:var(--muted);">No consumption history yet for your site.</p>';
     }
 
     function recalcClosing() {
@@ -557,6 +691,60 @@
       todayCounts.mt++; document.getElementById('cMt').textContent = todayCounts.mt;
       showMsg('msgMt', "✓ Readings Saved!", true);
       setTimeout(syncSheet, 1000);
+    }
+
+    function submitStockRequest(e) {
+      e.preventDefault();
+      fetch(SCRIPT_URL, {
+        method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({
+          type: "StockRequest", date: today, operator: user.name, client: user.site,
+          item: document.getElementById('reqItem').value,
+          qty: document.getElementById('reqQty').value,
+          urgency: document.getElementById('reqUrgency').value,
+          note: document.getElementById('reqNote').value.trim()
+        })
+      });
+      e.target.reset();
+      setAllDates();
+      document.getElementById('reqClient').value = user.site || "";
+      showMsg('msgReq', "✓ Stock request sent!", true);
+    }
+
+    function submitMachineIssue(e) {
+      e.preventDefault();
+      fetch(SCRIPT_URL, {
+        method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({
+          type: "MachineIssue", date: today, operator: user.name, client: user.site,
+          machineId: document.getElementById('issMachine').value,
+          issueType: document.getElementById('issType').value,
+          description: document.getElementById('issDesc').value.trim()
+        })
+      });
+      e.target.reset();
+      setAllDates();
+      document.getElementById('issClient').value = user.site || "";
+      showMsg('msgIss', "✓ Machine issue reported!", true);
+    }
+
+    function submitChecklist(e) {
+      e.preventDefault();
+      const tasks = [...document.querySelectorAll('.cln-chk:checked')].map(c => c.value);
+      if (!tasks.length) { showMsg('msgCln', "Select at least one checklist item", false); return; }
+      fetch(SCRIPT_URL, {
+        method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({
+          type: "CleaningChecklist", date: today, operator: user.name, client: user.site,
+          machineId: document.getElementById('clnMachine').value,
+          tasks: tasks.join(', '),
+          note: document.getElementById('clnNote').value.trim()
+        })
+      });
+      e.target.reset();
+      setAllDates();
+      document.getElementById('clnClient').value = user.site || "";
+      showMsg('msgCln', "✓ Checklist submitted!", true);
     }
   </script>
 </body>
